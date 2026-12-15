@@ -4,13 +4,15 @@
   'use strict';
   const BASE = ((document.currentScript || {}).src || '').replace(/[^/]*$/, '');
   const Q = window.TSC_QUINTETTO, V = Q.voto || {};
+  const tutti = () => Q.ruoli.concat(Q.altri || []);                 // i ruoli del quintetto più gli altri TSCFUFU
+  const ruolo = id => tutti().find(r => r.id === id) || null;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const lim = (v, a, b) => Math.min(b, Math.max(a, v));
   const script = src => new Promise(ok => { const s = document.createElement('script'); s.src = BASE + src; s.onload = () => ok(true); s.onerror = () => ok(false); document.head.appendChild(s); });
 
   // dati, misure dei ritratti e risultato della live di ogni ruolo che ha già il suo TSCFUFU
   async function carica() {
-    for (const r of Q.ruoli) {
+    for (const r of tutti()) {
       if (!r.dati) continue;
       await script(r.dati);
       await Promise.all([script((r.cartella || r.id) + '/misure.js'), script('risultati/tscfufu-' + r.id + '.js')]);
@@ -27,7 +29,7 @@
     const img = new Image(); img.draggable = false; img.alt = p ? p.nome : '';
     const vuoto = () => { img.onerror = null; box.classList.add('manca'); img.removeAttribute('style'); img.src = BASE + 'assets/mascotte.png'; };
     if (!p) { vuoto(); box.appendChild(img); return box; }
-    const cart = (Q.ruoli.find(r => r.id === ruolo) || {}).cartella || ruolo, m = ((window.TSC_FUFU_MISURE || {})[cart] || {})[p.id];
+    const cart = ((tutti().find(r => r.id === ruolo)) || {}).cartella || ruolo, m = ((window.TSC_FUFU_MISURE || {})[cart] || {})[p.id];
     const metti = m => {
       const s = Math.min(H / m.bh, W / m.bw);
       img.style.width = (m.w * s).toFixed(1) + 'px';
@@ -104,9 +106,9 @@
 
   // voto aperto o chiuso: ogni ruolo ha la sua data di chiusura («chiusura» in dati-quintetto.js)
   function statoVoto(id) {
-    const r = Q.ruoli.find(x => x.id === id) || {}, fine = r.chiusura ? new Date(r.chiusura) : null;
+    const r = ruolo(id) || {}, fine = r.chiusura ? new Date(r.chiusura) : null, extra = !Q.ruoli.includes(r);
     const ok = fine && !isNaN(fine);
-    return { aperto: !!dati(id) && (!ok || Date.now() < fine), fine: ok ? fine : null, quando: ok ? String(fine.getDate()).padStart(2, '0') + '/' + String(fine.getMonth() + 1).padStart(2, '0') : '' };
+    return { extra, aperto: !extra && !!dati(id) && (!ok || Date.now() < fine), fine: ok ? fine : null, quando: ok ? String(fine.getDate()).padStart(2, '0') + '/' + String(fine.getMonth() + 1).padStart(2, '0') : '' };
   }
   const pc = x => x > 0 && x < .005 ? '<1%' : Math.round(x * 100) + '%';
 
@@ -136,13 +138,16 @@
   }
 
   // riquadro video ancorato: fa girare le puntate TSCFUFU (o gli ultimi video del canale) + social
-  function video() {
+  function video(chiave) {                             // chiave = la pagina (vedi youtube.pagine): mostra il suo video, poi le puntate TSCFUFU
     if (location.protocol === 'file:') return;         // YouTube non parte nelle pagine aperte come file
-    const y = Q.youtube || {}, ids = [...(y.video || []), ...Q.ruoli.map(r => r.video)].map(u => (String(u || '').match(/(?:v=|youtu\.be\/|embed\/|live\/|shorts\/)([\w-]{11})/) || [])[1]).filter(Boolean);
+    const y = Q.youtube || {}; chiave = chiave || document.body.dataset.pagina;
+    const ids = [...new Set([(y.pagine || {})[chiave], ...(y.video || []), ...tutti().map(r => r.video)]
+      .map(u => (String(u || '').match(/(?:v=|youtu\.be\/|embed\/|live\/|shorts\/)([\w-]{11})/) || [])[1]).filter(Boolean))];
+    const pag = !!(y.pagine || {})[chiave];
     const src = ids.length ? `https://www.youtube.com/embed/${ids[0]}?playlist=${ids.join(',')}&loop=1&rel=0` : y.idCanale ? `https://www.youtube.com/embed/videoseries?list=UU${y.idCanale.slice(2)}&rel=0` : '';
     if (!src) return;
     const b = document.createElement('div'); b.id = 'tscvideo';
-    b.innerHTML = `<div class="vt"><span>▶ ${ids.length ? 'LE PUNTATE TSCFUFU' : 'I VIDEO DI TSC'}</span><a href="${esc(y.canale || '#')}" target="_blank" rel="noopener">ISCRIVITI</a><button title="Chiudi" aria-label="Chiudi il video">×</button></div><iframe src="${src}" title="Video di The Swish Club" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    b.innerHTML = `<div class="vt"><span>▶ ${ids.length ? (pag ? 'DAL CANALE' : 'LE PUNTATE TSCFUFU') : 'I VIDEO DI TSC'}</span><a href="${esc(y.canale || '#')}" target="_blank" rel="noopener">ISCRIVITI</a><button title="Chiudi" aria-label="Chiudi il video">×</button></div><iframe src="${src}" title="Video di The Swish Club" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
     b.querySelector('button').onclick = () => b.remove();
     if (innerWidth <= 600) b.classList.add('chiuso');     // sul telefono parte ridotto a una striscia: si apre con un tocco
     b.querySelector('.vt span').onclick = () => b.classList.toggle('chiuso');
@@ -150,5 +155,5 @@
   }
   const social = () => (Q.social || []).filter(s => s.url).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.nome)}</a>`).join('');
 
-  window.TSCQ = { Q, esc, carica, dati, risultato, giocatore, ritratto, proiezione, statoVoto, pc, classifica, sceltaCommunity, sceltaTsc, inviaVoto, mioVoto, video, social, sitoAttivo: () => sitoAttivo };
+  window.TSCQ = { Q, tutti, ruolo, esc, carica, dati, risultato, giocatore, ritratto, proiezione, statoVoto, pc, classifica, sceltaCommunity, sceltaTsc, inviaVoto, mioVoto, video, social, sitoAttivo: () => sitoAttivo };
 })();

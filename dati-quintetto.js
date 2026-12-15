@@ -16,9 +16,9 @@
    risultati/tscfufu-<id>.js. Finché manca, il ruolo resta «PROSSIMAMENTE».
    ===================================================================================== */
 window.TSC_QUINTETTO = {
-  titoloTsc: "IL QUINTETTO DI TSC",
+  titoloTsc: "IL QUINTETTO ALL TIME DEL CLUB",
   sottoTsc: "I MIGLIORI DI SEMPRE, SCELTI IN LIVE DAL CLUB",
-  titoloCommunity: "IL QUINTETTO DELLA COMMUNITY",
+  titoloCommunity: "IL QUINTETTO ALL TIME DELLA COMMUNITY",
   sottoCommunity: "SCELTO DA VOI: VOTO SUL SITO + CHAT IN LIVE",
 
   ruoli: [
@@ -31,9 +31,26 @@ window.TSC_QUINTETTO = {
     { id: "allenatore", nome: "ALLENATORE", panchina: true }
   ],
 
+  // altri TSCFUFU che non fanno parte del quintetto (es. il miglior schiacciatore): stessi campi dei ruoli.
+  // Compaiono nella pagina TSCFUFU, si giocano per divertimento e non hanno voto.
+  altri: [],
+
   // YouTube: se «video» è vuoto il riquadro fa girare gli ultimi video del canale;
   // con gli indirizzi delle puntate TSCFUFU (qui o nei ruoli) fa girare quelli.
-  youtube: { canale: "https://www.youtube.com/@TheSwishClub", idCanale: "UCaOZ4-3Dk1ygkF7hxtt6jYQ", video: [] },
+  youtube: { canale: "https://www.youtube.com/@TheSwishClub", idCanale: "UCaOZ4-3Dk1ygkF7hxtt6jYQ", video: [],
+    // il video lungo del canale mostrato nel riquadro di ogni pagina (scelto per argomento). Vuoto = gli ultimi video del canale.
+    pagine: {
+      club:          "https://www.youtube.com/watch?v=3mJm7Ff8eDk",   // Warriors, la miglior dinastia di sempre?
+      community:     "https://www.youtube.com/watch?v=6uYz0uesAGs",   // NBA History: ha ragione la chat
+      tscfufu:       "https://www.youtube.com/watch?v=OdPUWvYJuo0",   // E se...? I What If NBA (UWUFUFU)
+      tabelloni:     "https://www.youtube.com/watch?v=OdPUWvYJuo0",   // E se...? I What If NBA (UWUFUFU)
+      giochi:        "https://www.youtube.com/watch?v=ED_3n29Hiss",   // Le nostre hot takes
+      prossimamente: "https://www.youtube.com/watch?v=0_kJGSdrLBo",   // TSC Ep. 0 con Tommy Marino
+      ilpiugrande:   "https://www.youtube.com/watch?v=6uYz0uesAGs",   // NBA History: ha ragione la chat
+      tierlist:      "https://www.youtube.com/watch?v=JGfb3fPW03A",   // La tier list ufficiale NBA 26/27
+      npc:           "https://www.youtube.com/watch?v=5VTZ2pE52X0",   // I primi giorni della nuova stagione
+      wanted:        "https://www.youtube.com/watch?v=HEXIsDENKZ4"    // Le vostre hot takes
+    } },
 
   // i social compaiono in fondo alle pagine pubbliche; quelli senza indirizzo non si vedono
   social: [

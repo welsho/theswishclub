@@ -10,7 +10,7 @@
    finché non è collegato, la classifica della community non compare.
    ===================================================================================== */
 window.TSC_GIOCHI = {
-  tscfufu:     { nome: "TSCFUFU", riga: "Il torneo uno contro uno, ruolo per ruolo: il tuo campione è il tuo voto per il quintetto della community", pagina: "gioca.html" },
+  tscfufu:     { nome: "TSCFUFU", riga: "Tutti i tornei uno contro uno: il quintetto all time ruolo per ruolo, e non solo", pagina: "gioca.html" },
   ilpiugrande: { nome: "IL PIÙ GRANDE...", riga: "Sei categorie, quattro giocatori proposti dal club: scegli il tuo", pagina: "gioca-il-piu-grande.html", video: "", live: true },
   tierlist:    { nome: "TIER LIST: LA RESA DEI CONTI", riga: "Rimetti le 30 squadre NBA nelle tre fasce del club, poi confrontati con la live", pagina: "gioca-tierlist.html", video: "", live: true },
   npc:         { nome: "NPC O STAR?", riga: "Stagione da protagonista o da comparsa? Decidi giocatore per giocatore", pagina: "gioca-npc-o-star.html", video: "" },

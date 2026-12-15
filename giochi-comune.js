@@ -152,6 +152,6 @@
 
   window.TSCG = { avvia, foto, immagine, condividi, community, invia, pc, esc, attivo, leggi, scrivi };
   $('#social') && ($('#social').innerHTML = T.social());
-  T.video();
+  T.video(cfg.id);
   const vb = document.getElementById('tscvideo'); if (vb) vb.classList.add('chiuso');   // nei giochi il riquadro video parte chiuso
 })();

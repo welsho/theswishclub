@@ -2,26 +2,29 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="Gioca il tuo TSCFUFU: torneo uno contro uno, il tuo campione è il tuo voto per il quintetto della community.">
-<meta property="og:title" content="Gioca e vota il tuo quintetto · The Swish Club">
-<meta property="og:description" content="Gioca il tuo TSCFUFU: torneo uno contro uno, il tuo campione è il tuo voto per il quintetto della community.">
+<meta name="description" content="Tutti i TSCFUFU di The Swish Club: tornei uno contro uno, ruolo per ruolo per il quintetto all time e non solo.">
+<meta property="og:title" content="TSCFUFU · The Swish Club">
+<meta property="og:description" content="Tutti i TSCFUFU di The Swish Club: tornei uno contro uno, ruolo per ruolo per il quintetto all time e non solo.">
 <meta property="og:image" content="https://welsho.github.io/theswishclub/assets/logo.png">
 <meta property="og:url" content="https://welsho.github.io/theswishclub/gioca.html">
 <link rel="icon" href="assets/logo.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gioca e vota il tuo quintetto · The Swish Club</title>
+<title>TSCFUFU · The Swish Club</title>
 <link rel="stylesheet" href="quintetto.css">
 </head>
-<body class="vota">
+<body class="vota" data-pagina="tscfufu">
 <header class="vtesta">
   <img src="assets/logo.png" alt="The Swish Club">
-  <div><h1 class="tsc">VOTA IL TUO QUINTETTO</h1><span class="marchio">TSCFUFU</span></div>
+  <div><h1 class="tsc">TSCFUFU</h1><span class="marchio">UNO CONTRO UNO</span></div>
 </header>
 <main>
   <!-- scelta del ruolo -->
   <section id="scelta" class="vista">
-    <p class="lime vsub">SCEGLI UN RUOLO, GIOCA IL TUO TORNEO: IL TUO CAMPIONE È IL TUO VOTO</p>
+    <p class="lime vsub">SCEGLI UN TORNEO E GIOCALO A TOCCHI: NE RESTA UNO SOLO</p>
+    <h2 class="vsez">IL QUINTETTO ALL TIME</h2>
+    <p class="vsez2">Il tuo campione è il tuo voto per il quintetto della community. A voto chiuso si gioca per divertimento.</p>
     <div id="ruoli"></div>
+    <div id="altrisez" hidden><h2 class="vsez">ALTRI TSCFUFU</h2><p class="vsez2">Solo per divertimento.</p><div id="altri"></div></div>
   </section>
   <!-- una sfida -->
   <section id="gioco" class="vista">
@@ -38,18 +41,18 @@
     <div class="fnome" id="fnome"></div>
     <div class="ffin" id="ffin"></div>
     <p class="fstato" id="fstato"></p>
-    <div class="gbot"><a class="btn verde" href="community.html">IL QUINTETTO DELLA COMMUNITY</a><button class="btn" id="fruoli">VOTA UN ALTRO RUOLO</button><button class="btn" id="frigioca">RIGIOCA</button></div>
+    <div class="gbot"><a class="btn verde" href="community.html">IL QUINTETTO ALL TIME DELLA COMMUNITY</a><button class="btn" id="fruoli">ALTRI TSCFUFU</button><button class="btn" id="frigioca">RIGIOCA</button></div>
   </section>
 </main>
 <div id="sotto">
   <div class="nav">
-    <a href="./">IL QUINTETTO DEL CLUB</a>
-    <a href="community.html">IL QUINTETTO DELLA COMMUNITY</a>
-    <a href="gioca.html" class="qui">GIOCA E VOTA</a>
+    <a href="./">IL QUINTETTO ALL TIME DEL CLUB</a>
+    <a href="community.html">IL QUINTETTO ALL TIME DELLA COMMUNITY</a>
+    <a href="gioca.html" class="qui">TSCFUFU</a>
     <a href="tabelloni.html">I TABELLONI</a>
     <a href="giochi.html">I GIOCHI</a>
   </div>
-  <p class="nota">Un voto per dispositivo e per ruolo: conta il primo campione che scegli. Puoi rigiocare quante volte vuoi, solo per gioco.</p>
+  <p class="nota">Quintetto all time: un voto per dispositivo e per ruolo, conta il primo campione che scegli. Puoi rigiocare quante volte vuoi, solo per gioco.</p>
   <div class="social" id="social"></div>
 </div>
 <script src="dati-quintetto.js"></script>
