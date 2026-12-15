@@ -1,0 +1,18 @@
+/* =====================================================================================
+   TSC GAMES · I GIOCHI DEL CLUB PER LA COMMUNITY — elenco e video
+   -------------------------------------------------------------------------------------
+   pagina   la pagina del gioco per la community (senza regia)
+   video    indirizzo YouTube della puntata in cui il club ha giocato in live: compare a fine partita
+            («GUARDA LA PUNTATA»). Vuoto = il pulsante non c'è.
+   live     true se abbiamo i risultati della live (in risultati/live/): a fine partita c'è il confronto
+            con la chat e con il club. Senza, il confronto è con il club (dove si sa) e con la community.
+   I voti di chi gioca sul sito vanno allo stesso Modulo Google del quintetto (dati-quintetto.js, voto):
+   finché non è collegato, la classifica della community non compare.
+   ===================================================================================== */
+window.TSC_GIOCHI = {
+  tscfufu:     { nome: "TSCFUFU", riga: "Il torneo uno contro uno, ruolo per ruolo: il tuo campione è il tuo voto per il quintetto della community", pagina: "gioca.html" },
+  ilpiugrande: { nome: "IL PIÙ GRANDE...", riga: "Sei categorie, quattro giocatori proposti dal club: scegli il tuo", pagina: "gioca-il-piu-grande.html", video: "", live: true },
+  tierlist:    { nome: "TIER LIST: LA RESA DEI CONTI", riga: "Rimetti le 30 squadre NBA nelle tre fasce del club, poi confrontati con la live", pagina: "gioca-tierlist.html", video: "", live: true },
+  npc:         { nome: "NPC O STAR?", riga: "Stagione da protagonista o da comparsa? Decidi giocatore per giocatore", pagina: "gioca-npc-o-star.html", video: "" },
+  wanted:      { nome: "NBA GTA WANTED LEVEL", riga: "Guarda il caso, dai da 1 a 6 stelle, poi scopri la sanzione vera", pagina: "gioca-wanted-level.html", video: "" }
+};
