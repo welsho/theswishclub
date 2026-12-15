@@ -64,10 +64,10 @@ window.TSC_QUINTETTO = {
   // raccolta dei voti del sito con un Modulo Google (vedi LEGGIMI-QUINTETTO.txt). Finché è vuoto
   // il voto resta sul dispositivo di chi gioca e il quintetto della community usa solo la scelta della community (dalla chat).
   voto: {
-    modulo: "",                       // indirizzo che finisce con /formResponse
-    campoRuolo: "",                   // es. "entry.123456789"
-    campoGiocatore: "",               // es. "entry.987654321"
-    foglio: "",                       // foglio delle risposte pubblicato sul web in formato CSV
+    modulo: "https://docs.google.com/forms/d/e/1FAIpQLScDZVEh0qg0a_1kJAqhwwFpEeRUkQDuahdtdC1iqiEIhAUZig/formResponse",   // modulo «TSC · voti del sito» (account evox.gg)
+    campoRuolo: "entry.1566185397",
+    campoGiocatore: "entry.1301158404",
+    foglio: "https://docs.google.com/spreadsheets/d/1qU0cqGO5gb1-V4XnbiVjsLnVdToAa2U4Hsp9iTOYft4/pub?output=csv",   // «TSC · voti del sito (risposte)», pubblicato sul web in CSV
     pesoChat: 30                      // la scelta della community (dalla chat) vale come questi voti di partenza, divisi in percentuale
   }
 };

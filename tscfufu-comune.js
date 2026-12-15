@@ -84,7 +84,8 @@
     votiSito = {}; sitoAttivo = false;
     if (!V.foglio) return;
     try {
-      const t = await (await fetch(V.foglio, { cache: 'no-store' })).text();
+      const r = await fetch(V.foglio, { cache: 'no-store' }); if (!r.ok) return;   // foglio non ancora pubblicato
+      const t = await r.text();
       t.split(/\r?\n/).slice(1).forEach(riga => {
         const c = riga.split(',').map(x => x.replace(/^"|"$/g, '').trim()); if (c.length < 3) return;
         const [ , ruolo, pid] = c; if (!giocatore(ruolo, pid)) return;

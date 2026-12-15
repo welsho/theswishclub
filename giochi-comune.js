@@ -31,7 +31,7 @@
   async function community(id) {                     // { n: partite, voci: { voce: { scelta: quante } } } oppure null
     if (!V.foglio) return null;
     try {
-      if (!foglio) foglio = (await (await fetch(V.foglio, { cache: 'no-store' })).text()).split(/\r?\n/).slice(1);
+      if (!foglio) { const r = await fetch(V.foglio, { cache: 'no-store' }); if (!r.ok) return null; foglio = (await r.text()).split(/\r?\n/).slice(1); }
       const out = { n: 0, voci: {} };
       foglio.forEach(riga => {
         const m = riga.match(/,"?gioco:([\w-]+)"?,"?([^"]*)"?\s*$/); if (!m || m[1] !== id) return;
