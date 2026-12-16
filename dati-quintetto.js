@@ -67,7 +67,7 @@ window.TSC_QUINTETTO = {
     modulo: "https://docs.google.com/forms/d/e/1FAIpQLScDZVEh0qg0a_1kJAqhwwFpEeRUkQDuahdtdC1iqiEIhAUZig/formResponse",   // modulo «TSC · voti del sito» (account evox.gg)
     campoRuolo: "entry.1566185397",
     campoGiocatore: "entry.1301158404",
-    foglio: "https://docs.google.com/spreadsheets/d/1qU0cqGO5gb1-V4XnbiVjsLnVdToAa2U4Hsp9iTOYft4/pub?output=csv",   // «TSC · voti del sito (risposte)», pubblicato sul web in CSV
+    foglio: "https://docs.google.com/spreadsheets/d/e/2PACX-1vR2lf9qwXQsouSFztZAniZOg_k5G_WqHri17WSD6FUQxZnxB-b5sHh4xvN6myeKO-gRQ-B-11puh5lg/pub?output=csv",   // «TSC · voti del sito (risposte)», pubblicato sul web in CSV
     pesoChat: 30                      // la scelta della community (dalla chat) vale come questi voti di partenza, divisi in percentuale
   }
 };
