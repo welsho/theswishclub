@@ -2,7 +2,10 @@
 (() => {
   'use strict';
   const G = window.TSCG, esc = G.esc, D = window.TSC, FOTO = window.TSC_FOTO || {}, LIVE = (window.TSC_LIVE || {}).ilpiugrande;
-  const H = ['lorenzo', 'prof', 'pasquale', 'editor'], NH = h => D.host[h].nome, DI = h => { const n = NH(h); return n.startsWith('IL ') ? 'DEL ' + n.slice(3) : 'DI ' + n; };
+  const H = ['lorenzo', 'prof', 'pasquale', 'editor'], NH = h => { const n = D.host[h].nome; return n === 'EDITOR' ? "L'EDITOR" : n; };   // l'editor ha sempre l'articolo
+  // preposizione + nome: «DEL PROF», «DELL'EDITOR», «DI LORENZO»; «AL PROF», «ALL'EDITOR», «A LORENZO»
+  const PREP = (h, sem, art, ap) => { const n = NH(h); return n.startsWith('IL ') ? art + ' ' + n.slice(3) : n.startsWith("L'") ? ap + n.slice(2) : sem + ' ' + n; };
+  const DI = h => PREP(h, 'DI', 'DEL', "DELL'"), AA = h => PREP(h, 'A', 'AL', "ALL'");
   const live = id => LIVE && LIVE.categorie.find(c => c.id === id);
   G.avvia({
     id: 'ilpiugrande', titolo: 'IL PIÙ GRANDE...', voci: D.categorie,
@@ -37,7 +40,7 @@
       box.innerHTML = `<h2 class="tsc gtit">I TUOI PIÙ GRANDI</h2>
         <div class="fstat">${LIVE ? `<div><b>${club}/6</b><span>COME IL CLUB IN LIVE</span></div><div><b>${chat}/6</b><span>COME LA CHAT</span></div>` : ''}<div><b>${esc(NH(sim))}</b><span>HAI IL SUO GUSTO: ${gusto[sim]} SCELTE SU 6</span></div></div>
         ${righe.join('')}`;
-      return { sotto: `COME IL CLUB IN ${club} SU 6 · GUSTO DA ${NH(sim)}`, righe: img, testo: 'I miei più grandi secondo The Swish Club' };
+      return { sotto: `COME IL CLUB IN ${club} SU 6 · GUSTO SIMILE ${AA(sim)}`, righe: img, testo: 'I miei più grandi secondo The Swish Club' };
     }
   });
 })();

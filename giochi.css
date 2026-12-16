@@ -101,3 +101,5 @@
 .fst{text-align:right}.fst b{color:#ffd23f;letter-spacing:1px}
 .gnota{font:bold 14px/1.4 Arial,sans-serif;color:var(--beige);max-width:640px;margin:16px auto 0}
 .giochi .glista .ruolo{min-height:120px}
+/* leggibilità: testi sullo sfondo in verde con ombra nera (non panna) */
+.gchi2,.fsub,.gnota,.gnoz{color:var(--lime);text-shadow:0 0 3px #000,0 0 6px #000,2px 2px 0 #000}

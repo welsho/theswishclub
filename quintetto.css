@@ -216,3 +216,5 @@ main{max-width:1000px;margin:0 auto;padding:6px 12px 0}
 .psocial a{font-size:24px;padding:14px 18px 8px}
 .prossimo .vtesta a{display:contents}
 @media (prefers-reduced-motion:reduce){.pgufo,.ppalla,.pombra{animation:none}}
+/* leggibilità: i testi appoggiati direttamente sullo sfondo a strisce sono verdi con un'ombra nera, mai color panna */
+.nota,.gchi,.fstato,.vsez2,.ptesto,.tproi p,.tcamp small,.gtesta,.ffin,.piede{color:var(--lime);text-shadow:0 0 3px #000,0 0 6px #000,2px 2px 0 #000}
