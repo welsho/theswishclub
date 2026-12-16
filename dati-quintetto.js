@@ -22,7 +22,7 @@ window.TSC_QUINTETTO = {
   sottoCommunity: "SCELTO DA VOI: VOTO SUL SITO + CHAT IN LIVE",
 
   ruoli: [
-    { id: "play",       nome: "PLAYMAKER",   gioco: "uwufufu-play.html", dati: "dati-uwufufu.js", cartella: "play", video: "", chiusura: "2026-12-21T23:59" },
+    { id: "play",       nome: "PLAYMAKER",   gioco: "uwufufu-play.html", dati: "dati-uwufufu.js", cartella: "play", video: "https://www.youtube.com/watch?v=Q_Cw0zy4dyY", chiusura: "2026-12-21T23:59" },
     { id: "guardia",    nome: "GUARDIA" },
     { id: "alapiccola", nome: "ALA PICCOLA" },
     { id: "alagrande",  nome: "ALA GRANDE" },
@@ -40,10 +40,10 @@ window.TSC_QUINTETTO = {
   youtube: { canale: "https://www.youtube.com/@TheSwishClub", idCanale: "UCaOZ4-3Dk1ygkF7hxtt6jYQ", video: [],
     // il video lungo del canale mostrato nel riquadro di ogni pagina (scelto per argomento). Vuoto = gli ultimi video del canale.
     pagine: {
-      club:          "https://www.youtube.com/watch?v=3mJm7Ff8eDk",   // Warriors, la miglior dinastia di sempre?
-      community:     "https://www.youtube.com/watch?v=6uYz0uesAGs",   // NBA History: ha ragione la chat
-      tscfufu:       "https://www.youtube.com/watch?v=OdPUWvYJuo0",   // E se...? I What If NBA (UWUFUFU)
-      tabelloni:     "https://www.youtube.com/watch?v=OdPUWvYJuo0",   // E se...? I What If NBA (UWUFUFU)
+      club:          "https://www.youtube.com/watch?v=Q_Cw0zy4dyY",   // UWUFUFU sul miglior play di sempre (la live del TSCFUFU playmaker)
+      community:     "https://www.youtube.com/watch?v=Q_Cw0zy4dyY",   // UWUFUFU sul miglior play di sempre
+      tscfufu:       "https://www.youtube.com/watch?v=Q_Cw0zy4dyY",   // UWUFUFU sul miglior play di sempre
+      tabelloni:     "https://www.youtube.com/watch?v=Q_Cw0zy4dyY",   // UWUFUFU sul miglior play di sempre
       giochi:        "https://www.youtube.com/watch?v=ED_3n29Hiss",   // Le nostre hot takes
       prossimamente: "https://www.youtube.com/watch?v=0_kJGSdrLBo",   // TSC Ep. 0 con Tommy Marino
       ilpiugrande:   "https://www.youtube.com/watch?v=6uYz0uesAGs",   // NBA History: ha ragione la chat

@@ -10,9 +10,9 @@
    finché non è collegato, la classifica della community non compare.
    ===================================================================================== */
 window.TSC_GIOCHI = {
-  tscfufu:     { nome: "TSCFUFU", riga: "Tutti i tornei uno contro uno: il quintetto all time ruolo per ruolo, e non solo", pagina: "gioca.html" },
+  tscfufu:     { nome: "TSCFUFU", riga: "Tutti i tornei uno contro uno: il quintetto all time ruolo per ruolo, e non solo", pagina: "gioca.html", video: "https://www.youtube.com/watch?v=Q_Cw0zy4dyY" },
   ilpiugrande: { nome: "IL PIÙ GRANDE...", riga: "Sei categorie, quattro giocatori proposti dal club: scegli il tuo", pagina: "gioca-il-piu-grande.html", video: "", live: true },
-  tierlist:    { nome: "TIER LIST: LA RESA DEI CONTI", riga: "Rimetti le 30 squadre NBA nelle tre fasce del club, poi confrontati con la live", pagina: "gioca-tierlist.html", video: "", live: true },
+  tierlist:    { nome: "TIER LIST: LA RESA DEI CONTI", riga: "Rimetti le 30 squadre NBA nelle tre fasce del club, poi confrontati con la live", pagina: "gioca-tierlist.html", video: "https://www.youtube.com/watch?v=JGfb3fPW03A", live: true },
   npc:         { nome: "NPC O STAR?", riga: "Stagione da protagonista o da comparsa? Decidi giocatore per giocatore", pagina: "gioca-npc-o-star.html", video: "" },
   wanted:      { nome: "NBA GTA WANTED LEVEL", riga: "Guarda il caso, dai da 1 a 6 stelle, poi scopri la sanzione vera", pagina: "gioca-wanted-level.html", video: "" }
 };

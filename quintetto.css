@@ -132,7 +132,7 @@ main{max-width:1000px;margin:0 auto;padding:6px 12px 0}
 .ffin{font-size:20px;margin-top:12px;color:#fff}
 .fstato{font:bold 17px/1.4 Arial,sans-serif;color:var(--beige);max-width:620px;margin:14px auto 0}
 #tscvideo .vt span{cursor:pointer}
-#tscvideo.chiuso iframe{display:none}
+#tscvideo.chiuso iframe{height:0;aspect-ratio:auto}   /* nascosto ma vivo: il video continua a suonare */
 @media (max-width:600px){.vtesta{gap:10px;padding-top:8px}.vtesta img{width:64px}.vtesta .marchio{font-size:15px;padding:6px 10px 2px}#sotto{padding-bottom:90px}}
 @media (min-width:900px){#coppia{max-width:780px;margin:0 auto}}
 

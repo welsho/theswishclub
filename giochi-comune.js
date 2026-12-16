@@ -152,6 +152,5 @@
 
   window.TSCG = { avvia, foto, immagine, condividi, community, invia, pc, esc, attivo, leggi, scrivi };
   $('#social') && ($('#social').innerHTML = T.social());
-  T.video(cfg.id);
-  const vb = document.getElementById('tscvideo'); if (vb) vb.classList.add('chiuso');   // nei giochi il riquadro video parte chiuso
+  T.video(cfg.id, { chiuso: true, auto: cfg.id !== 'wanted' });   // nei giochi parte ridotto; in Wanted Level no (ci sono i video dei casi)
 })();

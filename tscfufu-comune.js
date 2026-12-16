@@ -139,21 +139,59 @@
   }
 
   // riquadro video ancorato: fa girare le puntate TSCFUFU (o gli ultimi video del canale) + social
-  function video(chiave) {                             // chiave = la pagina (vedi youtube.pagine): mostra il suo video, poi le puntate TSCFUFU
+  /* Riquadro video. Parte da solo appena si apre la pagina: senza audio se il browser non lo permette
+     (i browser bloccano l'avvio con l'audio finché non si tocca la pagina).
+     Se si cambia pagina mentre un video è in riproduzione, la pagina nuova riprende lo stesso video dallo stesso punto.
+     Se lo si mette in pausa o si chiude il riquadro, la pagina nuova mostra il suo video. */
+  const KVID = 'tsc_video_in_corso';
+  function video(chiave, opz = {}) {                   // chiave = la pagina (vedi youtube.pagine); opz.auto false = non parte da solo
     if (location.protocol === 'file:') return;         // YouTube non parte nelle pagine aperte come file
     const y = Q.youtube || {}; chiave = chiave || document.body.dataset.pagina;
-    const ids = [...new Set([(y.pagine || {})[chiave], ...(y.video || []), ...tutti().map(r => r.video)]
-      .map(u => (String(u || '').match(/(?:v=|youtu\.be\/|embed\/|live\/|shorts\/)([\w-]{11})/) || [])[1]).filter(Boolean))];
+    const idDi = u => (String(u || '').match(/(?:v=|youtu\.be\/|embed\/|live\/|shorts\/)([\w-]{11})/) || [])[1];
+    const ids = [...new Set([(y.pagine || {})[chiave], ...(y.video || []), ...tutti().map(r => r.video)].map(idDi).filter(Boolean))];
+    let prima = null; try { prima = JSON.parse(sessionStorage.getItem(KVID)); } catch (e) {}
+    const segue = prima && prima.playing && prima.id;   // un video stava andando nella pagina prima
+    if (!ids.length && !segue && !y.idCanale) return;
     const pag = !!(y.pagine || {})[chiave];
-    const src = ids.length ? `https://www.youtube.com/embed/${ids[0]}?playlist=${ids.join(',')}&loop=1&rel=0` : y.idCanale ? `https://www.youtube.com/embed/videoseries?list=UU${y.idCanale.slice(2)}&rel=0` : '';
-    if (!src) return;
     const b = document.createElement('div'); b.id = 'tscvideo';
-    b.innerHTML = `<div class="vt"><span>▶ ${ids.length ? (pag ? 'DAL CANALE' : 'LE PUNTATE TSCFUFU') : 'I VIDEO DI TSC'}</span><a href="${esc(y.canale || '#')}" target="_blank" rel="noopener">ISCRIVITI</a><button title="Chiudi" aria-label="Chiudi il video">×</button></div><iframe src="${src}" title="Video di The Swish Club" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    b.querySelector('button').onclick = () => b.remove();
-    if (innerWidth <= 600) b.classList.add('chiuso');     // sul telefono parte ridotto a una striscia: si apre con un tocco
+    b.innerHTML = `<div class="vt"><span>▶ ${segue ? 'IN RIPRODUZIONE' : ids.length ? (pag ? 'DAL CANALE' : 'LE PUNTATE TSCFUFU') : 'I VIDEO DI TSC'}</span><a href="${esc(y.canale || '#')}" target="_blank" rel="noopener">ISCRIVITI</a><button title="Chiudi" aria-label="Chiudi il video">×</button></div><div id="tscvideoplayer"></div>`;
+    if (innerWidth <= 600 || opz.chiuso) b.classList.add('chiuso');   // sul telefono e nei giochi parte ridotto a una striscia
     b.querySelector('.vt span').onclick = () => b.classList.toggle('chiuso');
     document.body.appendChild(b);
+    const primo = segue ? prima.id : ids[0], resto = ids.filter(i => i !== primo);
+    const auto = opz.auto !== false && (segue || !b.classList.contains('chiuso'));   // ridotto: parte solo se continua un video
+    let partito = false;                               // finché qui non è mai partito, non tocca il video salvato dalla pagina prima
+    let pl = null, conMuto = !(segue && prima.audio);
+    const salva = () => { try {
+      if (!pl || !pl.getVideoData) return;
+      const st = pl.getPlayerState(); if (st === 1) partito = true; if (!partito) return;
+      const id = (pl.getVideoData() || {}).video_id || primo;
+      sessionStorage.setItem(KVID, JSON.stringify({ id, t: Math.floor(pl.getCurrentTime() || 0), playing: st === 1 || st === 3, audio: !pl.isMuted() }));
+    } catch (e) {} };
+    b.querySelector('button').onclick = () => { try { pl && pl.pauseVideo(); } catch (e) {} partito = false; pl = null; sessionStorage.removeItem(KVID); b.remove(); };   // chiuso: la pagina dopo non lo riprende
+    addEventListener('pagehide', salva);
+    const crea = () => {
+      const pv = { rel: 0, playsinline: 1, autoplay: auto ? 1 : 0, mute: auto && conMuto ? 1 : 0, start: segue ? prima.t : 0 };
+      if (!primo && y.idCanale) Object.assign(pv, { listType: 'playlist', list: 'UU' + y.idCanale.slice(2) });
+      else if (resto.length) pv.playlist = [primo, ...resto].join(',');   // il primo va ripetuto, se no YouTube salta al secondo
+      pl = new YT.Player('tscvideoplayer', { videoId: primo || undefined, playerVars: pv, events: {
+        onReady: e => {
+          if (!auto) return;
+          e.target.playVideo();
+          // se il browser blocca l'avvio con l'audio, riparte senza audio
+          setTimeout(() => { try { if (e.target.getPlayerState() !== 1 && !e.target.isMuted()) { e.target.mute(); e.target.playVideo(); } } catch (x) {} }, 1500);
+        },
+        onStateChange: salva
+      } });
+      setInterval(() => { try { if (pl && pl.getPlayerState() === 1) salva(); } catch (e) {} }, 2000);
+    };
+    if (window.YT && YT.Player) crea();
+    else {
+      const prec = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prec && prec(); crea(); };
+      if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) { const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc); }
+    }
   }
+
   const social = () => (Q.social || []).filter(s => s.url).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.nome)}</a>`).join('');
 
   window.TSCQ = { Q, tutti, ruolo, esc, carica, dati, risultato, giocatore, ritratto, proiezione, statoVoto, pc, classifica, sceltaCommunity, sceltaTsc, inviaVoto, mioVoto, video, social, sitoAttivo: () => sitoAttivo };
