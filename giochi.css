@@ -121,3 +121,23 @@
 .rv.sopra .rc small{white-space:normal;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .rc i{display:block;font:bold 10px/1.2 Arial,sans-serif;font-style:normal;color:#bbb;margin-top:2px;text-shadow:0 0 3px #000}
 .rc.tu i{color:var(--lime)}
+/* tier list semplice (stagione 26/27): il tabellone a righe come la tier list di ottobre, loghi su fondo bianco */
+.tlb{display:grid;gap:4px;background:#1a1a1a;border:4px solid #000;border-radius:14px;padding:6px;margin:12px 0 0}
+.tlr{display:grid;grid-template-columns:clamp(92px,22vw,150px) 1fr;align-items:stretch;gap:0;width:100%;min-height:clamp(54px,12vw,78px);background:#111;border:0;border-radius:8px;overflow:hidden;padding:0;font-family:var(--font);text-align:left}
+button.tlr{cursor:pointer;transition:transform .12s,opacity .3s,filter .3s}
+button.tlr:hover{transform:translateX(4px)}
+.tlr>b{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--c);color:#000;font-weight:normal;font-size:clamp(15px,3.4vw,24px);line-height:1;padding:6px 4px 2px}
+.tlg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;align-content:center}
+.tlq{display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:6px;padding:3px 3px 1px;width:clamp(40px,9.5vw,62px)}
+.tlq img{width:100%;aspect-ratio:1;object-fit:contain}
+.tlq small{font:bold 9px/1.2 Arial,sans-serif;color:#000}
+.tlr.scelta{outline:4px solid var(--lime);outline-offset:-4px}
+.garea.deciso .tlr:not(.scelta){opacity:.45;filter:grayscale(.8)}
+.tlbianco{background:#fff;border-radius:12px;padding:6px}
+.fdiv img.tlbianco{border-radius:8px;padding:3px}
+/* riepilogo con tante scelte su una riga sola (sei fasce) */
+.rv.tante{grid-template-columns:minmax(74px,.8fr) 5fr;gap:6px}
+.rv.tante .rc{padding:7px 1px 4px}
+.rv.tante .rc b{font-size:clamp(12px,2.9vw,21px)}
+.rv.tante .rc small{font-size:clamp(8px,1.7vw,12px)}
+@media (max-width:520px){.rv.tante{grid-template-columns:1fr}.rv.tante .rvt img{width:26px;height:26px}}

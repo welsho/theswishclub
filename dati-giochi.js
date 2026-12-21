@@ -12,7 +12,8 @@
 window.TSC_GIOCHI = {
   tscfufu:     { nome: "TSCFUFU", riga: "Tutti i tornei uno contro uno: il quintetto all time ruolo per ruolo, e non solo", pagina: "gioca.html", video: "https://www.youtube.com/watch?v=Q_Cw0zy4dyY" },
   ilpiugrande: { nome: "IL PIÙ GRANDE...", riga: "Sei categorie, quattro giocatori proposti dal club: scegli il tuo", pagina: "gioca-il-piu-grande.html", video: "", live: true },
-  tierlist:    { nome: "TIER LIST: LA RESA DEI CONTI", riga: "Rimetti le 30 squadre NBA nelle tre fasce del club, poi confrontati con la live", pagina: "gioca-tierlist.html", video: "https://www.youtube.com/watch?v=JGfb3fPW03A", live: true },
+  tier2627:    { nome: "TIER LIST NBA STAGIONE 26/27", riga: "Le 30 squadre NBA nelle sei fasce del club, da Contender a Regia: fai la tua e confrontala con quella di ottobre", pagina: "gioca-tier-2627.html", video: "https://www.youtube.com/watch?v=JGfb3fPW03A" },
+  tierlist:    { nome: "LA RESA DEI CONTI: GIUDICA IL CLUB", riga: "A ottobre il club ha fatto la sua tier list: squadra per squadra, decidi tu se ci aveva visto giusto", pagina: "gioca-tierlist.html", video: "https://www.youtube.com/watch?v=JGfb3fPW03A", live: true },
   npc:         { nome: "NPC O STAR?", riga: "Stagione da protagonista o da comparsa? Decidi giocatore per giocatore", pagina: "gioca-npc-o-star.html", video: "" },
   wanted:      { nome: "NBA GTA WANTED LEVEL", riga: "Guarda il caso, dai da 1 a 6 stelle, poi scopri la sanzione vera", pagina: "gioca-wanted-level.html", video: "" }
 };

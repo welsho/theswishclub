@@ -82,7 +82,7 @@ body.obs{overflow:hidden}
 #tscvideo .vt span{flex:1;color:var(--lime);padding-top:3px}
 #tscvideo .vt a{background:var(--arancio);color:#000;text-decoration:none;border-radius:7px;padding:6px 8px 2px}
 #tscvideo .vt button{background:none;border:0;color:var(--beige);font:24px/1 Arial,sans-serif;cursor:pointer;padding:0 4px}
-#tscvideo iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+#tscvideo iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0}
 @media (max-width:600px){#tscvideo{width:230px}}
 
 /* ---------------------------------------------------------------- sito di voto: pagina normale, pensata per il telefono */

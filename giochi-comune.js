@@ -98,7 +98,8 @@
 
   // ------------------------------------------------------------------ il motore di una partita
   /* cfg: { id, titolo (per l'immagine), voci: [...], chiave: v => id della voce,
-           mostra(voce, box, scegli)   disegna la voce e chiama scegli(scelta) al tocco
+           mostra(voce, box, scegli, fatte)   disegna la voce e chiama scegli(scelta) al tocco; fatte = le scelte già fatte
+           video: { suo, etichetta }   (facoltativo) il video della pagina parte da solo, anche se prima ne andava un altro
            rivela(voce, scelta, box)   (facoltativo) dopo la scelta mostra qualcosa e aspetta «AVANTI»
            fine(risposte, box, extra)  disegna il riepilogo; extra = { comm } · ritorna { righe, sotto } per l'immagine
            recap: { nome(voce), logo(voce), opzioni(voce) → [{ k, nome, colore, nota }], extra(voce, conteggi, totale) }
@@ -110,7 +111,7 @@
       cfg.voci.map(v => {
         const id = K(v), cv = comm.voci[id] || {}, opz = R.opzioni(v), tot = opz.reduce((a, o) => a + (cv[o.k] || 0), 0), tu = String(risposte[id]);
         const logo = R.logo && R.logo(v), ex = R.extra && tot ? R.extra(v, cv, tot) : '';
-        return `<div class="rv${opz.length > 3 ? ' sopra' : ''}"><div class="rvt">${logo ? `<img src="${esc(logo)}" alt="">` : ''}<b>${esc(R.nome(v))}</b>${ex ? `<small>${esc(ex)}</small>` : ''}</div>
+        return `<div class="rv${R.inlinea ? (opz.length > 4 ? ' tante' : '') : opz.length > 3 ? ' sopra' : ''}"><div class="rvt">${logo ? `<img src="${esc(logo)}" alt="">` : ''}<b>${esc(R.nome(v))}</b>${ex ? `<small>${esc(ex)}</small>` : ''}</div>
           <div class="rcs" style="--n:${opz.length}">${opz.map(o => { const q = tot ? (cv[o.k] || 0) / tot : 0; return `<div class="rc${String(o.k) === tu ? ' tu' : ''}" style="--v:${(q * 100).toFixed(1)}%${o.colore ? ';--c:' + o.colore : ''}"><b>${tot ? Math.round(q * 100) + '%' : '–'}</b><small>${esc(o.nome)}</small>${o.nota ? `<i>${esc(o.nota)}</i>` : ''}</div>`; }).join('')}</div></div>`;
       }).join('');
     return s;
@@ -137,7 +138,7 @@
             area.appendChild(box); box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }, 250);
         } else setTimeout(() => { S.i++; salva(); voce(); }, 380);
-      });
+      }, S.r);                                        // S.r = le scelte fatte finora (per chi le vuole mostrare)
     }
     $('#gindietro').onclick = () => { if (!S.i) return; S.i--; delete S.r[K(cfg.voci[S.i])]; salva(); voce(); };
     async function finale() {
@@ -165,7 +166,7 @@
       scrollTo({ top: 0 });
     }
     voce();
-    T.video(cfg.id, { chiuso: true, auto: cfg.id !== 'wanted' });   // nei giochi parte ridotto; in Wanted Level no (ci sono i video dei casi)
+    T.video(cfg.id, cfg.video || { chiuso: true, auto: cfg.id !== 'wanted' });   // nei giochi parte ridotto; in Wanted Level no (ci sono i video dei casi)
   }
 
   window.TSCG = { avvia, foto, immagine, condividi, community, invia, pc, esc, attivo, leggi, scrivi };
