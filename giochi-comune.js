@@ -100,7 +100,21 @@
   /* cfg: { id, titolo (per l'immagine), voci: [...], chiave: v => id della voce,
            mostra(voce, box, scegli)   disegna la voce e chiama scegli(scelta) al tocco
            rivela(voce, scelta, box)   (facoltativo) dopo la scelta mostra qualcosa e aspetta «AVANTI»
-           fine(risposte, box, extra)  disegna il riepilogo; extra = { comm } · ritorna { righe, sotto } per l'immagine } */
+           fine(risposte, box, extra)  disegna il riepilogo; extra = { comm } · ritorna { righe, sotto } per l'immagine
+           recap: { nome(voce), logo(voce), opzioni(voce) → [{ k, nome, colore, nota }], extra(voce, conteggi, totale) }
+                                       le percentuali di tutte le scelte fatte sul sito, voce per voce } */
+  function recap(cfg, risposte, comm, K) {
+    const R = cfg.recap, n = comm ? comm.n : 0; if (!R || !n) return null;
+    const s = document.createElement('section'); s.className = 'rcp';
+    s.innerHTML = `<h3 class="fsub lime">LE SCELTE DELLA COMMUNITY</h3><p class="gnota rcn">${n} ${n === 1 ? 'PARTITA GIOCATA' : 'PARTITE GIOCATE'} SUL SITO · IN VERDE LA TUA SCELTA</p>` +
+      cfg.voci.map(v => {
+        const id = K(v), cv = comm.voci[id] || {}, opz = R.opzioni(v), tot = opz.reduce((a, o) => a + (cv[o.k] || 0), 0), tu = String(risposte[id]);
+        const logo = R.logo && R.logo(v), ex = R.extra && tot ? R.extra(v, cv, tot) : '';
+        return `<div class="rv${opz.length > 3 ? ' sopra' : ''}"><div class="rvt">${logo ? `<img src="${esc(logo)}" alt="">` : ''}<b>${esc(R.nome(v))}</b>${ex ? `<small>${esc(ex)}</small>` : ''}</div>
+          <div class="rcs" style="--n:${opz.length}">${opz.map(o => { const q = tot ? (cv[o.k] || 0) / tot : 0; return `<div class="rc${String(o.k) === tu ? ' tu' : ''}" style="--v:${(q * 100).toFixed(1)}%${o.colore ? ';--c:' + o.colore : ''}"><b>${tot ? Math.round(q * 100) + '%' : '–'}</b><small>${esc(o.nome)}</small>${o.nota ? `<i>${esc(o.nota)}</i>` : ''}</div>`; }).join('')}</div></div>`;
+      }).join('');
+    return s;
+  }
   function avvia(cfg) {
     const N = cfg.voci.length, K = cfg.chiave || (v => v.id);
     let S = leggi(cfg.id); if (!S || !S.r || S.v !== 1) S = { v: 1, i: 0, r: {} };
@@ -129,12 +143,15 @@
     async function finale() {
       $('#ggioco').hidden = true; const box = $('#gfine'); box.hidden = false; box.innerHTML = '';
       barra.style.width = '100%';
-      const st = await invia(cfg.id, S.r), comm = await community(cfg.id);
+      const st = await invia(cfg.id, S.r); let comm = await community(cfg.id);
+      // il foglio si aggiorna con qualche minuto di ritardo: la partita appena inviata si conta subito, così il riepilogo c'è sempre
+      if (st === 'inviato') { comm = comm || { n: 0, voci: {} }; comm.n++; for (const k in S.r) { const o = comm.voci[k] || (comm.voci[k] = {}); o[S.r[k]] = (o[S.r[k]] || 0) + 1; } }
       const corpo = document.createElement('div'); box.appendChild(corpo);
       const img = cfg.fine(S.r, corpo, { comm, pc }) || {};
       const nota = document.createElement('p'); nota.className = 'gnota';
       nota.textContent = st === 'inviato' ? 'LE TUE SCELTE SONO ENTRATE NELLA CLASSIFICA DELLA COMMUNITY.' : st === 'gia' ? 'LE TUE SCELTE ERANO GIÀ STATE CONTATE: VALE LA PRIMA PARTITA.' : st === 'locale' ? 'LA CLASSIFICA DELLA COMMUNITY APRE PRESTO: INTANTO LE TUE SCELTE RESTANO SU QUESTO DISPOSITIVO.' : 'NON SONO RIUSCITO A INVIARE LE TUE SCELTE: RIPROVA PIÙ TARDI.';
       box.appendChild(nota);
+      const rc = recap(cfg, S.r, comm, K); if (rc) box.appendChild(rc);
       const bot = document.createElement('div'); bot.className = 'gbot';
       const bi = document.createElement('button'); bi.className = 'btn verde'; bi.textContent = '⇩ IMMAGINE DA CONDIVIDERE';
       bi.onclick = async () => { bi.disabled = true; bi.textContent = 'PREPARO L\'IMMAGINE…'; const b = await immagine({ titolo: cfg.titolo, sotto: img.sotto, righe: img.righe || [], piede: img.piede }); await condividi(b, 'tsc-' + cfg.id + '.png', img.testo); bi.disabled = false; bi.textContent = '⇩ IMMAGINE DA CONDIVIDERE'; };
@@ -148,9 +165,9 @@
       scrollTo({ top: 0 });
     }
     voce();
+    T.video(cfg.id, { chiuso: true, auto: cfg.id !== 'wanted' });   // nei giochi parte ridotto; in Wanted Level no (ci sono i video dei casi)
   }
 
   window.TSCG = { avvia, foto, immagine, condividi, community, invia, pc, esc, attivo, leggi, scrivi };
   $('#social') && ($('#social').innerHTML = T.social());
-  T.video(cfg.id, { chiuso: true, auto: cfg.id !== 'wanted' });   // nei giochi parte ridotto; in Wanted Level no (ci sono i video dei casi)
 })();

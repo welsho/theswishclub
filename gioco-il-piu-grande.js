@@ -21,6 +21,7 @@
       });
       box.appendChild(g);
     },
+    recap: { nome: c => c.titolo, opzioni: c => H.map(h => ({ k: h, nome: c.scelte[h].nome, nota: DI(h) })) },
     fine(r, box, { comm, pc }) {
       let club = 0, chat = 0; const gusto = {}; H.forEach(h => gusto[h] = 0);
       const righe = [], img = [];

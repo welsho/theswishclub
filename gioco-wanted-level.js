@@ -25,6 +25,8 @@
     rivela(c, n, box) {
       box.innerHTML = `<small>LA TUA SENTENZA: ${stelle(n)} ${esc(LV[n - 1] || '')}</small><h3>COSA SUCCESSE DAVVERO</h3><p>${esc(c.sanzione || '')}</p>`;
     },
+    recap: { nome: c => c.corto || c.titolo, opzioni: () => LV.map((_, i) => ({ k: i + 1, nome: (i + 1) + '★', colore: '#c9a227' })),
+      extra: (c, cv, tot) => { let t = 0; for (const k in cv) t += +k * cv[k]; return 'MEDIA ' + (t / tot).toFixed(1).replace('.', ',') + ' ★'; } },
     fine(r, box, { comm }) {
       const ord = D.casi.slice().sort((a, b) => r[b.id] - r[a.id]);
       const media = c => { const cv = comm && comm.voci[c.id]; if (!cv) return ''; let t = 0, n = 0; for (const k in cv) { t += +k * cv[k]; n += cv[k]; } return n ? (t / n).toFixed(1).replace('.', ',') : ''; };

@@ -18,6 +18,7 @@
       [['s', 'STAR', 'STAGIONE DA PROTAGONISTA'], ['n', 'NPC', 'STAGIONE DA COMPARSA']].forEach(([k, t, s]) => { const b = document.createElement('button'); b.className = 'gsn ' + k; b.innerHTML = `<b>${t}</b><span>${s}</span>`; b.onclick = () => { b.classList.add('scelta'); scegli(k); }; g.appendChild(b); });
       box.appendChild(g);
     },
+    recap: { nome: p => p.corto || p.nome, opzioni: () => [{ k: 's', nome: 'STAR', colore: '#2e9e45' }, { k: 'n', nome: 'NPC', colore: '#c23b2e' }] },
     fine(r, box, { comm, pc }) {
       const star = D.giocatori.filter(p => r[p.id] === 's'), npc = D.giocatori.filter(p => r[p.id] === 'n');
       const cella = p => { const cv = comm && comm.voci[p.id], tot = cv ? (cv.s || 0) + (cv.n || 0) : 0; return `<div class="fnpc">${G.foto(p.foto ? 'npc/' + p.foto : '', p.nome, 'mini').outerHTML}<b>${esc(p.corto || p.nome)}</b>${tot ? `<span>COMMUNITY: ${pc(cv.s || 0, tot)} STAR</span>` : ''}</div>`; };

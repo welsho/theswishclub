@@ -19,6 +19,7 @@
       FA.forEach(f => { const b = document.createElement('button'); b.className = 'gfascia'; b.style.setProperty('--c', f.colore); b.innerHTML = `<b>${esc(f.nome)}</b><span>${esc(f.spiega)}</span>`; b.onclick = () => { b.classList.add('scelta'); scegli(f.n); }; g.appendChild(b); });
       box.appendChild(g);
     },
+    recap: { nome: s => s.id, logo: s => 'loghi/' + s.id + '.svg', opzioni: () => FA.map(f => ({ k: f.n, nome: f.breve || f.nome, colore: f.colore })) },
     fine(r, box, { comm, pc }) {
       let conLive = 0, conChat = 0, nChat = 0; const club = {}; (D.conduttori || []).forEach(c => club[c] = [0, 0]);
       const diverse = [];
