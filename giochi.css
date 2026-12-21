@@ -141,3 +141,7 @@ button.tlr:hover{transform:translateX(4px)}
 .rv.tante .rc b{font-size:clamp(12px,2.9vw,21px)}
 .rv.tante .rc small{font-size:clamp(8px,1.7vw,12px)}
 @media (max-width:520px){.rv.tante{grid-template-columns:1fr}.rv.tante .rvt img{width:26px;height:26px}}
+/* voce già fatta: la scelta resta segnata (si può cambiare) */
+.garea:not(.deciso) .gia{outline:5px solid var(--lime);outline-offset:3px;box-shadow:0 0 0 9px rgba(181,242,61,.25)}
+.garea:not(.deciso) .tlr.gia{outline-offset:-4px;box-shadow:none}
+.garea:not(.deciso) .tlr.gia>b::after{content:"✓";margin-left:6px}

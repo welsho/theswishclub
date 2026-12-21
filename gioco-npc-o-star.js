@@ -15,7 +15,7 @@
         <ul class="gnoz">${(p.nozioni || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul>${cred(p)}</div>`);
       box.appendChild(c);
       const g = document.createElement('div'); g.className = 'gdue';
-      [['s', 'STAR', 'STAGIONE DA PROTAGONISTA'], ['n', 'NPC', 'STAGIONE DA COMPARSA']].forEach(([k, t, s]) => { const b = document.createElement('button'); b.className = 'gsn ' + k; b.innerHTML = `<b>${t}</b><span>${s}</span>`; b.onclick = () => { b.classList.add('scelta'); scegli(k); }; g.appendChild(b); });
+      [['s', 'STAR', 'STAGIONE DA PROTAGONISTA'], ['n', 'NPC', 'STAGIONE DA COMPARSA']].forEach(([k, t, s]) => { const b = document.createElement('button'); b.className = 'gsn ' + k; b.dataset.k = k; b.innerHTML = `<b>${t}</b><span>${s}</span>`; b.onclick = () => { b.classList.add('scelta'); scegli(k); }; g.appendChild(b); });
       box.appendChild(g);
     },
     recap: { nome: p => p.corto || p.nome, opzioni: () => [{ k: 's', nome: 'STAR', colore: '#2e9e45' }, { k: 'n', nome: 'NPC', colore: '#c23b2e' }] },

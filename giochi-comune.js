@@ -121,26 +121,41 @@
     let S = leggi(cfg.id); if (!S || !S.r || S.v !== 1) S = { v: 1, i: 0, r: {} };
     const salva = () => scrivi(cfg.id, S);
     const area = $('#garea'), barra = $('#gbarra'), conta = $('#gconta');
+    const avanti = $('#gavanti');
+    const manca = v => S.r[K(v)] == null, fatte = () => cfg.voci.filter(v => !manca(v)).length;
+    // dopo una scelta: la prossima voce ancora da fare (ripartendo dall'inizio se serve); se non ne mancano, la partita si chiude
+    function prossima() {
+      for (let d = 1; d <= N; d++) { const j = (S.i + d) % N; if (manca(cfg.voci[j])) { S.i = j; salva(); voce(); return scrollTo({ top: 0, behavior: 'smooth' }); } }
+      S.i = N; salva(); finale();
+    }
+    function rivela(v, scelta) {
+      const vecchio = area.querySelector('.grivela'); if (vecchio) vecchio.remove();
+      const box = document.createElement('div'); box.className = 'grivela'; cfg.rivela(v, scelta, box);
+      const b = document.createElement('button'); b.className = 'btn verde gavanti'; b.textContent = fatte() < N ? 'AVANTI ▸' : 'VEDI COM\'È ANDATA ▸';
+      b.onclick = prossima; box.appendChild(b); area.appendChild(box);
+      return box;
+    }
     function voce() {
-      if (S.i >= N) return finale();
-      const v = cfg.voci[S.i]; area.innerHTML = ''; area.className = 'garea';
-      barra.style.width = (S.i / N * 100) + '%'; conta.textContent = `${S.i + 1} DI ${N}`;
-      $('#gindietro').disabled = !S.i;
+      if (S.i >= N) { if (fatte() === N) return finale(); S.i = cfg.voci.findIndex(manca); }
+      const v = cfg.voci[S.i], id = K(v), gia = S.r[id], nf = fatte(); area.innerHTML = ''; area.className = 'garea';
+      barra.style.width = (nf / N * 100) + '%'; conta.textContent = `${S.i + 1} DI ${N}${nf && nf < N ? ' · MANCANO ' + (N - nf) : ''}`;
+      $('#gindietro').disabled = !S.i; if (avanti) avanti.disabled = S.i >= N - 1;
       let fatto = false;
       cfg.mostra(v, area, scelta => {
-        if (fatto) return; fatto = true; S.r[K(v)] = scelta; salva();
+        if (fatto) return; fatto = true; S.r[id] = scelta; salva();
+        area.querySelectorAll('.gia').forEach(e => e.classList.remove('gia'));
         area.classList.add('deciso');
-        if (cfg.rivela) {
-          setTimeout(() => {
-            const box = document.createElement('div'); box.className = 'grivela'; cfg.rivela(v, scelta, box);
-            const b = document.createElement('button'); b.className = 'btn verde gavanti'; b.textContent = S.i + 1 < N ? 'AVANTI ▸' : 'VEDI COM\'È ANDATA ▸';
-            b.onclick = () => { S.i++; salva(); voce(); scrollTo({ top: 0, behavior: 'smooth' }); }; box.appendChild(b);
-            area.appendChild(box); box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }, 250);
-        } else setTimeout(() => { S.i++; salva(); voce(); }, 380);
+        if (cfg.rivela) setTimeout(() => rivela(v, scelta).scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 250);
+        else setTimeout(prossima, 380);
       }, S.r);                                        // S.r = le scelte fatte finora (per chi le vuole mostrare)
+      if (gia != null) {                              // voce già fatta: si vede la scelta, e si può cambiare
+        area.querySelectorAll('[data-k]').forEach(e => { if (e.dataset.k === String(gia)) e.classList.add('gia'); });
+        if (cfg.rivela) rivela(v, gia);
+      }
     }
-    $('#gindietro').onclick = () => { if (!S.i) return; S.i--; delete S.r[K(cfg.voci[S.i])]; salva(); voce(); };
+    // avanti e indietro tra le voci, fatte o da fare: le scelte restano
+    $('#gindietro').onclick = () => { if (!S.i) return; S.i--; salva(); voce(); };
+    if (avanti) avanti.onclick = () => { if (S.i >= N - 1) return; S.i++; salva(); voce(); };
     async function finale() {
       $('#ggioco').hidden = true; const box = $('#gfine'); box.hidden = false; box.innerHTML = '';
       barra.style.width = '100%';

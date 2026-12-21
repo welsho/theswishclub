@@ -18,7 +18,7 @@
         ${q ? `<p class="gquote">«${esc(q.testo)}»<small>${esc(q.verifica ? 'IL CLUB' : q.chi || 'IL CLUB')}, LIVE DI OTTOBRE</small></p>` : ''}
         <p class="gchi2">IL CLUB CI AVEVA VISTO GIUSTO?</p>`;
       const g = document.createElement('div'); g.className = 'gfasce';
-      FA.forEach(f => { const b = document.createElement('button'); b.className = 'gfascia'; b.style.setProperty('--c', f.colore); b.innerHTML = `<b>${esc(f.nome)}</b><span>${esc(f.spiega)}</span>`; b.onclick = () => { b.classList.add('scelta'); scegli(f.n); }; g.appendChild(b); });
+      FA.forEach(f => { const b = document.createElement('button'); b.className = 'gfascia'; b.dataset.k = f.n; b.style.setProperty('--c', f.colore); b.innerHTML = `<b>${esc(f.nome)}</b><span>${esc(f.spiega)}</span>`; b.onclick = () => { b.classList.add('scelta'); scegli(f.n); }; g.appendChild(b); });
       box.appendChild(g);
     },
     recap: { nome: s => s.id, logo: s => 'loghi/' + s.id + '.svg', opzioni: () => FA.map(f => ({ k: f.n, nome: f.breve || f.nome, colore: f.colore })) },

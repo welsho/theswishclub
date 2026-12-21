@@ -13,7 +13,7 @@
       box.innerHTML = `<h2 class="gcat"><small>${esc(D.prefisso || 'IL PIÙ GRANDE...')}</small>${esc(c.titolo)}</h2>`;
       const g = document.createElement('div'); g.className = 'gquattro';
       H.forEach(h => {
-        const s = c.scelte[h], f = FOTO[s.slot] || {}, b = document.createElement('button'); b.className = 'gopz';
+        const s = c.scelte[h], f = FOTO[s.slot] || {}, b = document.createElement('button'); b.className = 'gopz'; b.dataset.k = h;
         b.appendChild(G.foto('foto/' + (f.foto || s.slot + '.jpg'), s.nome));
         b.insertAdjacentHTML('beforeend', `<div class="gn">${esc(s.nome)}</div><div class="gtag">${esc(s.tag || '')}</div><div class="gt">${esc(s.titolo || '')}</div><div class="gr">${esc(s.riga || '')}</div><div class="gchi">LA PROPOSTA ${esc(DI(h))}</div>${f.credito ? `<div class="gcred">${esc(f.credito)}</div>` : ''}`);
         b.onclick = () => { b.classList.add('scelta'); scegli(h); };

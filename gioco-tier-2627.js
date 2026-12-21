@@ -9,7 +9,7 @@
   const corto = n => n.length > 5 ? n.slice(0, 4) + '.' : n;
   const logo = s => `<span class="tlq" title="${esc(s.nome)}"><img src="loghi/${esc(s.id)}.svg" alt="${esc(s.nome)}"><small>${esc(s.id)}</small></span>`;
   // il tabellone: una riga per fascia, con dentro i loghi; scelta(squadra) = la fascia in cui sta
-  const tabellone = (scelta, tag) => FA.map(f => `<${tag} class="tlr" data-f="${f.id}" style="--c:${f.colore}"><b>${esc(f.nome)}</b><span class="tlg">${D.squadre.filter(s => scelta(s) === f.id).map(logo).join('')}</span></${tag}>`).join('');
+  const tabellone = (scelta, tag) => FA.map(f => `<${tag} class="tlr" data-f="${f.id}" data-k="${f.id}" style="--c:${f.colore}"><b>${esc(f.nome)}</b><span class="tlg">${D.squadre.filter(s => scelta(s) === f.id).map(logo).join('')}</span></${tag}>`).join('');
 
   G.avvia({
     id: 'tier2627', titolo: 'TIER LIST NBA\nSTAGIONE 26/27', voci: SQ,
@@ -17,7 +17,7 @@
     mostra(s, box, scegli, r) {
       box.innerHTML = `<div class="gsq"><img class="glogo tlbianco" src="loghi/${esc(s.id)}.svg" alt="${esc(s.nome)}">
         <div><h2>${esc(s.nome.toUpperCase())}</h2><div class="grec">IN CHE FASCIA LA METTI?</div></div></div>
-        <div class="tlb">${tabellone(q => r[q.id], 'button')}</div>`;
+        <div class="tlb">${tabellone(q => q.id !== s.id && r[q.id], 'button')}</div>`;
       box.querySelectorAll('.tlr').forEach(b => b.onclick = () => { b.classList.add('scelta'); b.querySelector('.tlg').insertAdjacentHTML('beforeend', logo(s)); scegli(b.dataset.f); });
     },
     recap: { inlinea: true, nome: s => s.id, logo: s => 'loghi/' + s.id + '.svg', opzioni: () => FA.map(f => ({ k: f.id, nome: corto(f.nome), colore: f.colore })) },

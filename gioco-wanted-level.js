@@ -19,7 +19,7 @@
         <ul class="gnoz">${(c.nozioni || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul>
         <p class="gchi2">QUANTE STELLE SI MERITA?</p>`;
       const g = document.createElement('div'); g.className = 'gstelle';
-      LV.forEach((nome, i) => { const b = document.createElement('button'); b.className = 'gstella'; b.innerHTML = `<b>${stelle(i + 1)}</b><span>${esc(nome)}</span>`; b.onclick = () => { b.classList.add('scelta'); scegli(i + 1); }; g.appendChild(b); });
+      LV.forEach((nome, i) => { const b = document.createElement('button'); b.className = 'gstella'; b.dataset.k = i + 1; b.innerHTML = `<b>${stelle(i + 1)}</b><span>${esc(nome)}</span>`; b.onclick = () => { b.classList.add('scelta'); scegli(i + 1); }; g.appendChild(b); });
       box.appendChild(g);
     },
     rivela(c, n, box) {
