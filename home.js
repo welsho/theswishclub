@@ -720,7 +720,7 @@
     if (nome) nome.hidden = !chiede;
     if (btnSegna) { btnSegna.hidden = !chiede; btnSegna.textContent = segna48 ? 'SEGNA IL PUNTEGGIO' : 'SEGNA LA SERIE'; }
     if (btnAncora) btnAncora.hidden = chiede || pannello !== '48';
-    if (btnSalta) btnSalta.textContent = chiede ? 'SALTA' : 'VAI ALLA SERIE';
+    if (btnSalta) btnSalta.textContent = chiede ? 'SALTA' : 'GIOCA PER LA SERIE PIÙ LUNGA';
     if (chiede) { const s = C.sigla() || 'AAA'; caselle.forEach((c, n) => scriviCasella(n, Math.max(0, CARATTERI.indexOf(s[n])))); }   // l'ultima sigla usata su questo dispositivo
     annuncia(x.annuncio + (chiede ? ' Scegli la sigla di tre caratteri per la classifica.' : ''));
     sveglia();
@@ -806,6 +806,8 @@
     if (btnSegna) btnSegna.addEventListener('click', conferma);
     if (btnAncora) btnAncora.addEventListener('click', () => { if (!troppoPresto()) chiudiPannello('ancora'); });
     if (btnSalta) btnSalta.addEventListener('click', () => { if (!troppoPresto()) chiudiPannello('salta'); });
+    const btnChiudi = $('#t-chiudi');                      // la X in alto: chiude e si gioca per la serie, come SALTA
+    if (btnChiudi) btnChiudi.addEventListener('click', () => { if (!troppoPresto()) chiudiPannello('salta'); });
     addEventListener('scroll', mettiPannello, { passive: true });
     addEventListener('resize', mettiPannello);
   }

@@ -111,6 +111,8 @@ body.home main{max-width:none;padding:0}                /* quintetto.css stringe
 #tempo[open]{display:grid;gap:10px}
 #tempo::backdrop{background:rgba(0,0,0,.6);overflow:hidden;overscroll-behavior:contain}
 #tempo p{margin:0}
+#t-chiudi{position:absolute;top:6px;right:6px;width:40px;height:40px;display:grid;place-items:center;background:#000;color:var(--beige);border:3px solid var(--beige);border-radius:10px;font:700 26px/1 Arial,sans-serif;padding:0;cursor:pointer;touch-action:manipulation}
+#t-chiudi:hover,#t-chiudi:focus-visible{border-color:var(--lime);color:var(--lime)}
 #tempo [hidden]{display:none}
 .t-testa{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;justify-content:center;text-align:left}
 .t-testa img{grid-row:1/4;display:block;height:96px;width:auto}
