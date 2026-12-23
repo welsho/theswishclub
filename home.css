@@ -257,8 +257,26 @@ body.home main{max-width:none;padding:0}                /* quintetto.css stringe
 }
 
 /* ---------------------------------------------------------------- video e movimento */
-.gioco-vista #tscvideo{visibility:hidden;pointer-events:none}   /* finché si vede il gioco, il riquadro del video non lo copre */
+/* il video: sul computer gira già sulla splash, piccolo in basso a sinistra per non coprire il gioco; al quintetto torna in basso a destra.
+   Su telefono e tablet non c'è posto: finché si vede il gioco resta nascosto, poi è la solita striscia da aprire */
+/* sul computer la colonna di sinistra parte dall'alto: sotto la curiosità resta il posto per il video */
+@media (min-width:900px){
+  #hero{grid-template-rows:auto auto minmax(146px,1fr) 40px}
+  .h-logo{align-self:start;max-height:none}
+  .gioco-vista #tscvideo{position:absolute;right:auto;left:18px;bottom:auto;top:calc(100vh - 116px);top:calc(100svh - 116px);transform:translateY(-100%);width:250px}   /* attaccato alla splash: scorre via con lei */
+  .gioco-vista #tscvideo .vt{font-size:13px;white-space:nowrap}
+}
+@media (min-width:900px) and (max-height:760px){.h-logo{max-width:150px} .gioco-vista #tscvideo{width:200px}}
+@media (max-width:899px){.gioco-vista #tscvideo{visibility:hidden;pointer-events:none}}
+/* lo stinger delle live: copre lo schermo nel passaggio al quintetto (home.js, in fondo) */
+#stinger{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:200;pointer-events:none;display:none}
+#stinger.va{display:block}
+.h-scorri b{display:block;width:max-content;margin:0 0 6px;background:var(--lime);color:#000;text-shadow:none;border:4px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;font-weight:inherit;line-height:1;padding:10px 16px 4px}
+.h-scorri:hover b{background:#fff}
 @media (prefers-reduced-motion:reduce){
   #punti span.pop,#curiosita.entra,#orologio.batte #secondi{animation:none}
   #gioco{transition:none}
 }
+/* pagina del solo gioco (gioca-canestro.html): lì il logo è un link alla home */
+a.h-logo img{display:block;width:100%;height:auto}
+@media (min-width:900px){a.h-logo{width:150px}}

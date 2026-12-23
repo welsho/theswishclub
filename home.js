@@ -138,18 +138,13 @@
   }
 
   /* =====================================================================================
-     VIDEO: il riquadro nasce (ridotto a striscia) solo quando si arriva al quintetto. Parte da solo soltanto
-     se continua un video già in corso nella pagina di prima. Finché si vede il gioco resta nascosto (home.css).
+     VIDEO: l'ultima puntata TSCFUFU (dati-quintetto.js, youtube.pagine.club). Sul computer gira da subito sulla splash, piccola in
+     basso a sinistra (home.css), e continua quando si scende al quintetto. Su telefono e tablet il riquadro è la striscia da aprire
+     e finché si vede il gioco resta nascosto. Nella pagina del solo gioco (gioca-canestro.html) è sempre la striscia.
      ===================================================================================== */
   const sezQuintetto = $('#quintetto');
-  if (T && T.video && sezQuintetto && 'IntersectionObserver' in window) {
-    const oss = new IntersectionObserver(voci => {
-      if (!voci.some(v => v.isIntersecting)) return;
-      oss.disconnect();
-      try { T.video('club', { chiuso: true }); } catch (e) {}
-    });
-    oss.observe(sezQuintetto);
-  }
+  if (gioco) document.body.classList.add('gioco-vista');   // la pagina si apre sul gioco: il video nasce già al suo posto
+  if (T && T.video) { try { T.video('club', sezQuintetto && innerWidth >= 900 ? { etichetta: "ULTIMO VIDEO" } : { chiuso: true }); } catch (e) {} }
 
   if (!gioco || !campo || !presa || !campo.getContext) return;
   let ctx = campo.getContext('2d');                      // «let»: la scia della mira disegna per un attimo su una tela a parte
@@ -1321,30 +1316,62 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { adattaScheda(); disegna(); });   // le parole del tiro usano il font del club
 })();
 
-/* SCATTO AL QUINTETTO: scorrendo in giù oltre i pulsantoni la pagina sale da sola fino al quintetto del club, a tutto schermo
-   (come il clic su «SCORRI E SCOPRI...»). Vale solo andando in giù e una volta per discesa: tornando su si risale liberamente
-   fino al gioco, e lo scatto si riarma quando i pulsantoni tornano in fondo allo schermo. */
+/* SCATTO AL QUINTETTO: scorrendo in giù oltre i pulsantoni (o con «SCORRI» e con il pulsante del quintetto) si passa al quintetto
+   del club a tutto schermo, con lo stinger delle live (assets/stinger.webm, fondo trasparente): quando lo stinger copre lo schermo
+   la pagina salta al quintetto. Dove lo stinger non si può vedere (Safari non mostra la trasparenza, movimento ridotto, file non
+   ancora arrivato) la pagina scorre da sola come prima. Lo scatto vale solo andando in giù e una volta per discesa: tornando su si
+   risale liberamente fino al gioco, e si riarma quando i pulsantoni tornano in fondo allo schermo. */
 (() => {
   'use strict';
   const sez = document.getElementById('quintetto'), menu = document.getElementById('menu');
   if (!sez || !menu) return;
   const ridotto = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
-  let ultimo = window.scrollY, armato = true, dito = false, attesa = false, pausa = 0;
+  const COPERTO = .55, VELOCE = 1.5;                       // secondo in cui lo stinger copre tutto lo schermo; velocità di riproduzione
+  const ua = navigator.userAgent, senzaAlfa = /iP(hone|ad|od)/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|Android|Edg\//.test(ua));
+  let st = null, inCorso = false;
+  function prepara() {                                     // il file si scarica a pagina pronta, senza rubare tempo al gioco
+    const v = document.createElement('video');
+    if (senzaAlfa || !v.canPlayType || !v.canPlayType('video/webm; codecs="vp9"')) return;
+    v.id = 'stinger'; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('aria-hidden', 'true'); v.src = 'assets/stinger.webm';
+    document.body.appendChild(v); st = v;
+  }
+  if (document.readyState === 'complete') prepara(); else addEventListener('load', prepara);
+  const cima = () => sez.getBoundingClientRect().top + window.scrollY;
+  let ultimo = window.scrollY, armato = true, dito = false, attesa = false;
   const pronto = () => menu.getBoundingClientRect().bottom < innerHeight * .7 && sez.getBoundingClientRect().top > 8;
   function vai() {
     armato = false; attesa = false;
-    window.scrollTo({ top: sez.getBoundingClientRect().top + window.scrollY, behavior: ridotto && ridotto.matches ? 'auto' : 'smooth' });
+    if (inCorso) return;
+    if (!st || st.readyState < 3 || (ridotto && ridotto.matches)) { window.scrollTo({ top: cima(), behavior: ridotto && ridotto.matches ? 'auto' : 'smooth' }); return; }
+    inCorso = true;
+    let saltato = false, finito = false;
+    const salta = () => { if (saltato) return; saltato = true; window.scrollTo({ top: cima(), behavior: 'instant' }); ultimo = window.scrollY; };
+    const fine = () => { if (finito) return; finito = true; salta(); inCorso = false; st.classList.remove('va'); st.pause(); };
+    const passo = () => { if (finito) return; if (st.currentTime >= COPERTO) salta(); if (st.ended) fine(); else requestAnimationFrame(passo); };
+    try { st.currentTime = 0; st.playbackRate = VELOCE; } catch (e) {}
+    st.classList.add('va'); st.onended = fine;
+    const p = st.play(); if (p && p.catch) p.catch(fine);
+    requestAnimationFrame(passo); setTimeout(fine, 3200);   // la rete di sicurezza: lo schermo non resta mai coperto
   }
   addEventListener('scroll', () => {
     const y = window.scrollY, giu = y > ultimo + 1; ultimo = y;
+    if (inCorso) return;
     if (!armato) { if (menu.getBoundingClientRect().bottom > innerHeight * .85) armato = true; return; }
-    if (!giu || Date.now() < pausa || !pronto()) return;
+    if (!giu || !pronto()) return;
     if (dito) attesa = true; else vai();                  // con il dito sullo schermo si aspetta che lo stacchi
   }, { passive: true });
   addEventListener('touchstart', () => { dito = true; }, { passive: true });
   const stacca = () => { dito = false; if (attesa && armato && pronto()) vai(); attesa = false; };
   addEventListener('touchend', stacca, { passive: true });
   addEventListener('touchcancel', stacca, { passive: true });
-  // il clic su «SCORRI» (che porta ai pulsantoni) non deve proseguire da solo fino al quintetto
-  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href="#menu"]'); if (a) pausa = Date.now() + 1500; });
+  // durante lo stinger la pagina non si muove sotto: rotella e dito aspettano
+  const fermo = e => { if (inCorso && e.cancelable) e.preventDefault(); };
+  addEventListener('wheel', fermo, { passive: false }); addEventListener('touchmove', fermo, { passive: false });
+  // «SCORRI» e il pulsante «IL QUINTETTO ALL TIME DEL CLUB»: stesso passaggio
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href$="#quintetto"]');
+    if (!a || a.pathname !== location.pathname || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); try { history.replaceState(null, '', '#quintetto'); } catch (err) {}
+    vai();
+  });
 })();

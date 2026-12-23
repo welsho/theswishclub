@@ -25,7 +25,7 @@ window.TSC_QUINTETTO = {
 
   ruoli: [
     { id: "play",       nome: "PLAYMAKER",   gioco: "uwufufu-play.html", dati: "dati-uwufufu.js", cartella: "play", video: "https://www.youtube.com/watch?v=Q_Cw0zy4dyY", chiusura: "2026-12-25T23:59" },
-    { id: "guardia",    nome: "GUARDIA", gioco: "tscfufu-guardia.html", dati: "dati-tscfufu-guardia.js", cartella: "fufu/guardia", chiusura: "2026-12-31T23:59", video: "" },
+    { id: "guardia",    nome: "GUARDIA", gioco: "tscfufu-guardia.html", dati: "dati-tscfufu-guardia.js", cartella: "fufu/guardia", chiusura: "2026-12-31T23:59", video: "https://www.youtube.com/watch?v=DlTvf_RNXA4" },
     { id: "alapiccola", nome: "ALA PICCOLA" },
     { id: "alagrande",  nome: "ALA GRANDE" },
     { id: "centro",     nome: "CENTRO" },
@@ -42,7 +42,7 @@ window.TSC_QUINTETTO = {
   youtube: { canale: "https://www.youtube.com/@TheSwishClub", idCanale: "UCaOZ4-3Dk1ygkF7hxtt6jYQ", video: [],
     // il video lungo del canale mostrato nel riquadro di ogni pagina (scelto per argomento). Vuoto = gli ultimi video del canale.
     pagine: {
-      club:          "https://www.youtube.com/watch?v=Q_Cw0zy4dyY",   // UWUFUFU sul miglior play di sempre (la live del TSCFUFU playmaker)
+      club:          "https://www.youtube.com/watch?v=DlTvf_RNXA4",   // UWUFUFU sulla miglior guardia di sempre: l'ultima puntata TSCFUFU uscita (dal 23/12/2026). Gira sulla home
       community:     "https://www.youtube.com/watch?v=Q_Cw0zy4dyY",   // UWUFUFU sul miglior play di sempre
       tscfufu:       "https://www.youtube.com/watch?v=Q_Cw0zy4dyY",   // UWUFUFU sul miglior play di sempre
       tabelloni:     "https://www.youtube.com/watch?v=Q_Cw0zy4dyY",   // UWUFUFU sul miglior play di sempre

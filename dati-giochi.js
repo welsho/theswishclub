@@ -11,6 +11,7 @@
    ===================================================================================== */
 window.TSC_GIOCHI = {
   tscfufu:     { nome: "TSCFUFU", riga: "Tutti i tornei uno contro uno: il quintetto all time ruolo per ruolo, e non solo", pagina: "gioca.html", video: "https://www.youtube.com/watch?v=Q_Cw0zy4dyY" },
+  canestro:    { nome: "48 SECONDI: TIRA A CANESTRO", riga: "Più punti che puoi in 48 secondi, poi la serie di canestri più lunga: entra in classifica con la tua sigla", pagina: "gioca-canestro.html", video: "" },
   ilpiugrande: { nome: "IL PIÙ GRANDE...", riga: "Sei categorie, quattro giocatori proposti dal club: scegli il tuo", pagina: "gioca-il-piu-grande.html", video: "", live: true },
   tier2627:    { nome: "TIER LIST NBA STAGIONE 26/27", riga: "Le 30 squadre NBA nelle sei fasce del club, da Contender a Regia: fai la tua e confrontala con quella di ottobre", pagina: "gioca-tier-2627.html", video: "https://www.youtube.com/watch?v=JGfb3fPW03A" },
   tierlist:    { nome: "LA RESA DEI CONTI: GIUDICA IL CLUB", riga: "A ottobre il club ha fatto la sua tier list: squadra per squadra, decidi tu se ci aveva visto giusto", pagina: "gioca-tierlist.html", video: "https://www.youtube.com/watch?v=JGfb3fPW03A", live: true },

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="it" data-tipo="tsc">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Il mini gioco di The Swish Club: più punti che puoi in 48 secondi, poi la serie di canestri più lunga. Entra in classifica con la tua sigla.">
+<meta property="og:title" content="48 secondi: tira a canestro · The Swish Club">
+<meta property="og:description" content="Il mini gioco di The Swish Club: più punti che puoi in 48 secondi, poi la serie di canestri più lunga. Entra in classifica con la tua sigla.">
+<meta property="og:image" content="https://theswishclub.evox.gg/assets/logo.png">
+<meta property="og:url" content="https://theswishclub.evox.gg/gioca-canestro.html">
+<link rel="icon" href="assets/logo.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000">
+<title>48 secondi: tira a canestro · The Swish Club</title>
+<link rel="stylesheet" href="quintetto.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body class="home solo-gioco" data-pagina="canestro" id="cima">
+<!-- IL MINI GIOCO «48 SECONDI» IN UNA PAGINA A PARTE, raggiungibile da «I GIOCHI»: stessa testata della home (home.html),
+     stesso programma (home.js) e stesse classifiche. Qui non ci sono il quintetto e lo stinger. -->
+<a class="salta" href="#menu">Salta il gioco</a>
+
+<header id="hero">
+  <a class="h-logo" href="./" title="Torna alla pagina iniziale"><img src="assets/logo.png" alt="The Swish Club" width="2792" height="2674"></a>
+  <h1 class="h-titolo"><span><b class="l">EAT,</b> <b class="a">SWISH,</b></span> <span><b class="l">SLEEP,</b> <b class="a">REPEAT!</b></span></h1>
+
+  <!-- il mini gioco: il campo e la mascotte che tira sono disegnati da home.js, la palla si prende dal pulsante trasparente #presa;
+       i suoni sono in home-suoni.js e si spengono dal pulsante #muto.
+       Si gioca 48 secondi (#orologio), poi il pannello #tempo: chi ha battuto il proprio record sceglie la sigla per la classifica
+       (classifica-comune.js) e si continua per la serie più lunga. In alto a destra il pulsante «CLASSIFICA» porta a classifica.html;
+       #top5 è la sua anteprima con i primi 5 delle due classifiche -->
+  <section id="gioco" aria-label="Mini gioco: 48 secondi per tirare a canestro">
+    <canvas id="campo" aria-hidden="true"></canvas>
+    <p id="orologio" aria-hidden="true"><img src="assets/48secondi.png" alt="" width="1120" height="1231"><b id="secondi">48</b></p>
+    <button id="rigioca" type="button" hidden><img src="assets/48secondi.png" alt="" width="1120" height="1231"><span>RIGIOCA I 48 SECONDI</span></button>
+    <p id="punti" aria-hidden="true"><span class="p-punti">PUNTI <b>0</b></span><span class="p-serie">SERIE <b>0</b></span><span class="p-record">RECORD <b>0</b></span><span class="p-migliore" hidden>SERIE MIGLIORE <b>0</b></span></p>
+    <p id="invito" aria-hidden="true">HAI 48 SECONDI: PRENDI LA PALLA, TIRA INDIETRO E LASCIA</p>
+    <button id="presa" type="button" aria-label="Palla" aria-describedby="aiuto"></button>
+    <p id="aiuto" class="solo-sr">Hai 48 secondi, che partono dal primo tiro: fai più punti che puoi. Solo retina vale 3 punti, ogni altro canestro 2. A ogni canestro la mascotte tira da più lontano, dopo un errore torna vicino. Trascina la palla indietro e lascia: il tiro parte dalla parte opposta e più trascini più è forte. L'anello attorno alla palla mostra la potenza, dal verde al rosso, e una scia di palle trasparenti mostra l'inizio del volo. Con la tastiera: frecce su e giù per l'angolo, sinistra e destra per la potenza, Invio per tirare.</p>
+    <a id="classifica" href="classifica.html">CLASSIFICA</a>
+    <div id="top5" role="tooltip" hidden>
+      <div class="t5-lista"><p class="t5-titolo">48 SECONDI <span>· PUNTI</span></p><div id="top5-48"><p class="t5-stato">CARICO…</p></div></div>
+      <div class="t5-lista"><p class="t5-titolo">SERIE PIÙ LUNGA <span>· DI FILA</span></p><div id="top5-serie"><p class="t5-stato">CARICO…</p></div></div>
+    </div>
+    <button id="muto" type="button" aria-pressed="true" aria-label="Audio attivo"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="m-cassa" d="M3 9h4l5-4.5v15L7 15H3z" stroke-width="1.5"/><path class="m-onde" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.2a8.2 8.2 0 0 1 0 11.6" stroke-width="2.6"/><path class="m-ics" d="M15.5 8.5l6 7M21.5 8.5l-6 7" stroke-width="3"/></svg></button>
+
+    <!-- fine dei 48 secondi: il punteggio e, per chi ha battuto il proprio record, la sigla di tre caratteri, come nei cabinati.
+         Le tre caselle le crea home.js, che cambia anche titolo e pulsanti quando il pannello serve per la serie record -->
+    <dialog id="tempo" aria-labelledby="t-titolo" aria-describedby="t-risultato t-nota">
+      <button type="button" id="t-chiudi" aria-label="Chiudi e gioca per la serie più lunga"><span aria-hidden="true">×</span></button>
+      <div class="t-testa">
+        <img src="assets/48secondi.png" alt="" width="1120" height="1231">
+        <h1 id="t-titolo">TEMPO!</h1>
+        <p class="t-punti" id="t-risultato"><b id="t-punti">0</b> <span id="t-unita">PUNTI</span></p>
+        <p class="t-nota" id="t-nota"></p>
+      </div>
+      <div class="t-nome" id="t-nome">
+        <p class="t-eti" id="t-eti">LA TUA SIGLA PER LA CLASSIFICA</p>
+        <div class="t-caselle" id="t-caselle" role="group" aria-labelledby="t-eti"></div>
+        <p class="t-errore" id="t-errore" role="alert"></p>
+      </div>
+      <div class="t-azioni">
+        <button type="button" id="t-segna">SEGNA IL PUNTEGGIO</button>
+        <button type="button" id="t-ancora" hidden>GIOCA ANCORA</button>
+        <button type="button" id="t-salta">SALTA</button>
+      </div>
+    </dialog>
+  </section>
+
+  <!-- a ogni canestro qui compare una curiosità sul club, con il suo link -->
+  <div class="h-cur">
+    <a id="curiosita" class="vuota"><span class="c-eti">LO SAPEVI?</span><span class="c-testo">OGNI CANESTRO SVELA UNA CURIOSITÀ SUL CLUB</span><span class="c-azione"></span></a>
+  </div>
+  <p id="stato" class="solo-sr" role="status" aria-atomic="true"></p>
+</header>
+
+<main>
+  <nav id="menu" aria-label="Sezioni del sito">
+  <div class="nav">
+    <a href="./#quintetto">IL QUINTETTO ALL TIME DEL CLUB</a>
+    <a href="community.html">IL QUINTETTO ALL TIME DELLA COMMUNITY</a>
+    <a href="gioca.html">TSCFUFU</a>
+    <a href="tabelloni.html">I TABELLONI</a>
+    <a href="giochi.html" class="qui">I GIOCHI</a>
+  </div>
+  </nav>
+
+</main>
+
+<footer id="partner">
+  <div class="p-griglia">
+    <section class="p-scheda" aria-labelledby="p-evox">
+      <h2 class="p-eti" id="p-evox">UN EVOX ORIGINAL</h2>
+      <a class="p-logo p-logo-evox" href="https://www.evox.gg/it" target="_blank" rel="noopener"><img src="assets/partner/evox.png" alt="eVox" width="799" height="437" loading="lazy"></a>
+      <a class="p-btn" href="https://www.evox.gg/it" target="_blank" rel="noopener">VAI SU EVOX.GG</a>
+      <div class="p-link">
+        <a href="https://www.instagram.com/evox.gg/" target="_blank" rel="noopener">INSTAGRAM</a>
+        <a href="https://www.linkedin.com/company/evoxgg/" target="_blank" rel="noopener">LINKEDIN</a>
+        <a href="https://www.twitch.tv/team/gamedivision" target="_blank" rel="noopener">TWITCH</a>
+      </div>
+    </section>
+    <section class="p-scheda" aria-labelledby="p-pickroll">
+      <h2 class="p-eti" id="p-pickroll">MEDIA PARTNER</h2>
+      <a class="p-logo p-logo-pickroll" href="https://www.pick-roll.com/" target="_blank" rel="noopener"><img src="assets/partner/pickroll.png" alt="Pick-Roll" width="800" height="591" loading="lazy"></a>
+      <a class="p-btn" href="https://www.pick-roll.com/" target="_blank" rel="noopener">VAI SU PICK-ROLL.COM</a>
+      <div class="p-link">
+        <a href="https://apps.apple.com/app/id1186812609" target="_blank" rel="noopener">APP STORE</a>
+        <a href="https://play.google.com/store/apps/details?id=com.iperskill.pickroll" target="_blank" rel="noopener">GOOGLE PLAY</a>
+      </div>
+    </section>
+  </div>
+  <p class="p-fine">THE SWISH CLUB · UN EVOX ORIGINAL</p>
+</footer>
+
+<script src="dati-quintetto.js"></script>
+<script src="tscfufu-comune.js"></script>
+<script src="home-suoni.js"></script>
+<script src="classifica-comune.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
