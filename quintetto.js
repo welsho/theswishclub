@@ -3,14 +3,15 @@
 (async () => {
   'use strict';
   const T = window.TSCQ, Q = T.Q, COMM = document.documentElement.dataset.tipo === 'community';
-  const OBS = new URLSearchParams(location.search).has('obs') || /OBS\//.test(navigator.userAgent);
+  const HOME = document.body.dataset.pagina === 'home';   // nella home del sito pubblico: titolo e video li decide home.js
+  const OBS = !HOME && (new URLSearchParams(location.search).has('obs') || /OBS\//.test(navigator.userAgent));
   document.body.classList.toggle('obs', OBS);
   const $ = s => document.querySelector(s), stage = $('#stage'), cornice = $('#cornice');
   await T.carica();
 
   $('#titolo').textContent = COMM ? Q.titoloCommunity : Q.titoloTsc;
   $('#sottot').textContent = COMM ? Q.sottoCommunity : Q.sottoTsc;
-  document.title = (COMM ? 'Il quintetto all time della community' : 'Il quintetto all time del club') + ' · The Swish Club';
+  if (!HOME) document.title = (COMM ? 'Il quintetto all time della community' : 'Il quintetto all time del club') + ' · The Swish Club';
 
   function adatta(el, max, min) { let f = max; el.style.fontSize = f + 'px'; while (f > min && el.scrollWidth > el.clientWidth + 1) el.style.fontSize = (f -= 2) + 'px'; }
   function disegna() {
@@ -48,7 +49,8 @@
   function fit() {
     const vert = !OBS && innerWidth < innerHeight * .8, W = vert ? 1080 : 1920, H = vert ? 1920 : 1080;
     stage.classList.toggle('vert', vert);
-    const s = OBS ? Math.min(innerWidth / W, innerHeight / H) : Math.min(innerWidth / W, 1);
+    const vw = HOME ? document.documentElement.clientWidth : innerWidth;   // nella home la grafica sta dentro la pagina: non deve finire sotto la barra di scorrimento
+    const s = OBS ? Math.min(innerWidth / W, innerHeight / H) : Math.min(vw / W, 1);
     const h1 = $('#titolo'), riga = h1.parentNode, testa = riga.parentNode; h1.style.fontSize = '';
     for (let f = parseFloat(getComputedStyle(h1).fontSize); riga.scrollWidth > testa.clientWidth && f > 40; ) h1.style.fontSize = (f -= 3) + 'px';
     stage.style.transform = `scale(${s})`; cornice.style.width = W * s + 'px'; cornice.style.height = H * s + 'px';
@@ -61,6 +63,6 @@
     $('#nota').textContent = COMM
       ? 'La chat della live non decide il vincitore: dai suoi voti nasce la scelta della community, cioè la probabilità che ogni giocatore avrebbe avuto di vincere il torneo se avessero contato solo i voti della chat. Quella scelta vale come ' + (Q.voto.pesoChat || 0) + ' voti di partenza; poi decidono i vostri voti sul sito, fino alla chiusura del ruolo. Passa il mouse (o tocca) su un giocatore per vedere i primi 4.'
       : 'Per ogni ruolo un TSCFUFU in live: la chat vota, il club discute e sceglie chi passa. Chi vince la finale entra nel quintetto.';
-    T.video();
+    if (!HOME) T.video();
   }
 })();

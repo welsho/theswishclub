@@ -1,0 +1,52 @@
+/* =====================================================================================
+   THE SWISH CLUB · PAGINA DELLE CLASSIFICHE DEL MINI GIOCO (classifica.html)
+   Si carica dopo quintetto.css, da cui prende font, colori, .vtesta, .nav, .btn, .social e lo sfondo a linee (body.vota).
+   Regola del brand: i testi appoggiati sullo sfondo a linee sono verde lime o arancio con l'ombra nera, mai color panna;
+   il panna va bene dentro i riquadri neri degli elenchi.
+   ===================================================================================== */
+body.classifica{color:var(--lime);--ombra:0 0 3px #000,0 0 6px #000,2px 2px 0 #000}
+.classifica a:focus-visible,.classifica button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.classifica .vtesta{gap:10px 22px;padding-top:16px}
+.classifica .vtesta img{width:clamp(84px,14vw,120px)}
+
+/* titolo: il logo «48 secondi» e le due righe, lime e arancio */
+.k-titolo{display:flex;align-items:center;justify-content:center;gap:12px}
+.classifica .k-titolo img{flex:none;width:auto;height:clamp(84px,21vw,132px)}
+.k-titolo h1{margin:0;font-weight:normal;font-size:clamp(29px,8.2vw,62px);line-height:1;padding-top:.16em;text-align:left;-webkit-text-stroke:.2em #000;paint-order:stroke fill;text-shadow:.07em .07em 0 #000}
+.k-titolo h1 span{display:block;white-space:nowrap}
+.k-titolo .l{color:var(--lime)}
+.k-titolo .a{color:var(--arancio)}
+
+.k-main{text-align:center;padding-bottom:6px}
+.k-testo,.k-stato,.k-nota{margin:12px auto 0;max-width:760px;color:var(--lime);text-shadow:var(--ombra);font-size:clamp(17px,4.4vw,22px);line-height:1.1}
+.k-stato{color:var(--arancio)}
+.k-stato:empty{display:none}
+.k-nota{font-size:clamp(15px,3.8vw,18px);margin-top:16px}
+
+/* i due elenchi: uno sotto l'altro sul telefono, affiancati sul computer */
+.k-liste{display:grid;gap:18px;margin:16px 0 0;text-align:left}
+@media (min-width:760px){.k-liste{grid-template-columns:1fr 1fr;align-items:start;gap:22px}}
+.k-lista{min-width:0;background:rgba(0,0,0,.88);color:var(--beige);border:4px solid var(--beige);border-radius:16px;box-shadow:6px 6px 0 var(--arancio);padding:14px 10px 8px}
+.k-lista h2{margin:0 4px;font-weight:normal;font-size:clamp(27px,7vw,38px);line-height:1;padding-top:.14em;color:var(--lime)}
+.k-cosa{margin:0 4px 8px;font-size:16px;line-height:1;color:var(--arancio)}
+.k-lista ol{list-style:none;margin:0;padding:0;font-size:clamp(23px,6vw,30px);line-height:1}
+/* una riga: posizione · sigla · valore, come sui cabinati */
+.k-lista li{display:grid;grid-template-columns:2.3em minmax(0,1fr) auto;align-items:center;gap:8px;border-top:2px solid #3A342D;padding:.44em 8px .14em}
+.k-lista li:nth-child(-n+3) .k-pos{color:var(--arancio)}  /* il podio */
+.k-chi{white-space:nowrap}
+.k-sigla{letter-spacing:.16em}
+.k-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* solo per i lettori di schermo */
+.k-val{color:var(--lime)}
+/* la sigla usata su questo dispositivo: riga lime con il testo nero e la targhetta «TU» */
+.k-lista li.mio{background:var(--lime);color:#000;border-top-color:transparent;border-radius:8px}
+.k-lista li.mio .k-pos,.k-lista li.mio .k-val{color:#000}
+.k-lista li.mio + li{border-top-color:transparent}
+.k-tu{display:inline-block;margin-left:.34em;background:#000;color:var(--lime);border-radius:6px;font-size:.5em;letter-spacing:0;padding:.42em .5em .12em;vertical-align:.3em}
+.k-lista li.fuori{margin-top:10px}                        /* la propria riga quando si è oltre i primi 50 */
+.k-vuota{margin:0;border-top:2px solid #3A342D;padding:14px 8px 8px;font-size:clamp(19px,5vw,24px);line-height:1.1;color:var(--lime)}
+.k-vuota[hidden]{display:none}
+
+.classifica .gbot{margin-top:22px}
+.classifica .gbot .btn{min-height:48px}
+.classifica .social a{display:inline-flex;align-items:center;min-height:44px}
+.classifica #sotto{padding-bottom:60px}                    /* qui non c'è il riquadro del video: non serve lo spazio in fondo */
