@@ -23,13 +23,14 @@
        azione  la scritta del pulsantino in basso a destra
        social  il nome di un social di dati-quintetto.js (YOUTUBE, TWITCH, INSTAGRAM...): il link si prende da lì.
                Se quel social non ha l'indirizzo, la curiosità non esce.
-       url     in alternativa a «social», un indirizzo completo (solo siti verificati)
+       url     in alternativa a «social», un indirizzo completo (solo siti verificati) oppure un punto della home (es. #chi-siamo)
+     Le curiosità sulle live (voti del club in finale, scelte contro la chat) e sull'ultima puntata in studio NON sono qui:
+     si calcolano da sole dai risultati (risultati/tscfufu-*.js) e da dati-puntate.js, più sotto in VOCI.
      ===================================================================================== */
   const FATTI = [
-    { testo: 'IL PODCAST DI RIFERIMENTO PER CHI VIVE IL BASKET A 360 GRADI: NBA, SNEAKERS, MUSICA.', azione: 'GUARDA SU YOUTUBE', social: 'YOUTUBE' },
+    { testo: 'LORENZO, PAKY, IVAN «IL PROF» E PIER «LO STATISTA»: IL CLUB È QUESTO.', azione: 'CHI SIAMO', url: '#chi-siamo' },
     { testo: "NOT YOUR DAD'S BASKETBALL. MADE FOR GENZ.", azione: 'SEGUI SU INSTAGRAM', social: 'INSTAGRAM' },
     { testo: 'IN LIVE SU TWITCH OGNI LUNEDÌ E GIOVEDÌ.', azione: 'SEGUI SU TWITCH', social: 'TWITCH' },
-    { testo: 'NUOVI VIDEO OGNI SETTIMANA SU YOUTUBE.', azione: 'ISCRIVITI AL CANALE', social: 'YOUTUBE' },
     { testo: 'THE SWISH CLUB È UN EVOX ORIGINAL.', azione: 'SCOPRI EVOX', url: 'https://www.evox.gg/it' },
     { testo: 'MEDIA PARTNER DI THE SWISH CLUB: PICK-ROLL.', azione: 'VAI A PICK-ROLL', url: 'https://www.pick-roll.com/' }
   ];
@@ -68,6 +69,25 @@
   const prova = (f, riserva) => { try { const v = f(); return v == null ? riserva : v; } catch (e) { return riserva; } };
   const ruoli = () => Q.ruoli || [];
   const urlSocial = nome => ((Q.social || []).find(s => s.nome === nome && s.url) || {}).url || '';
+  const CASA = prova(() => document.querySelector('a.h-logo').getAttribute('href'), '') || '';   // nella pagina del solo gioco i punti della home (#chi-siamo) passano da qui
+  const DEI = { play: 'DEI PLAYMAKER', guardia: 'DELLE GUARDIE', alapiccola: 'DELLE ALI PICCOLE', alagrande: 'DELLE ALI GRANDI', centro: 'DEI CENTRI', sesto: 'DEL SESTO UOMO', allenatore: 'DEGLI ALLENATORI' };
+  const liveDi = id => prova(() => { if (!T.sceltaTsc(id)) return null; const r = T.risultato(id); return r && r.sfide && r.sfide.length ? r : null; }, null);
+  const cortoDi = (id, pid) => prova(() => { const p = T.giocatore(id, pid); return String(p.corto || p.nome || '').toUpperCase(); }, '');
+  const elenco = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' E ' + a[a.length - 1];
+  const DALLE_LIVE = id => [
+    () => {
+      const r = liveDi(id); if (!r) return null;
+      const f = r.sfide.reduce((a, b) => (b.r > a.r ? b : a)), perso = f.v === f.a ? f.b : f.a, nome = cortoDi(id, perso), voti = f.club || {};
+      if (!nome || !Object.keys(voti).length) return null;
+      const contro = Object.keys(voti).filter(k => voti[k] === perso);
+      return { testo: !contro.length ? `FINALE ${DEI[id]}: NESSUNO DEL CLUB HA VOTATO ${nome}.` : contro.length === 1 ? `FINALE ${DEI[id]}: ${contro[0]} È L'UNICO DEL CLUB AD AVER VOTATO ${nome}.` : `FINALE ${DEI[id]}: ${elenco(contro)} HANNO VOTATO ${nome}.`, azione: 'I TABELLONI', href: M[3] };
+    },
+    () => {
+      const r = liveDi(id); if (!r) return null;
+      const n = r.sfide.filter(s => s.chat && s.chat[0] !== s.chat[1] && (s.chat[0] > s.chat[1] ? s.a : s.b) !== s.v).length;
+      return n ? { testo: `TSCFUFU ${DEI[id]}: ${n === 1 ? 'IN 1 SFIDA' : 'IN ' + n + ' SFIDE'} SU ${r.sfide.length} IL CLUB HA SCELTO IL CONTRARIO DELLA CHAT.`, azione: 'I TABELLONI', href: M[3] } : null;
+    }
+  ];
   const VOCI = [
     // 1 · il miglior playmaker scelto dal club: si dice chi ha perso la finale, non chi ha vinto
     () => {
@@ -98,7 +118,11 @@
     () => ({ testo: 'OGNI TSCFUFU HA IL SUO TABELLONE: TUTTE LE SFIDE, DAL PRIMO TURNO ALLA FINALE.', azione: 'I TABELLONI', href: M[3] }),
     () => ({ testo: 'I GIOCHI DELLE LIVE SI FANNO ANCHE DA CASA: TIER LIST, NPC O STAR, WANTED LEVEL.', azione: 'I GIOCHI', href: M[4] }),
     // 7-12 · i fatti dell'elenco in cima
-    ...FATTI.map(f => () => ({ testo: f.testo, azione: f.azione, href: f.url || urlSocial(f.social) }))
+    ...FATTI.map(f => () => ({ testo: f.testo, azione: f.azione, href: f.url ? (f.url.charAt(0) === '#' && !document.querySelector(f.url) ? CASA + f.url : f.url) : urlSocial(f.social) })),
+    // l'ultima puntata in studio con ospite (dati-puntate.js)
+    () => { const P = window.TSC_PUNTATE || [], u = P[P.length - 1]; return u ? { testo: `PUNTATA ${u.n} IN STUDIO: OSPITE ${String(u.ospite).toUpperCase()}. LE TROVI TUTTE, DALLA 0.`, azione: 'GUARDA LE PUNTATE', href: 'puntate.html' } : null; },
+    // dalle live, per ogni ruolo già giocato: chi del club ha votato lo sconfitto in finale, e quante volte il club ha scelto il contrario della chat
+    ...ruoli().flatMap(r => DEI[r.id] ? DALLE_LIVE(r.id) : [])
   ];
   const PRIME = [0, 6, 2];                                 // le prime tre: playmaker del club, il podcast, il voto aperto
   const FINALE = { testo: 'LE HAI VISTE TUTTE: ORA SCEGLI DOVE ANDARE.', azione: 'VAI AL MENU', href: '#menu' };

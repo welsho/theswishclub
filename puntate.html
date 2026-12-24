@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Le puntate di The Swish Club registrate in studio con un ospite: Tommy Marino, Mai Dire Basket, Jiggy Nubel e Carl Brave. Scegli la copertina e guarda.">
+<link rel="canonical" href="https://theswishclub.evox.gg/puntate.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Swish Club">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary">
+<meta property="og:title" content="Le puntate in studio con ospite · The Swish Club">
+<meta property="og:description" content="Le puntate di The Swish Club registrate in studio con un ospite: Tommy Marino, Mai Dire Basket, Jiggy Nubel e Carl Brave. Scegli la copertina e guarda.">
+<meta property="og:image" content="https://theswishclub.evox.gg/assets/logo.png">
+<meta property="og:url" content="https://theswishclub.evox.gg/puntate.html">
+<link rel="icon" href="assets/logo.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le puntate in studio con ospite · The Swish Club</title>
+<link rel="stylesheet" href="quintetto.css">
+<style>
+/* LE PUNTATE IN STUDIO: le copertine scorrono da sole; un clic sulla copertina fa partire la puntata.
+   Le copertine sono quelle di YouTube, mostrate intere (16:9), mai tagliate. I dati sono in dati-puntate.js */
+.pgiostra{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:min(1000px,100%,calc(58vh * 16 / 9 + 160px));box-sizing:border-box;margin:14px auto 0;padding:0 10px}
+.ptv{position:relative;aspect-ratio:16/9;background:#000;border:4px solid var(--beige);border-radius:14px;box-shadow:6px 6px 0 var(--arancio);overflow:hidden}
+.ptv iframe,.pcop,.pcop img{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.pcop{padding:0;background:#000;cursor:pointer}
+.pcop img{object-fit:contain}
+.pplay{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:var(--lime);border:5px solid #000;box-shadow:5px 5px 0 #000}
+.pplay::before{content:"";position:absolute;left:36px;top:24px;border-style:solid;border-width:20px 0 20px 30px;border-color:transparent transparent transparent #000}
+.pcop:hover .pplay,.pcop:focus-visible .pplay{background:#fff}
+.pfr{width:54px;height:54px;border-radius:50%;background:var(--beige);color:#000;border:4px solid #000;box-shadow:4px 4px 0 var(--arancio);font:700 26px/1 Arial,sans-serif;cursor:pointer;padding:0}
+.pfr:hover{background:#fff}
+.pdid{margin:16px auto 0;max-width:900px;padding:0 12px;font-family:var(--font);font-size:clamp(20px,4.6vw,34px);line-height:1.05;color:var(--lime);text-shadow:0 0 3px #000,0 0 6px #000,2px 2px 0 #000}
+.pdid b{display:block;font-weight:normal;color:var(--arancio);font-size:.7em;margin-bottom:4px}
+.pmini{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px auto 0;max-width:1000px;padding:0 10px}
+.pmini button{width:min(21vw,210px);min-width:130px;padding:0;background:#000;border:4px solid #000;border-radius:10px;box-shadow:4px 4px 0 var(--arancio);overflow:hidden;cursor:pointer;font-family:var(--font);color:var(--beige)}
+.pmini img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
+.pmini span{display:block;font-size:16px;line-height:1;padding:8px 4px 4px}
+.pmini button[aria-current="true"]{border-color:var(--lime);box-shadow:4px 4px 0 var(--lime);color:var(--lime)}
+.puntate a:focus-visible,.puntate button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+@media (max-width:600px){.pgiostra{gap:6px;padding:0 6px}.pfr{width:40px;height:40px;font-size:20px;border-width:3px}.pplay{transform:scale(.7)}}
+</style>
+</head>
+<body class="vota puntate" data-pagina="puntate">
+<header class="vtesta">
+  <a href="./" title="Torna alla pagina iniziale"><img src="assets/logo.png" alt="The Swish Club"></a>
+  <div><h1 class="tsc">LE PUNTATE IN STUDIO</h1><span class="marchio">CON OSPITE</span></div>
+</header>
+<main class="pmain">
+  <p class="ptesto">Le puntate di The Swish Club registrate in studio, un ospite alla volta. Scegli la copertina e premi play.</p>
+  <div class="pgiostra">
+    <button class="pfr" id="prima" type="button" aria-label="Puntata precedente">‹</button>
+    <div class="ptv" id="pscena"></div>
+    <button class="pfr" id="dopo" type="button" aria-label="Puntata successiva">›</button>
+  </div>
+  <p class="pdid" id="did" aria-live="polite"></p>
+  <div class="pmini" id="mini"></div>
+  <div class="gbot"><a class="btn verde" id="canale" href="https://www.youtube.com/@TheSwishClub" target="_blank" rel="noopener">TUTTI I VIDEO SU YOUTUBE</a><a class="btn" href="./">TORNA ALLA HOME</a></div>
+  <div class="social psocial" id="social"></div>
+</main>
+<div id="sotto">
+  <div class="nav">
+    <a href="./#quintetto">IL QUINTETTO ALL TIME DEL CLUB</a>
+    <a href="community.html">IL QUINTETTO ALL TIME DELLA COMMUNITY</a>
+    <a href="gioca.html">TSCFUFU</a>
+    <a href="tabelloni.html">I TABELLONI</a>
+    <a href="giochi.html">I GIOCHI</a>
+  </div>
+</div>
+<script src="dati-quintetto.js"></script>
+<script src="tscfufu-comune.js"></script>
+<script src="dati-puntate.js"></script>
+<script>
+(() => {
+  'use strict';
+  const T = window.TSCQ, P = window.TSC_PUNTATE || [], $ = s => document.querySelector(s);
+  const scena = $("#pscena"), did = $('#did'), mini = $('#mini');
+  const copertina = (id, piccola) => 'https://i.ytimg.com/vi/' + id + (piccola ? '/mqdefault.jpg' : '/maxresdefault.jpg');
+  const fermo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let qui = 0, giro = null;
+  const voluta = parseInt(new URLSearchParams(location.search).get('n'), 10);   // puntate.html?n=3 apre sulla puntata 3
+  if (P.some(p => p.n === voluta)) qui = P.findIndex(p => p.n === voluta);
+  function img(src, alt, riserva) { const i = new Image(); i.alt = alt; i.src = src; if (riserva) i.onerror = () => { i.onerror = null; i.src = riserva; }; return i; }
+  function mostra(k, play) {
+    qui = (k + P.length) % P.length; const p = P[qui];
+    scena.textContent = '';
+    if (play) {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + p.video + '?autoplay=1&rel=0&playsinline=1';
+      f.title = 'Puntata ' + p.n + ' con ' + p.ospite; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      scena.appendChild(f);
+    } else {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'pcop'; b.setAttribute('aria-label', 'Guarda la puntata ' + p.n + ' con ' + p.ospite);
+      b.appendChild(img(copertina(p.video), 'Copertina della puntata ' + p.n + ' con ' + p.ospite, 'https://i.ytimg.com/vi/' + p.video + '/hqdefault.jpg'));
+      const s = document.createElement('span'); s.className = 'pplay'; b.appendChild(s);
+      b.onclick = () => { ferma(); mostra(qui, true); };
+      scena.appendChild(b);
+    }
+    did.textContent = ''; const e = document.createElement('b'); e.textContent = 'PUNTATA ' + p.n + ' · OSPITE ' + p.ospite.toUpperCase(); did.appendChild(e); did.appendChild(document.createTextNode(p.titolo.toUpperCase()));
+    [...mini.children].forEach((m, i) => m.setAttribute('aria-current', i === qui ? 'true' : 'false'));
+  }
+  const ferma = () => { clearInterval(giro); giro = null; };
+  P.forEach((p, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Puntata ' + p.n + ' con ' + p.ospite);
+    b.appendChild(img(copertina(p.video, true), '')); const s = document.createElement('span'); s.textContent = 'PUNTATA ' + p.n + ' · ' + p.ospite.toUpperCase(); b.appendChild(s);
+    b.onclick = () => { ferma(); mostra(i); };
+    mini.appendChild(b);
+  });
+  $('#prima').onclick = () => { ferma(); mostra(qui - 1); };
+  $('#dopo').onclick = () => { ferma(); mostra(qui + 1); };
+  if (P.length) { mostra(qui); if (!fermo && P.length > 1) giro = setInterval(() => { if (!document.hidden) mostra(qui + 1); }, 5000); }
+  const yt = ((T.Q.social || []).find(s => s.nome === 'YOUTUBE') || {}).url; if (yt) $('#canale').href = yt;
+  $('#social').innerHTML = T.social();
+})();
+</script>
+</body>
+</html>

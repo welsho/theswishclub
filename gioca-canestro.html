@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="description" content="Il mini gioco di The Swish Club: più punti che puoi in 48 secondi, poi la serie di canestri più lunga. Entra in classifica con la tua sigla.">
+<link rel="canonical" href="https://theswishclub.evox.gg/gioca-canestro.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Swish Club">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary">
 <meta property="og:title" content="48 secondi: tira a canestro · The Swish Club">
 <meta property="og:description" content="Il mini gioco di The Swish Club: più punti che puoi in 48 secondi, poi la serie di canestri più lunga. Entra in classifica con la tua sigla.">
 <meta property="og:image" content="https://theswishclub.evox.gg/assets/logo.png">
@@ -21,7 +26,7 @@
 
 <header id="hero">
   <a class="h-logo" href="./" title="Torna alla pagina iniziale"><img src="assets/logo.png" alt="The Swish Club" width="2792" height="2674"></a>
-  <h1 class="h-titolo"><span><b class="l">EAT,</b> <b class="a">SWISH,</b></span> <span><b class="l">SLEEP,</b> <b class="a">REPEAT!</b></span></h1>
+  <h1 class="h-titolo"><span class="solo-sr">48 secondi, il mini gioco di The Swish Club: tira a canestro. </span><span><b class="l">EAT,</b> <b class="a">SWISH,</b></span> <span><b class="l">SLEEP,</b> <b class="a">REPEAT!</b></span></h1>
 
   <!-- il mini gioco: il campo e la mascotte che tira sono disegnati da home.js, la palla si prende dal pulsante trasparente #presa;
        i suoni sono in home-suoni.js e si spengono dal pulsante #muto.
@@ -49,7 +54,7 @@
       <button type="button" id="t-chiudi" aria-label="Chiudi e gioca per la serie più lunga"><span aria-hidden="true">×</span></button>
       <div class="t-testa">
         <img src="assets/48secondi.png" alt="" width="1120" height="1231">
-        <h1 id="t-titolo">TEMPO!</h1>
+        <p id="t-titolo">TEMPO!</p>
         <p class="t-punti" id="t-risultato"><b id="t-punti">0</b> <span id="t-unita">PUNTI</span></p>
         <p class="t-nota" id="t-nota"></p>
       </div>
@@ -114,6 +119,7 @@
 <script src="dati-quintetto.js"></script>
 <script src="tscfufu-comune.js"></script>
 <script src="home-suoni.js"></script>
+<script src="dati-puntate.js"></script>
 <script src="classifica-comune.js"></script>
 <script src="home.js"></script>
 </body>

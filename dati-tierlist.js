@@ -25,6 +25,7 @@
 window.TSC_TIERLIST = {
   titolo: "TIER LIST NBA 26/27\nLA RESA DEI CONTI",          // titolo del gioco (a capo con \n)
   sottotitolo: "DA OTTOBRE A OGGI: IL CLUB RIMETTE IN FILA LE 30 SQUADRE",
+  aggiornato: "2 DICEMBRE",   // fino a che giorno sono contate le partite di «record» e «posizione»: nel gioco della community compare «AL 2 DICEMBRE: 11-11»
 
   canaleLive: "theswishclub",                          // canale Twitch del bottone TSC LIVE
   canale: "",                                          // canale da collegare da solo all'apertura (di solito vuoto)

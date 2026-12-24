@@ -39,7 +39,8 @@ window.TSC_QUINTETTO = {
 
   // YouTube: se «video» è vuoto il riquadro fa girare gli ultimi video del canale;
   // con gli indirizzi delle puntate TSCFUFU (qui o nei ruoli) fa girare quelli.
-  youtube: { canale: "https://www.youtube.com/@TheSwishClub", idCanale: "UCaOZ4-3Dk1ygkF7hxtt6jYQ", video: [],
+  // live: true = se il canale YouTube è in diretta, sul sito il riquadro mostra la diretta al posto del video scelto. false = mai.
+  youtube: { canale: "https://www.youtube.com/@TheSwishClub", idCanale: "UCaOZ4-3Dk1ygkF7hxtt6jYQ", live: true, video: [],
     // il video lungo del canale mostrato nel riquadro di ogni pagina (scelto per argomento). Vuoto = gli ultimi video del canale.
     pagine: {
       club:          "https://www.youtube.com/watch?v=DlTvf_RNXA4",   // UWUFUFU sulla miglior guardia di sempre: l'ultima puntata TSCFUFU uscita (dal 23/12/2026). Gira sulla home

@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="description" content="I giochi delle live di The Swish Club, da fare anche a casa.">
+<link rel="canonical" href="https://theswishclub.evox.gg/giochi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Swish Club">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary">
 <meta property="og:title" content="I giochi del club · The Swish Club">
 <meta property="og:description" content="I giochi delle live di The Swish Club, da fare anche a casa.">
 <meta property="og:image" content="https://theswishclub.evox.gg/assets/logo.png">
@@ -39,7 +44,7 @@
 (() => {
   const T = window.TSCQ, esc = T.esc;
   document.querySelector('#ruoli').innerHTML = Object.values(window.TSC_GIOCHI).map(g => g.pagina
-    ? `<a class="ruolo" href="${g.pagina}"><b>${esc(g.nome)}</b><span>${esc(g.riga)}</span></a>`
+    ? `<a class="ruolo${g.grande ? ' grande' : ''}" href="${g.pagina}">${g.etichetta ? `<i>${esc(g.etichetta)}</i>` : ''}<b>${esc(g.nome)}</b><span>${esc(g.riga)}</span>${g.mascotte ? `<img src="${esc(g.mascotte)}" alt="" loading="lazy">` : ''}</a>`
     : `<div class="ruolo chiuso"><b>${esc(g.nome)}</b><span>${esc(g.riga)} · IN ARRIVO</span></div>`).join('');
   document.querySelector('#social').innerHTML = T.social(); T.video();
 })();

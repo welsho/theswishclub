@@ -13,7 +13,7 @@
       const o = OT(s.ottobre), q = (s.ricevute || [])[0];
       box.innerHTML = `<div class="gsq"><img class="glogo" src="loghi/${esc(s.id)}.svg" alt="${esc(s.nome)}">
         <div><h2>${esc(s.nome.toUpperCase())}</h2><div class="got" style="--c:${o.colore || '#ccc'}">A OTTOBRE: ${esc(o.nome || s.ottobre)}</div>
-        <div class="grec">OGGI ${esc(s.record || '')} · ${esc(s.posizione || '')}</div></div></div>
+        <div class="grec">${esc(D.aggiornato ? 'AL ' + D.aggiornato + ':' : 'RECORD')} ${esc(s.record || '')} · ${esc(s.posizione || '')}</div></div></div>
         ${s.nota ? `<p class="gnota2">${esc(s.nota)}</p>` : ''}
         ${q ? `<p class="gquote">«${esc(q.testo)}»<small>${esc(q.verifica ? 'IL CLUB' : q.chi || 'IL CLUB')}, LIVE DI OTTOBRE</small></p>` : ''}
         <p class="gchi2">IL CLUB CI AVEVA VISTO GIUSTO?</p>`;

@@ -197,19 +197,63 @@
      (i browser bloccano l'avvio con l'audio finché non si tocca la pagina).
      Se si cambia pagina mentre un video è in riproduzione, la pagina nuova riprende lo stesso video dallo stesso punto.
      Se lo si mette in pausa o si chiude il riquadro, la pagina nuova mostra il suo video. */
-  const KVID = 'tsc_video_in_corso';
+  const KVID = 'tsc_video_in_corso', KLIVE = 'tsc_live';
+  // carica il programma di YouTube per i riquadri video (una volta sola) e poi chiama fn
+  const conYouTube = fn => {
+    if (window.YT && YT.Player) return fn();
+    const prec = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prec && prec(); fn(); };
+    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) { const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc); }
+  };
+  /* IL CANALE È IN DIRETTA? YouTube ha un indirizzo che mostra «la diretta in corso» di un canale: lo apriamo in un riquadro
+     invisibile e senza audio. Se parte ed è davvero una diretta, restituisce il codice del video; se il canale non è in
+     diretta YouTube risponde con un errore e si restituisce null. La risposta vale 3 minuti (anche cambiando pagina). */
+  function liveOra(canale) {
+    return new Promise(fatto => {
+      let c = null; try { c = JSON.parse(sessionStorage.getItem(KLIVE)); } catch (e) {}
+      if (c && c.canale === canale && Date.now() - c.quando < 180000) return fatto(c.id || null);
+      const f = document.createElement('iframe'); let pl = null, chiuso = false;
+      f.style.cssText = 'position:fixed;left:0;bottom:0;width:220px;height:124px;opacity:0;pointer-events:none;z-index:-1;border:0';
+      f.allow = 'autoplay'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+      f.src = 'https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(canale) + '&enablejsapi=1&mute=1&playsinline=1&origin=' + encodeURIComponent(location.origin);
+      const fine = id => {
+        if (chiuso) return; chiuso = true; f.remove();
+        try { sessionStorage.setItem(KLIVE, JSON.stringify({ canale, id: id || '', quando: Date.now() })); } catch (e) {}
+        fatto(id || null);
+      };
+      const dati = () => { try { return pl.getVideoData() || {}; } catch (e) { return {}; } };
+      f.onload = () => conYouTube(() => { try {
+        pl = new YT.Player(f, { events: {
+          onReady: () => { const id = dati().video_id; if (!id || id === 'live_stream') return fine(null); try { pl.mute(); pl.playVideo(); } catch (e) { fine(null); } },
+          onError: () => fine(null),
+          onStateChange: e => { const d = dati(); if (d.isLive && d.video_id && d.video_id !== 'live_stream') fine(d.video_id); else if (e.data === 1) fine(null); }   // parte ma non è una diretta
+        } });
+      } catch (e) { fine(null); } });
+      f.onerror = () => fine(null);
+      setTimeout(() => fine(null), 5000);              // nessuna risposta: si mostra il video della pagina
+      document.body.appendChild(f);
+    });
+  }
   function video(chiave, opz = {}) {                   // chiave = la pagina (vedi youtube.pagine); opz.auto false = non parte da solo; opz.suo = sempre il video della pagina
     if (location.protocol === 'file:') return;         // YouTube non parte nelle pagine aperte come file
+    const y = Q.youtube || {}, locale = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    // sul computer della regia non si cerca la diretta (il riquadro mostrerebbe la live dentro la live);
+    // per provare: pagina.html?provalive=<codice di un canale in diretta>, vale solo in locale
+    const canale = locale ? new URLSearchParams(location.search).get('provalive') : (y.live !== false && y.idCanale);
+    if (!canale) return monta(chiave, opz, null);
+    liveOra(canale).then(id => monta(chiave, opz, id));
+  }
+  function monta(chiave, opz, live) {
     const y = Q.youtube || {}; chiave = chiave || document.body.dataset.pagina;
     const idDi = u => (String(u || '').match(/(?:v=|youtu\.be\/|embed\/|live\/|shorts\/)([\w-]{11})/) || [])[1];
     const ids = [...new Set([(y.pagine || {})[chiave], ...(y.video || []), ...tutti().map(r => r.video)].map(idDi).filter(Boolean))];
     let prima = null; try { prima = JSON.parse(sessionStorage.getItem(KVID)); } catch (e) {}
     if (opz.suo && (y.pagine || {})[chiave]) prima = null;   // la pagina vuole il suo video: non continua quello della pagina prima
+    if (live) { if (!prima || prima.id !== live) prima = null; ids.unshift(live); opz = Object.assign({}, opz, { etichetta: 'IN DIRETTA ORA' }); }   // la diretta passa davanti a tutto
     const segue = prima && prima.playing && prima.id;   // un video stava andando nella pagina prima
     if (!ids.length && !segue && !y.idCanale) return;
     const pag = !!(y.pagine || {})[chiave];
-    const b = document.createElement('div'); b.id = 'tscvideo';
-    b.innerHTML = `<div class="vt"><span>▶ ${opz.etichetta ? esc(opz.etichetta) : segue ? 'IN RIPRODUZIONE' : ids.length ? (pag ? 'DAL CANALE' : 'LE PUNTATE TSCFUFU') : 'I VIDEO DI TSC'}</span><a href="${esc(y.canale || '#')}" target="_blank" rel="noopener">ISCRIVITI</a><button title="Chiudi" aria-label="Chiudi il video">×</button></div><div id="tscvideoplayer"></div>`;
+    const b = document.createElement('div'); b.id = 'tscvideo'; if (live) b.classList.add('live');
+    b.innerHTML = `<div class="vt"><span>${live ? '<i class="vlive"></i>' : '▶'} ${opz.etichetta ? esc(opz.etichetta) : segue ? 'IN RIPRODUZIONE' : ids.length ? (pag ? 'DAL CANALE' : 'LE PUNTATE TSCFUFU') : 'I VIDEO DI TSC'}</span><a href="${esc(y.canale || '#')}" target="_blank" rel="noopener">ISCRIVITI</a><button title="Chiudi" aria-label="Chiudi il video">×</button></div><div id="tscvideoplayer"></div>`;
     if ((innerWidth <= 600 || opz.chiuso) && !opz.suo) b.classList.add('chiuso');   // sul telefono e nei giochi parte ridotto a una striscia; con opz.suo parte aperto
     b.querySelector('.vt span').onclick = () => b.classList.toggle('chiuso');
     document.body.appendChild(b);
@@ -226,7 +270,7 @@
     b.querySelector('button').onclick = () => { try { pl && pl.pauseVideo(); } catch (e) {} partito = false; pl = null; sessionStorage.removeItem(KVID); b.remove(); };   // chiuso: la pagina dopo non lo riprende
     addEventListener('pagehide', salva);
     const crea = () => {
-      const pv = { rel: 0, playsinline: 1, autoplay: auto ? 1 : 0, mute: auto && conMuto ? 1 : 0, start: segue ? prima.t : 0 };
+      const pv = { rel: 0, playsinline: 1, autoplay: auto ? 1 : 0, mute: auto && conMuto ? 1 : 0, start: segue && !live ? prima.t : 0 };
       if (!primo && y.idCanale) Object.assign(pv, { listType: 'playlist', list: 'UU' + y.idCanale.slice(2) });
       else if (resto.length) pv.playlist = [primo, ...resto].join(',');   // il primo va ripetuto, se no YouTube salta al secondo
       pl = new YT.Player('tscvideoplayer', { videoId: primo || undefined, playerVars: pv, events: {
@@ -240,11 +284,7 @@
       } });
       setInterval(() => { try { if (pl && pl.getPlayerState() === 1) salva(); } catch (e) {} }, 2000);
     };
-    if (window.YT && YT.Player) crea();
-    else {
-      const prec = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prec && prec(); crea(); };
-      if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) { const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc); }
-    }
+    conYouTube(crea);
   }
 
   const social = () => (Q.social || []).filter(s => s.url).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.nome)}</a>`).join('');

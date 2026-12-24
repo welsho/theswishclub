@@ -2,15 +2,20 @@
 <html lang="it" data-tipo="tsc">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="The Swish Club, il podcast per chi vive il basket a 360 gradi: NBA, sneakers, musica. Tira a canestro, scopri il quintetto all time del club e gioca con i TSCFUFU.">
-<meta property="og:title" content="Tira a canestro e scopri il club · The Swish Club">
-<meta property="og:description" content="The Swish Club, il podcast per chi vive il basket a 360 gradi: NBA, sneakers, musica. Tira a canestro, scopri il quintetto all time del club e gioca con i TSCFUFU.">
+<meta name="description" content="The Swish Club è il podcast di basket e NBA con Lorenzo, Paky, Ivan «Il Prof» e Pier «Lo Statista»: live su Twitch ogni lunedì e giovedì, puntate in studio con ospiti su YouTube. Tira a canestro e scopri il quintetto all time del club.">
+<link rel="canonical" href="https://theswishclub.evox.gg/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Swish Club">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary">
+<meta property="og:title" content="The Swish Club · Podcast di basket e NBA in live su Twitch e YouTube">
+<meta property="og:description" content="The Swish Club è il podcast di basket e NBA con Lorenzo, Paky, Ivan «Il Prof» e Pier «Lo Statista»: live su Twitch ogni lunedì e giovedì, puntate in studio con ospiti su YouTube. Tira a canestro e scopri il quintetto all time del club.">
 <meta property="og:image" content="https://theswishclub.evox.gg/assets/logo.png">
 <meta property="og:url" content="https://theswishclub.evox.gg/">
 <link rel="icon" href="assets/logo.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000">
-<title>Tira a canestro e scopri il club · The Swish Club</title>
+<title>The Swish Club · Podcast di basket e NBA in live su Twitch e YouTube</title>
 <link rel="stylesheet" href="quintetto.css">
 <link rel="stylesheet" href="home.css">
 </head>
@@ -21,7 +26,7 @@
 
 <header id="hero">
   <img class="h-logo" src="assets/logo.png" alt="The Swish Club" width="2792" height="2674">
-  <h1 class="h-titolo"><span><b class="l">EAT,</b> <b class="a">SWISH,</b></span> <span><b class="l">SLEEP,</b> <b class="a">REPEAT!</b></span></h1>
+  <h1 class="h-titolo"><span class="solo-sr">The Swish Club, podcast di basket e NBA. </span><span><b class="l">EAT,</b> <b class="a">SWISH,</b></span> <span><b class="l">SLEEP,</b> <b class="a">REPEAT!</b></span></h1>
 
   <!-- il mini gioco: il campo e la mascotte che tira sono disegnati da home.js, la palla si prende dal pulsante trasparente #presa;
        i suoni sono in home-suoni.js e si spengono dal pulsante #muto.
@@ -49,7 +54,7 @@
       <button type="button" id="t-chiudi" aria-label="Chiudi e gioca per la serie più lunga"><span aria-hidden="true">×</span></button>
       <div class="t-testa">
         <img src="assets/48secondi.png" alt="" width="1120" height="1231">
-        <h1 id="t-titolo">TEMPO!</h1>
+        <p id="t-titolo">TEMPO!</p>
         <p class="t-punti" id="t-risultato"><b id="t-punti">0</b> <span id="t-unita">PUNTI</span></p>
         <p class="t-nota" id="t-nota"></p>
       </div>
@@ -109,6 +114,26 @@
     </div>
   </section>
 
+  <!-- gli stessi tastoni del menu in alto, ripetuti sotto la panchina -->
+  <nav id="menu2" aria-label="Sezioni del sito, di nuovo">
+  <div class="nav">
+    <a href="#quintetto">IL QUINTETTO ALL TIME DEL CLUB</a>
+    <a href="community.html">IL QUINTETTO ALL TIME DELLA COMMUNITY</a>
+    <a href="gioca.html">TSCFUFU</a>
+    <a href="tabelloni.html">I TABELLONI</a>
+    <a href="giochi.html">I GIOCHI</a>
+  </div>
+  </nav>
+
+  <!-- chi siamo: parole prese dalla presentazione ufficiale del progetto (deck eVox). Si cambia qui. -->
+  <section class="h-chi" id="chi-siamo" aria-labelledby="chi-titolo">
+    <h2 id="chi-titolo">CHI SIAMO</h2>
+    <p>The Swish Club è il podcast che racconta il basket dentro e fuori dal campo: storie, protagonisti e cultura. <b>Not your dad's basketball.</b></p>
+    <p><b>Lorenzo</b> è uno dei creator italiani di riferimento per l'NBA a tutto tondo: analisi approfondite, aggiornamenti costanti e un formato diretto, pensato per chi vuole capire il basket davvero. <b>Paky</b> è uno dei volti del basket sui social e porta nel club la capacità di parlare di basket con naturalezza e spontaneità. Con loro <b>Ivan «Il Prof»</b>, la mente tattica del gruppo, che a ogni puntata prende la lavagnetta e in pochi minuti rende chiaro uno schema, e <b>Pier «Lo Statista»</b>, che porta i numeri che cambiano prospettiva su un giocatore, una squadra, un'intera stagione.</p>
+    <p>Puntate in studio con ospiti su YouTube e almeno due live a settimana su Twitch, ogni lunedì e giovedì. The Swish Club è un eVox Original; media partner Pick-Roll.</p>
+    <a class="btn verde" href="puntate.html">GUARDA LE PUNTATE IN STUDIO</a>
+  </section>
+
   <section class="h-info" aria-label="The Swish Club sui social">
     <p class="nota" id="nota"></p>
     <h2 class="h-segui">SEGUI THE SWISH CLUB</h2>
@@ -145,6 +170,7 @@
 <script src="tscfufu-comune.js"></script>
 <script src="quintetto.js"></script>
 <script src="home-suoni.js"></script>
+<script src="dati-puntate.js"></script>
 <script src="classifica-comune.js"></script>
 <script src="home.js"></script>
 </body>
