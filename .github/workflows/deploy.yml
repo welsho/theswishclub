@@ -1,0 +1,51 @@
+name: Deploy The Swish Club
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: theswishclub-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Sync the static site to OVH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SWISH_DEPLOY_SSH_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ -z "$SSH_PRIVATE_KEY" ]]; then
+            echo "::error::Set the SWISH_DEPLOY_SSH_KEY repository secret before deploying."
+            exit 1
+          fi
+
+          deploy_dir="$(mktemp -d)"
+          trap 'rm -rf -- "$deploy_dir"' EXIT
+          mkdir "$deploy_dir/site"
+          umask 077
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$deploy_dir/key"
+          printf '%s\n' '51.77.193.109 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ5Gm+GFPbetBBxNnrYPCqpIMjcBeq+NZKUcFkxn3U0f' > "$deploy_dir/known_hosts"
+          umask 022
+
+          git archive HEAD -- . ':(exclude).github' | tar -xf - -C "$deploy_dir/site"
+          test -s "$deploy_dir/site/index.html"
+          rsync -rt --delay-updates --delete-delay \
+            -e "ssh -i $deploy_dir/key -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$deploy_dir/known_hosts" \
+            "$deploy_dir/site/" swishdeploy@51.77.193.109:/
