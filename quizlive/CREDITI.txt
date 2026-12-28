@@ -1,0 +1,249 @@
+FOTO (intere, al più ridotte di dimensione)
+Ritratti dei giocatori: NBA.com. Le altre foto: autore e licenza qui sotto e nella pagina.
+quizlive/foto/c1.png · Foto: NBA.com
+quizlive/foto/c2.png · Foto: NBA.com
+quizlive/foto/c3.png · Foto: NBA.com
+quizlive/foto/c4.png · Foto: NBA.com
+quizlive/foto/c5.png · Foto: NBA.com
+quizlive/foto/c6.png · Foto: NBA.com
+quizlive/foto/c7.png · Foto: NBA.com
+quizlive/foto/c8.png · Foto: NBA.com
+quizlive/foto/c9.png · Foto: NBA.com
+quizlive/foto/c10.png · Foto: NBA.com
+quizlive/foto/c11.png · Foto: NBA.com
+quizlive/foto/f1.png · Foto: NBA.com
+quizlive/foto/f2.png · Foto: NBA.com
+quizlive/foto/f3.png · Foto: NBA.com
+quizlive/foto/f4.png · Foto: NBA.com
+quizlive/foto/f5.png · Foto: NBA.com
+quizlive/foto/f6.png · Foto: NBA.com
+quizlive/foto/f7.png · Foto: NBA.com
+quizlive/foto/f8.png · Foto: NBA.com
+quizlive/foto/f9.png · Foto: NBA.com
+quizlive/foto/f10.png · Foto: NBA.com
+quizlive/foto/e1.png · Foto: NBA.com
+quizlive/foto/e2.png · Foto: NBA.com
+quizlive/foto/e3.png · Foto: NBA.com
+quizlive/foto/e4.png · Foto: NBA.com
+quizlive/foto/e5.png · Foto: NBA.com
+quizlive/foto/p1.jpg · Foto: bwjcaptures, CC BY-SA 2.0 · 2013
+quizlive/foto/p2.jpg · Foto: Keith Allison, CC BY-SA 2.0 · novembre 2009
+quizlive/foto/p3.jpg · Foto: Spatms, CC BY-SA 4.0 · 2025
+quizlive/foto/p4.jpg · Foto: Keith Allison, CC BY-SA 2.0 · 2018
+quizlive/foto/xc1.png · Foto: NBA.com
+quizlive/foto/xc2.png · Foto: NBA.com
+quizlive/foto/xc3.png · Foto: NBA.com
+quizlive/foto/xc4.png · Foto: NBA.com
+quizlive/foto/xc5.png · Foto: NBA.com
+quizlive/foto/xc6.png · Foto: NBA.com
+quizlive/foto/xc7.png · Foto: NBA.com
+quizlive/foto/xc8.png · Foto: NBA.com
+quizlive/foto/xc9.png · Foto: NBA.com
+quizlive/foto/xf1.png · Foto: NBA.com
+quizlive/foto/xf2.png · Foto: NBA.com
+quizlive/foto/xf3.png · Foto: NBA.com
+quizlive/foto/xf4.png · Foto: NBA.com
+quizlive/foto/xf5.png · Foto: NBA.com
+quizlive/foto/xf6.png · Foto: NBA.com
+quizlive/foto/xf7.png · Foto: NBA.com
+quizlive/foto/xf8.png · Foto: NBA.com
+quizlive/foto/xf9.png · Foto: NBA.com
+quizlive/foto/xf10.png · Foto: NBA.com
+quizlive/foto/xf11.png · Foto: NBA.com
+quizlive/foto/xf12.png · Foto: NBA.com
+quizlive/foto/xf13.png · Foto: NBA.com
+quizlive/foto/xe1.png · Foto: NBA.com
+quizlive/foto/xe2.png · Foto: NBA.com
+quizlive/foto/xe3.png · Foto: NBA.com
+quizlive/foto/xp1.jpg · Foto: Los Angeles Times, CC BY 4.0 · concerto del 1974
+quizlive/foto/xp2.jpg · Foto: Keith Allison, CC BY-SA 2.0 · novembre 2013
+quizlive/foto/xp3.jpg · Foto: All-Pro Reels, CC BY-SA 2.0 · 2019
+quizlive/foto/xp4.jpg · Foto: Steve Lipofsky, CC BY-SA 3.0 · anni Ottanta
+quizlive/foto/xp5.jpg · Foto: US Department of Education, CC BY 2.0 · la partita vera
+quizlive/foto/xp6.jpg · Foto: Erik Drost, CC BY 2.0 · febbraio 2018
+quizlive/foto/xp7.jpg · Foto: Georges Biard, CC BY-SA 4.0 · 2018
+quizlive/foto/xp8.jpg · Foto: Army.mil, pubblico dominio · quel weekend
+quizlive/foto/xp10.jpg · Foto: UPI, pubblico dominio · Finals 1963
+quizlive/foto/xp11.jpg · Foto: RickDikeman, CC0 · gennaio 1985
+quizlive/foto/xp12.jpg · Foto: Carsl, CC BY 4.0 · tour 2025
+quizlive/foto/xp13.jpg · Foto: Dennis Yang, CC BY 2.0 · la partita vera
+quizlive/foto/xp14.jpg · Foto: Chensiyuan, CC BY-SA 4.0 · 2019
+quizlive/foto/xp15.jpg · Foto: Keith Allison, CC BY-SA 2.0 · novembre 2014
+quizlive/foto/xp16.jpg · Foto: Scott Kinmartin, CC BY 2.0 · 2003
+quizlive/foto/xp17.jpg · Foto: Daiei Onoguchi, CC BY 4.0 · 2025
+quizlive/foto/xp18.jpg · Foto: ReebokUSA, CC BY-SA 4.0 · riedizione del 2013
+
+Bandiere: flagcdn.com. Loghi: marchi delle rispettive squadre NBA.
+Font Sport Headline: già usato dal sito.
+
+EFFETTI SONORI DEL QUIZ — The Swish Club
+Preparati il 28/12/2026. File in asset/suoni/ (Opus .ogg, 48 kHz).
+
+LICENZE: tutti i suoni vengono da Freesound e la pagina di ciascuno dichiara Creative Commons 0 (CC0 1.0, pubblico dominio):
+uso commerciale, modifiche e ridistribuzione liberi, credito NON obbligatorio. https://creativecommons.org/publicdomain/zero/1.0/
+Nessun suono CC BY, nessun CC BY-NC, nessun audio preso da telecronache, partite o video NBA.
+
+DA INCOLLARE NELLA DESCRIZIONE YOUTUBE (facoltativo, gli effetti sono CC0):
+    Effetti sonori: registrazioni CC0 della comunità Freesound (freesound.org).
+    La musica ha crediti suoi e obbligatori: vedi asset/musica/CREDITI.txt.
+
+DA DOVE SONO STATI PRESI: per scaricare il file originale Freesound chiede l’accesso, che non abbiamo fatto.
+Si è usata l’anteprima pubblica di alta qualità (OGG) di ogni pagina, coperta dalla stessa licenza del suono.
+Le copie sono in ricerca/suoni/originali/. Volume e picco (-3 dBFS al massimo) sono stati livellati su tutti.
+
+======================================================================
+prenota.ogg — Tabellone di palestra, colpo corto
+Modifiche: tagli, sfumature, livellamento; buzzer registrato durante una partita: tagliato a mezzo secondo, alzato di 4 semitoni, tolti i bassi sotto 250 Hz.
+Fonti:
+  - «buzzer sportif.wav» di Naïma — CC0 1.0 — https://freesound.org/people/Na%C3%AFma/sounds/510026/
+======================================================================
+giusto.ogg — Retina + boato
+Modifiche: tagli, sfumature, livellamento; uno swish isolato, poi dopo 0,17 s il boato di un pubblico universitario a un canestro.
+Fonti:
+  - «Basketball Net Swish Sound.wav» di Hann90 — CC0 1.0 — https://freesound.org/people/Hann90/sounds/518048/
+  - «Scored Basket at a Basketball Game» di phillyfan972 — CC0 1.0 — https://freesound.org/people/phillyfan972/sounds/412162/
+======================================================================
+sbagliato.ogg — Ferro + «oh» deluso
+Modifiche: tagli, sfumature, livellamento; palla contro il ferro e, subito dopo, la delusione del pubblico.
+Fonti:
+  - «basketball.wav» di reedhos — CC0 1.0 — https://freesound.org/people/reedhos/sounds/244348/
+  - «crowd `oh - - disappointed.mp3» di mrrap4food — CC0 1.0 — https://freesound.org/people/mrrap4food/sounds/619007/
+======================================================================
+meno.ogg — Sirena bassa + «buuu»
+Modifiche: tagli, sfumature, livellamento; colpo di buzzer abbassato di 7 semitoni, poi i fischi e «boo» di un piccolo gruppo.
+Fonti:
+  - «buzzer sportif.wav» di Naïma — CC0 1.0 — https://freesound.org/people/Na%C3%AFma/sounds/510026/
+  - «boo.wav» di dr_skitz — CC0 1.0 — https://freesound.org/people/dr_skitz/sounds/353925/
+======================================================================
+tic.ogg — Cronometro
+Modifiche: tagli, sfumature, livellamento; un solo scatto di cronometro meccanico, doppiato un’ottava sotto per dargli corpo.
+Fonti:
+  - «Ticking Stopwatch (dry)» di DavidJGurney — CC0 1.0 — https://freesound.org/people/DavidJGurney/sounds/275802/
+======================================================================
+zero.ogg — Sirena del tabellone
+Modifiche: tagli, sfumature, livellamento; sirena vera di una partita di liceo, con sotto la stessa abbassata di 5 semitoni per la stazza da arena, leggera saturazione e riverbero da palazzetto AGGIUNTO da noi.
+Fonti:
+  - «High school basketball game with crowd noise» di blurry_bear — CC0 1.0 — https://freesound.org/people/blurry_bear/sounds/719952/
+======================================================================
+domanda.ogg — Fischietto
+Modifiche: tagli, sfumature, livellamento; fischio di arbitro in palestra, con riverbero aggiunto.
+Fonti:
+  - «Referee whistle blow, gymnasium.wav» di SpliceSound — CC0 1.0 — https://freesound.org/people/SpliceSound/sounds/218318/
+======================================================================
+opzioni.ogg — Quattro palleggi
+Modifiche: tagli, sfumature, livellamento; quattro palleggi veri messi in fila, uno per risposta, con acuti alzati e un filo di riverbero.
+Fonti:
+  - «Dribbling basketball» di OBXJohn — CC0 1.0 — https://freesound.org/people/OBXJohn/sounds/262507/
+======================================================================
+svela.ogg — Accordo d’organo
+Modifiche: tagli, sfumature, livellamento; solo l’accordo finale dello stacco d’organo.
+Fonti:
+  - «Baseball calvary sting long sustain.wav» di vckhaze — CC0 1.0 — https://freesound.org/people/vckhaze/sounds/380696/
+======================================================================
+corona.ogg — Tromba dal vivo
+Modifiche: tagli, sfumature, livellamento; chiusa di una fanfara di trombe, con riverbero aggiunto.
+Fonti:
+  - «Real Trumpet Fanfare 1» di qubodup — CC0 1.0 — https://freesound.org/people/qubodup/sounds/855457/
+======================================================================
+king.ogg — Rullo, timpano e boato
+Modifiche: tagli, sfumature, livellamento; rullo di rullante con rimshot, poi colpo di timpano e piatto insieme al boato.
+Fonti:
+  - «buzz roll.wav» di bigjoedrummer — CC0 1.0 — https://freesound.org/people/bigjoedrummer/sounds/77305/
+  - «Drum Roll Please.wav» di Scheffler — CC0 1.0 — https://freesound.org/people/Scheffler/sounds/201211/
+  - «Scored Basket at a Basketball Game» di phillyfan972 — CC0 1.0 — https://freesound.org/people/phillyfan972/sounds/412162/
+======================================================================
+sorpasso.ogg — Carica d’organo
+Modifiche: tagli, sfumature, livellamento; stacco d’organo da stadio di baseball, con un accenno di pubblico in coda.
+Fonti:
+  - «Baseball cavalry sting short sustain.wav» di vckhaze — CC0 1.0 — https://freesound.org/people/vckhaze/sounds/380695/
+  - «BerlinGameScene.com Crowd Cheer 1» di BerlinGameScene — CC0 1.0 — https://freesound.org/people/BerlinGameScene/sounds/267249/
+======================================================================
+finale.ogg — Fanfara e folla
+Modifiche: tagli, sfumature, livellamento; chiusa di fanfara di trombe sopra il boato del pubblico.
+Fonti:
+  - «Real Trumpet Fanfare 2» di qubodup — CC0 1.0 — https://freesound.org/people/qubodup/sounds/855458/
+  - «Scored Basket at a Basketball Game» di phillyfan972 — CC0 1.0 — https://freesound.org/people/phillyfan972/sounds/412162/
+======================================================================
+coppia.ogg — Rullo secco
+Modifiche: tagli, sfumature, livellamento; breve rullo di rullante con rimshot, senza riverbero.
+Fonti:
+  - «buzz roll.wav» di bigjoedrummer — CC0 1.0 — https://freesound.org/people/bigjoedrummer/sounds/77305/
+======================================================================
+lama.ogg — Lama e tabellone
+Modifiche: tagli, sfumature, livellamento; strisciata metallica, tonfo e palla sul ferro sovrapposti; coda abbassata di 11 dB dopo 0,34 s per lasciare pulita la parola sbagliata (+0,4 s).
+Fonti:
+  - «Schwing 1» di magnuswaker — CC0 1.0 — https://freesound.org/people/magnuswaker/sounds/524215/
+  - «Guillotine Slam.mp3» di Jorgemaca — CC0 1.0 — https://freesound.org/people/Jorgemaca/sounds/669293/
+  - «basketball.wav» di reedhos — CC0 1.0 — https://freesound.org/people/reedhos/sounds/244348/
+======================================================================
+parola-giusta.ogg — Retina e applauso
+Modifiche: tagli, sfumature, livellamento; swish e un applauso breve.
+Fonti:
+  - «Basketball Net Swish Sound.wav» di Hann90 — CC0 1.0 — https://freesound.org/people/Hann90/sounds/518048/
+  - «BerlinGameScene.com Crowd Cheer 1» di BerlinGameScene — CC0 1.0 — https://freesound.org/people/BerlinGameScene/sounds/267249/
+======================================================================
+parola-sbagliata.ogg — Ferro e «ooh»
+Modifiche: tagli, sfumature, livellamento; ferro tenuto basso e il sospiro di sorpresa di un pubblico.
+Fonti:
+  - «basketball.wav» di reedhos — CC0 1.0 — https://freesound.org/people/reedhos/sounds/244348/
+  - «CRWDReac_Crowd Gasping In Surprise, Voiced 02_ShaneVincent_GSC24_XY-AKG214-96k.wav» di ShangusBurger — CC0 1.0 — https://freesound.org/people/ShangusBurger/sounds/763876/
+======================================================================
+folla.ogg — Tappeto di pubblico
+Modifiche: tagli, sfumature, livellamento; brusio di una partita universitaria, ondate smorzate, ripiegato su se stesso con 2 s di dissolvenza incrociata per girare senza stacco.
+Fonti:
+  - «Fans at Basketball Game (Crowd) Sound Clip 2» di phillyfan972 — CC0 1.0 — https://freesound.org/people/phillyfan972/sounds/412161/
+
+======================================================================
+NOTE SU ALCUNE FONTI
+- Trombe (fs855457, fs855458): chi le ha caricate dice di averle estratte da un video ufficiale dei Marines USA
+  (cerimonia «Evening Parade»). I materiali del governo USA sono di pubblico dominio; il titolo del brano non è indicato.
+- Organo (fs380695, fs380696): lo stacco «da stadio di baseball» è un motivo tradizionale da tifo; la registrazione è CC0.
+
+======================================================================
+ALTERNATIVE (ricerca/suoni/alternative/, da usare solo se scelte dal cliente), tutte CC0
+prenota:
+  - «High school basketball game with crowd noise» di blurry_bear — https://freesound.org/people/blurry_bear/sounds/719952/
+giusto:
+  - «Basketball Swish» di vhschool2019 — https://freesound.org/people/vhschool2019/sounds/716930/
+  - «BerlinGameScene.com Crowd Cheer 1» di BerlinGameScene — https://freesound.org/people/BerlinGameScene/sounds/267249/
+sbagliato:
+  - «Basketball backboard.wav» di PerMagnusLindborg — https://freesound.org/people/PerMagnusLindborg/sounds/324247/
+  - «Crowd Ouch.wav» di deleted_user_2104797 — https://freesound.org/people/deleted_user_2104797/sounds/324897/
+meno:
+  - «basketball.wav» di reedhos — https://freesound.org/people/reedhos/sounds/244348/
+  - «Voice_Crowd_Small_Expression_Boo_Stereo» di Nox_Sound — https://freesound.org/people/Nox_Sound/sounds/752707/
+tic:
+  - «sneaker squeak rubber.wav» di shakaharu — https://freesound.org/people/shakaharu/sounds/88502/
+zero:
+  - «basketball_crowd_noise_01.wav» di joedeshon — https://freesound.org/people/joedeshon/sounds/264291/
+domanda:
+  - «Dribbling basketball» di OBXJohn — https://freesound.org/people/OBXJohn/sounds/262507/
+opzioni:
+  - «30 Sneaker Squeaks.wav» di adegenerate — https://freesound.org/people/adegenerate/sounds/71224/
+svela:
+  - «Drum Roll Please.wav» di Scheffler — https://freesound.org/people/Scheffler/sounds/201211/
+corona:
+  - «Success Fanfare Trumpets.mp3» di FunWithSound — https://freesound.org/people/FunWithSound/sounds/456966/
+king:
+  - «Drum Roll Please.wav» di Scheffler — https://freesound.org/people/Scheffler/sounds/201211/
+  - «Crowd cheer.wav» di BeeProductive — https://freesound.org/people/BeeProductive/sounds/430046/
+sorpasso:
+  - «Industrial Air Horn» di mcpable — https://freesound.org/people/mcpable/sounds/131930/
+  - «BerlinGameScene.com Crowd Cheer 1» di BerlinGameScene — https://freesound.org/people/BerlinGameScene/sounds/267249/
+finale:
+  - «Baseball calvary sting long sustain.wav» di vckhaze — https://freesound.org/people/vckhaze/sounds/380696/
+  - «Scored Basket at a Basketball Game» di phillyfan972 — https://freesound.org/people/phillyfan972/sounds/412162/
+  - «Drum Roll Please.wav» di Scheffler — https://freesound.org/people/Scheffler/sounds/201211/
+coppia:
+  - «Dribbling basketball» di OBXJohn — https://freesound.org/people/OBXJohn/sounds/262507/
+lama:
+  - «Guillotine Rec 6.wav» di jameswrowles — https://freesound.org/people/jameswrowles/sounds/207397/
+  - «Basketball backboard.wav» di PerMagnusLindborg — https://freesound.org/people/PerMagnusLindborg/sounds/324247/
+parola-giusta:
+  - «Basketball Net Swish Sound.wav» di Hann90 — https://freesound.org/people/Hann90/sounds/518048/
+  - «Crowd Cheer 5» di Krizin — https://freesound.org/people/Krizin/sounds/651646/
+parola-sbagliata:
+  - «Basketball backboard.wav» di PerMagnusLindborg — https://freesound.org/people/PerMagnusLindborg/sounds/324247/
+  - «Crowd shock.wav» di deleted_user_2104797 — https://freesound.org/people/deleted_user_2104797/sounds/324898/
+folla:
+  - «High school basketball game with crowd noise» di blurry_bear — https://freesound.org/people/blurry_bear/sounds/719952/

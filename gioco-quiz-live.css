@@ -1,0 +1,314 @@
+/* CHI È IL VERO KING?, versione da giocare da soli. Si aggiunge a quintetto.css e giochi.css.
+   Stessa famiglia del quiz in onda: ogni gioco ha la sua scheda (Swishpedia, lavagna, figurina, figurina rara, tabloid, ghigliottina). */
+
+/* ---------------------------------------------------------------- pagina */
+body.quizlive{--carta:#E9DCC8;--blu:#2C4A78;--nero:#141414;--giallo:#FFD23F;--rosso:#E5383B;--testo:Arial,Helvetica,sans-serif}
+body.quizlive main{max-width:1000px;padding:6px 12px 0}
+body.quizlive #sotto{padding-bottom:110px}
+body.quizlive .social a{display:inline-flex;align-items:center;min-height:44px}
+body.quizlive .vtesta a:focus-visible img{outline:4px solid var(--giallo);outline-offset:4px}
+body.quizlive a:focus-visible{outline:4px solid var(--giallo);outline-offset:3px}
+.ql-nojs{text-align:center;font:bold 16px/1.5 var(--testo);color:#fff}
+
+.ql{max-width:760px;margin:0 auto;line-height:1.15;overflow-wrap:break-word}
+.ql[data-gioco=""]{max-width:980px}
+:where(.ql *){min-width:0}
+.ql [hidden]{display:none!important}
+:where(.ql) :where(h2,h3,h4,p,ol,ul,figure){margin:0;padding:0}
+:where(.ql) :where(h2,h3,h4,b,strong,em){font-weight:normal;font-style:normal}
+:where(.ql) :where(ol,ul){list-style:none}
+:where(.ql) :where(img){max-width:100%}
+:where(.ql) :where(small){font-size:14px}
+.ql-schermo{display:flex;flex-direction:column;gap:14px}
+.ql-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------------------------------------------------------------- bottoni e campi */
+.ql button,.ql input,.ql summary{font-family:var(--font)}
+.ql button{touch-action:manipulation;cursor:pointer;min-height:44px;line-height:1.05}
+.ql button:disabled{cursor:default}
+.ql-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 18px 8px;background:var(--beige);color:#000;border:4px solid #000;border-radius:12px;box-shadow:5px 5px 0 var(--arancio);font-size:22px;text-align:center}
+.ql button.ql-btn{min-height:50px}
+.ql-btn.ql-primo{background:var(--lime)}
+.ql button.ql-btn.ql-mini{min-height:44px;padding:8px 12px 4px;font-size:17px;box-shadow:3px 3px 0 var(--arancio)}
+.ql-btn:hover:not(:disabled){background:#fff}
+.ql-btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--arancio)}
+.ql-btn:disabled{opacity:.4}
+.ql button:focus-visible,.ql input:focus-visible,.ql summary:focus-visible,.ql [tabindex]:focus-visible{outline:4px solid var(--giallo);outline-offset:2px;box-shadow:0 0 0 9px #000}
+
+/* ---------------------------------------------------------------- titoli */
+.ql-tit{font-size:clamp(34px,9vw,62px);line-height:1;text-align:center;color:var(--beige);-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:5px 5px 0 var(--arancio);padding-top:.12em}
+
+/* ---------------------------------------------------------------- home */
+.ql-intro{display:flex;flex-direction:column;gap:12px;text-align:center}
+.ql-intro p{align-self:center;max-width:600px;background:rgba(0,0,0,.82);border-radius:10px;padding:10px 14px;font:bold 16px/1.45 var(--testo);color:#fff}
+.ql-azioni{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:0 5px 4px 0}
+.ql-azioni .ql-btn{flex:1 1 240px;max-width:360px;font-size:26px}
+.ql .ql-azioni button.ql-btn{min-height:60px}
+
+.ql-giochi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;padding-right:5px}
+.ql-gioco{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border:5px solid #000;border-radius:16px;box-shadow:6px 6px 0 rgba(0,0,0,.65);padding:14px 16px 12px;background:var(--beige);color:#000;transition:transform .15s}
+.ql-gioco:hover{transform:translate(-2px,-2px)}
+.ql-gioco b{display:block;font-size:30px;line-height:1}
+.ql-gioco small{display:block;font:bold 15px/1.35 var(--testo)}
+.ql-gioco .ql-stato{display:inline-block;margin-top:auto;background:#000;color:var(--lime);border-radius:8px;font-size:16px;line-height:1;padding:7px 10px 4px}
+.ql-gioco .ql-stato:empty{display:none}
+.ql-gioco[data-g="carriera"]{background:linear-gradient(var(--arancio),var(--arancio)) top/100% 9px no-repeat,var(--carta);padding-top:20px}
+.ql-gioco[data-g="quintetto"]{background:var(--blu);color:#fff;border-color:var(--beige)}
+.ql-gioco[data-g="quintetto"] b{color:var(--beige)}
+.ql-gioco[data-g="foto"]{background:var(--beige)}
+.ql-gioco[data-g="editor"]{background:var(--nero);color:#fff;border-color:var(--lime)}
+.ql-gioco[data-g="editor"] b{color:var(--lime)}
+.ql-gioco[data-g="pop"]{background:linear-gradient(var(--rosso),var(--rosso)) top/100% 9px no-repeat,#f7f1e6;padding-top:20px}
+.ql-gioco[data-g="ghigliottina"]{background:var(--nero);color:var(--beige);border-color:var(--arancio)}
+.ql-gioco[data-g="ghigliottina"] b{color:var(--arancio)}
+
+.ql-opz{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ql-opz label{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px 4px;background:#000;border:3px solid var(--beige);border-radius:12px;font-size:19px;cursor:pointer}
+.ql-opz input{width:26px;height:26px;margin:0 0 3px;accent-color:var(--lime)}
+
+.ql-podio-mini{background:rgba(0,0,0,.86);border:4px solid var(--arancio);border-radius:16px;padding:12px 14px}
+.ql-podio-mini>:not(ol){color:var(--lime);font-size:19px;text-align:center;margin-bottom:8px}
+.ql .ql-podio-mini ol{display:flex;flex-direction:column;gap:6px;counter-reset:podio}
+.ql-podio-mini li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;border-bottom:2px solid #333;padding:4px 2px;font-size:20px;color:#fff}
+.ql-podio-mini li:first-child{color:var(--lime)}
+
+/* ---------------------------------------------------------------- barra della partita */
+.ql-barra{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--nero);border:4px solid #000;border-bottom-color:var(--arancio);border-radius:12px;padding:6px}
+.ql-barra .ql-btn{flex:none}
+.ql-conta{flex:1 1 90px;font-size:16px;line-height:1.1;text-align:center;color:var(--beige);padding-top:3px}
+.ql-punti{flex:none;font-size:16px;color:var(--lime);text-align:center;padding-top:3px;max-width:80px}
+.ql-timer{flex:none;display:flex;align-items:center;justify-content:center;min-width:54px;height:44px;background:var(--beige);color:#000;border:3px solid #000;border-radius:10px;font-size:28px;line-height:1;padding:5px 6px 0;font-variant-numeric:tabular-nums}
+.ql-timer:empty{display:none}
+.ql-timer.ql-poco,.ql-timer .ql-poco{background:var(--rosso);color:#fff}
+.ql-timer.ql-poco{animation:ql-batti 1s steps(2,start) infinite}
+.ql-progresso{height:12px;margin-top:-6px;background:#2a2a2a;border:3px solid #000;border-radius:8px;overflow:hidden}
+.ql-progresso>i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+
+/* ---------------------------------------------------------------- schede dei giochi */
+.ql-scheda{position:relative}
+.ql-scheda>*+*{margin-top:10px}
+
+/* SWISHPEDIA */
+.ql[data-gioco="carriera"] .ql-scheda{background:var(--carta);color:#000;border:5px solid #000;border-radius:12px;box-shadow:6px 6px 0 rgba(0,0,0,.6);overflow:clip}
+.ql[data-gioco="carriera"] .ql-scheda::before{content:"SWISHPEDIA";display:block;background:var(--beige);border-bottom:4px solid #000;font-size:26px;line-height:1;padding:12px 12px 6px}
+.ql[data-gioco="carriera"] .ql-scheda::after{content:"NOME CENSURATO";position:absolute;right:10px;top:9px;background:#000;color:var(--beige);font-size:15px;line-height:1;padding:8px 10px 5px;transform:rotate(-2deg)}
+.ql-carriera{width:100%;border-collapse:collapse;margin:0!important;font-size:19px;line-height:1.1;color:#000}
+.ql-carriera th{background:var(--arancio);border-bottom:4px solid #000;font-weight:normal;font-size:15px;text-align:left;padding:6px 8px 3px}
+.ql-carriera td{border-bottom:2px solid rgba(20,20,20,.28);padding:7px 8px 4px;vertical-align:middle}
+.ql-carriera tr:nth-child(even){background:rgba(212,192,166,.6)}
+.ql-carriera tr:last-child td{border-bottom:0}
+.ql-anni{width:1%;white-space:nowrap;font-size:16px;font-variant-numeric:tabular-nums}
+.ql-squadra img.ql-logo,.ql-squadra .ql-pallino{display:inline-block;vertical-align:middle;width:36px;height:36px;margin:0 8px 3px 0}
+.ql-squadra img.ql-logo{object-fit:contain;background:#fff;border:2px solid #000;border-radius:7px;padding:2px}
+.ql-pallino{background:var(--arancio);border:3px solid #000;border-radius:50%}
+.ql-carriera small{display:inline-block;margin-left:6px;background:#000;color:var(--beige);border-radius:5px;line-height:1.1;padding:3px 6px 1px}
+
+/* LA LAVAGNA DEL COACH */
+.ql-lavagna{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:"pf pf pf c c c" "sg sg st st sf sf" ". pg pg pg pg .";align-items:center;gap:14px 6px;background:linear-gradient(rgba(44,74,120,.95),rgba(30,54,94,.97)),url("assets/pattern/nero-linee-arancio.jpg") center/cover;border:6px solid var(--beige);border-radius:16px;box-shadow:6px 6px 0 rgba(0,0,0,.6);padding:26px 8px 16px}
+.ql-lavagna::before{content:"";position:absolute;left:50%;top:-10px;width:110px;height:22px;transform:translateX(-50%);background:var(--arancio);border:4px solid #000;border-radius:0 0 12px 12px}
+.ql-lavagna::after{content:"";position:absolute;left:50%;top:50%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid rgba(212,192,166,.28);border-radius:50%;pointer-events:none}
+.ql-lavagna .ql-pos{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.ql-lavagna .ql-PG{grid-area:pg}.ql-lavagna .ql-SG{grid-area:sg}.ql-lavagna .ql-SF{grid-area:sf}.ql-lavagna .ql-PF{grid-area:pf}.ql-lavagna .ql-C{grid-area:c}
+.ql-lavagna .ql-pos img{display:block;width:min(100%,128px);height:auto;aspect-ratio:3/2;object-fit:contain;background:var(--nero);border:4px solid #000;box-shadow:4px 4px 0 rgba(0,0,0,.5)}
+.ql-lavagna .ql-pos b{position:absolute;left:2px;top:-12px;background:#000;color:var(--lime);border:2px solid var(--lime);font-size:16px;line-height:1;padding:5px 7px 2px}
+.ql-lavagna .ql-pos small{max-width:100%;background:var(--beige);color:#000;border:3px solid #000;font-size:14px;line-height:1.1;padding:4px 7px 2px}
+.ql-lavagna .ql-pos em{max-width:100%;background:var(--lime);color:#000;border:3px solid #000;font-size:16px;line-height:1.05;padding:4px 7px 2px}
+.ql-lavagna em:empty{display:none}
+.ql-lavagna .ql-stagione{grid-area:st;position:relative;z-index:1;margin:0;align-self:center;text-align:center;background:var(--nero);color:var(--beige);border:4px solid var(--beige);box-shadow:0 0 0 4px #000;font-size:clamp(20px,6vw,34px);line-height:1;padding:12px 4px 8px;font-variant-numeric:tabular-nums}
+
+/* FIGURINE: foto sempre intera */
+.ql-figurina{display:flex;flex-direction:column;width:min(100%,420px);margin:0 auto!important;background:var(--carta);color:#000;border:5px solid #000;border-radius:12px;box-shadow:8px 8px 0 rgba(0,0,0,.6);padding:10px}
+.ql-figurina img{display:block;width:100%;height:min(44vh,400px);height:min(44svh,400px);min-height:220px;object-fit:contain;object-position:bottom center;background:url("assets/pattern/arancio-linee-beige.jpg") 62% center/cover;border:5px solid #000}
+.ql-figurina figcaption{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;margin-top:8px;background:var(--nero);color:var(--beige);border:4px solid #000;font-size:28px;line-height:1.05;padding:8px 8px 4px}
+.ql[data-gioco="foto"] .ql-figurina{transform:rotate(-.8deg)}
+.ql[data-gioco="editor"] .ql-figurina{background:repeating-linear-gradient(45deg,#B5F23D 0 22px,#9bd82a 22px 44px)}
+.ql[data-gioco="editor"] .ql-figurina img{background:linear-gradient(rgba(20,20,20,.55),rgba(20,20,20,.55)),url("assets/pattern/nero-linee-arancio.jpg") center/cover}
+.ql[data-gioco="editor"] .ql-figurina figcaption{color:var(--lime)}
+
+/* IL TABLOID DEL CLUB */
+.ql-tabloid{background:var(--carta);color:var(--nero);border:5px solid #000;border-radius:6px;box-shadow:8px 8px 0 rgba(0,0,0,.6);padding:0 14px 16px}
+.ql-tabloid .ql-testata{margin:0 -14px;background:var(--rosso);color:#fff;border-bottom:5px solid #000;text-align:center;font-size:clamp(26px,8vw,44px);line-height:1;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000;padding:14px 8px 8px}
+.ql-tabloid .ql-occhiello{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;border-bottom:4px solid #000;font-size:17px;text-align:center;padding:10px 0 7px}
+.ql-tabloid .ql-occhiello>*{background:#000;color:var(--lime);padding:5px 9px 2px}
+.ql-tabloid .ql-titolone{font-size:clamp(25px,6.8vw,40px);line-height:1.06;text-transform:uppercase;text-align:center;text-wrap:balance;color:var(--nero);padding-top:14px}
+
+/* ---------------------------------------------------------------- risposta */
+.ql-form{display:flex;flex-wrap:wrap;gap:10px;padding:0 5px 5px 0}
+.ql-domanda .ql-form{position:sticky;bottom:0;z-index:15;background:var(--nero);border-radius:14px;padding:8px 13px 11px 8px}
+.ql-domanda .ql-form:has(input:disabled){position:static}
+.ql-input{flex:1 1 190px;width:100%;min-height:52px;background:#fff;color:#000;border:4px solid #000;border-radius:12px;font-size:21px;padding:10px 12px 6px}
+.ql-input::placeholder{color:#5a5a5a;opacity:1}
+.ql-input:disabled{background:var(--beige);opacity:.7}
+.ql-form .ql-btn{flex:1 0 110px}
+.ql-aiuti{display:flex;flex-wrap:wrap;gap:12px;padding-right:5px}
+.ql-aiuti .ql-btn{flex:1 1 150px;font-size:19px}
+
+.ql-opzioni{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.ql-opzione{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--carta);color:#000;border:4px solid #000;border-radius:12px;box-shadow:4px 4px 0 rgba(0,0,0,.6);font-size:20px;padding:8px 12px 8px 8px}
+.ql button.ql-opzione{min-height:58px;line-height:1.15}
+.ql-opzione>span:not(.ql-lettera){flex:1;padding-top:3px}
+.ql-lettera{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:#000;color:var(--carta);border-radius:8px;font-family:var(--font);font-size:22px;padding-top:4px}
+.ql-opzione:hover:not(:disabled){background:#fff}
+.ql-opzione:disabled{color:#000;opacity:.55}
+.ql-opzione.ql-giusta,.ql-opzione.ql-giusta:disabled{background:var(--lime);opacity:1}
+.ql-opzione.ql-errata,.ql-opzione.ql-errata:disabled{background:var(--rosso);color:#000;opacity:1}
+.ql-opzione.ql-giusta::after{content:"✓";flex:none;font:bold 24px var(--testo)}
+.ql-opzione.ql-errata::after{content:"✕";flex:none;font:bold 24px var(--testo)}
+/* pronunce: le maiuscole segnano l'accento, serve un carattere che le distingua */
+.ql[data-gioco="editor"] .ql-opzione>span:not(.ql-lettera){font-family:var(--testo);font-weight:bold;font-size:19px;text-transform:none;padding-top:0}
+
+.ql-avviso{text-align:center;font:bold 16px/1.4 var(--testo);color:var(--giallo)}
+.ql-avviso:not(:empty){background:#000;border:3px solid var(--giallo);border-radius:10px;padding:9px 12px}
+
+/* ---------------------------------------------------------------- dopo la risposta */
+.ql-esito{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;text-align:center;border:5px solid #000;border-radius:14px;box-shadow:6px 6px 0 rgba(0,0,0,.6);padding:14px 12px 10px;background:var(--beige);color:#000;animation:ql-entra .35s ease-out}
+.ql-esito b{flex:1 1 200px;font-size:clamp(24px,6.5vw,36px);line-height:1.02}
+.ql-esito span{background:#000;color:var(--beige);border-radius:8px;font-size:24px;line-height:1;padding:9px 12px 5px}
+.ql-esito.ql-ok{background:var(--lime)}
+.ql-esito.ql-ok span{color:var(--lime)}
+.ql-esito.ql-ko{background:var(--rosso)}
+.ql-esito.ql-zero{background:var(--beige)}
+
+.ql-soluzione{background:var(--carta);color:#000;border:5px solid #000;border-radius:14px;text-align:center;padding:12px 14px}
+.ql-soluzione small{display:inline-block;background:var(--arancio);border:3px solid #000;font-size:15px;line-height:1;padding:6px 10px 3px;transform:rotate(-2deg)}
+.ql-soluzione h3{font-size:clamp(30px,8vw,46px);line-height:1;padding-top:12px}
+.ql-soluzione p{font:bold 16px/1.4 var(--testo);margin-top:6px}
+.ql-soluzione img{display:block;width:72px;height:72px;object-fit:contain;margin:8px auto 0}
+
+.ql-foto{width:min(100%,520px);align-self:center;background:var(--nero);border:5px solid var(--beige);border-radius:14px;padding:6px}
+.ql-foto img{display:block;width:100%;height:auto;max-height:66vh;object-fit:contain}
+.ql-foto figcaption{font:14px/1.4 var(--testo);color:var(--beige);text-align:center;padding:8px 4px 2px}
+
+.ql-curiosita{background:var(--carta);color:#000;border:4px solid #000;border-left:12px solid var(--arancio);border-radius:10px;font:bold 16px/1.5 var(--testo)}
+.ql p.ql-curiosita{padding:12px 14px}
+.ql-curiosita:empty{display:none}
+
+.ql-live{background:rgba(0,0,0,.9);border:4px solid var(--arancio);border-radius:14px;padding:12px 14px;text-align:center}
+.ql-live h4{font-size:24px;line-height:1;color:var(--lime);margin-bottom:10px!important}
+.ql-chi{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:20px;color:var(--beige)}
+.ql-nome{display:inline-block;background:var(--beige);color:#000;border:3px solid #000;border-radius:9px;font-size:19px;line-height:1.05;padding:8px 12px 5px}
+.ql-nome.ql-preso{background:var(--lime)}
+.ql-nome.ql-toppato{background:var(--rosso)}
+.ql p.ql-chat{font:bold 16px/1.4 var(--testo);color:#fff;margin-top:10px}
+.ql p.ql-chat:empty{display:none}
+
+.ql-nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-right:5px}
+.ql-nav .ql-btn{flex:1 1 150px}
+
+/* ---------------------------------------------------------------- LA GHIGLIOTTINA */
+.ql[data-gioco="ghigliottina"] .ql-scheda{text-align:center}
+.ql-lama-posta{position:relative;width:min(100%,360px);align-self:center;margin:0 auto;text-align:center;background:var(--nero);color:var(--beige);border:5px solid var(--arancio);border-top:0;border-radius:0 0 16px 16px;font-size:18px;padding:0 12px 10px}
+.ql-lama-posta::before{content:"";display:block;height:46px;margin:0 -17px 6px;background:linear-gradient(#cfd4da,#7d858f);border-top:10px solid var(--arancio);clip-path:polygon(0 0,100% 0,100% 40%,0 100%)}
+.ql-lama-posta b{display:block;font-size:clamp(54px,17vw,86px);line-height:1;color:var(--giallo);text-shadow:4px 4px 0 #000;font-variant-numeric:tabular-nums;padding-top:.08em}
+.ql-coppia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-right:5px}
+.ql-parola{background:var(--carta);color:#000;border:7px solid #000;border-radius:8px;box-shadow:6px 6px 0 var(--arancio);font-size:clamp(23px,6.6vw,44px);overflow-wrap:anywhere;padding:14px 6px 8px}
+.ql button.ql-parola{min-height:120px;line-height:1.02}
+.ql-parola:hover:not(:disabled){background:#fff}
+.ql-parola:disabled{color:#000;opacity:.55}
+.ql-parola.ql-giusta,.ql-parola.ql-giusta:disabled{background:var(--lime);opacity:1}
+.ql-parola.ql-errata,.ql-parola.ql-errata:disabled{background:var(--rosso);text-decoration:line-through;opacity:1}
+.ql ol.ql-parole{display:flex;flex-direction:column;gap:8px;counter-reset:parola}
+.ql-parole li{counter-increment:parola;display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--nero);color:var(--beige);border:4px solid #000;border-radius:8px;font-size:24px;line-height:1.05;text-align:center;padding:8px 10px 4px}
+.ql-parole li:nth-child(odd){background:var(--carta);color:#000}
+
+/* ---------------------------------------------------------------- risultati e fine partita */
+.ql ol.ql-classifica{display:flex;flex-direction:column;gap:10px;padding-right:5px}
+.ql-classifica li{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.88);color:#fff;border:4px solid var(--beige);border-radius:14px;box-shadow:5px 5px 0 rgba(0,0,0,.6);padding:8px 14px}
+.ql-classifica .ql-pos{flex:none;min-width:34px;font-size:30px;line-height:1;color:var(--arancio);padding-top:5px}
+.ql-classifica b{flex:1;font-size:26px;line-height:1.05;padding-top:4px}
+.ql-classifica strong{flex:none;font-size:34px;line-height:1;padding-top:6px;font-variant-numeric:tabular-nums}
+.ql-classifica li.ql-primo{background:var(--lime);color:#000;border-color:#000}
+.ql-classifica li.ql-primo .ql-pos{color:#000}
+.ql-classifica li.ql-tu{border-color:var(--giallo);border-style:dashed}
+.ql-classifica li.ql-tu b{color:var(--giallo)}
+.ql-classifica li.ql-tu.ql-primo{border-color:#000}
+.ql-classifica li.ql-tu.ql-primo b{color:#000}
+
+.ql-tabella-giochi{display:flex;flex-direction:column;gap:12px}
+.ql-riga{background:rgba(0,0,0,.86);border:3px solid #444;border-radius:14px;padding:10px}
+.ql-riga h4{font-size:23px;line-height:1.05;color:var(--arancio);margin-bottom:8px!important}
+.ql-celle{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:6px}
+.ql-cella{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:3px solid #555;border-radius:10px;padding:7px 2px 4px;color:#fff}
+.ql-cella small{max-width:100%;color:var(--beige);overflow-wrap:anywhere;line-height:1.1}
+.ql-cella b{font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.ql-cella.ql-vince{background:var(--lime);border-color:#000;color:#000}
+.ql-cella.ql-vince small{color:#000}
+.ql-riga>em{display:block;font-size:16px;color:var(--lime);text-align:right;margin-top:8px}
+.ql-riga>em:empty{display:none}
+
+.ql-ghig{background:var(--nero);color:var(--beige);border:5px solid var(--arancio);border-radius:14px;text-align:center;font-size:20px;line-height:1.25;padding:12px 14px}
+.ql-ghig h3,.ql-ghig h4{font-size:28px;color:var(--arancio);margin-bottom:8px!important}
+.ql-ghig p{margin-top:6px!important}
+.ql-risultati>.ql-btn,.ql-fine>.ql-btn{align-self:center}
+
+.ql-risposte{display:flex;flex-direction:column;gap:10px}
+.ql-risposte details{background:rgba(0,0,0,.86);border:3px solid var(--beige);border-radius:12px;padding:0 10px}
+.ql-risposte details[open]{padding-bottom:10px}
+.ql-risposte summary{min-height:48px;font-size:20px;color:var(--lime);cursor:pointer;padding:15px 2px 8px}
+.ql-voce{display:flex;flex-direction:column;gap:4px;background:var(--carta);color:#000;border:3px solid #000;border-radius:10px;padding:9px 12px}
+.ql-voce+.ql-voce{margin-top:8px}
+.ql-risposte>.ql-voce+.ql-voce{margin-top:0}
+.ql-voce b{font-size:21px;line-height:1.05}
+.ql-voce small{font:bold 14px/1.4 var(--testo)}
+
+.ql-fstat{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ql-fstat>div{flex:1 1 130px;max-width:220px;text-align:center;background:#000;border:4px solid var(--lime);border-radius:14px;padding:10px 12px 8px}
+.ql-fstat b{display:block;font-size:clamp(30px,8vw,46px);line-height:1;color:var(--lime);padding-top:4px}
+.ql-fstat span{display:block;font-size:15px;line-height:1.15;color:var(--beige);margin-top:5px}
+
+/* testi sciolti su risultati, fine e schermata vuota: fondo pieno per leggerli sulle strisce */
+.ql-risultati>p:not([class]),.ql-fine>p:not([class]),.ql-vuoto>p{align-self:center;background:rgba(0,0,0,.85);border-radius:10px;text-align:center;font:bold 16px/1.5 var(--testo);color:#fff;padding:10px 14px}
+.ql-vuoto{align-items:center;text-align:center;padding:30px 0}
+
+/* ---------------------------------------------------------------- telefono e computer */
+@media (max-width:600px){
+  body.quizlive:has(.ql-domanda) .vtesta{flex-wrap:nowrap;gap:8px;padding:6px 8px 0}
+  body.quizlive:has(.ql-domanda) .vtesta img{width:44px}
+  body.quizlive:has(.ql-domanda) .vtesta h1{font-size:24px;margin:0;--st:6px;--sh:3px}
+  body.quizlive:has(.ql-domanda) .vtesta .marchio{display:none}
+  .ql-barra{gap:6px}
+  .ql button.ql-btn.ql-mini{padding:8px 7px 4px;font-size:15px}
+}
+@media (min-width:700px){
+  .ql-opzioni{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ql-lavagna{gap:18px 10px;padding:30px 18px 22px}
+  .ql-lavagna .ql-pos small{font-size:17px}
+  .ql-carriera{font-size:22px}
+}
+/* mentre si risponde, il riquadro video non copre il campo */
+body.quizlive:has(.ql-domanda) #tscvideo{display:none}
+
+@keyframes ql-entra{from{opacity:0;transform:translateY(12px)}}
+@keyframes ql-batti{50%{filter:brightness(1.35)}}
+@media (prefers-reduced-motion:reduce){
+  .ql *,.ql *::before,.ql *::after{animation:none!important;transition:none!important}
+  .ql-gioco:hover,.ql-btn:active:not(:disabled){transform:none}
+}
+
+/* ---------------------------------------------------------------- rifiniture sulle parti generate */
+/* barra: comandi nella prima riga, conta, punti e tempo nella seconda */
+.ql-barra:has([data-a="suoni"]){row-gap:4px;justify-content:space-between}
+.ql-barra:has([data-a="suoni"])::after{content:"";order:1;flex-basis:100%;height:0}
+.ql-barra:has([data-a="suoni"])>.ql-conta,.ql-barra:has([data-a="suoni"])>.ql-punti,.ql-barra:has([data-a="suoni"])>.ql-timer{order:2}
+.ql-barra>.ql-conta{text-align:left;padding-left:4px}
+.ql-timer:has(>span:empty){display:none}
+/* sul telefono scorrendo restano in vista solo conta, punti e tempo */
+@media (max-width:699px){.ql-barra:has([data-a="suoni"]){top:-56px}}
+
+p.ql-chiedi.ql-curiosita{align-self:center;background:rgba(0,0,0,.85);color:#fff;border:0;border-radius:10px;text-align:center}
+.ql p.ql-chiedi{padding:8px 14px}
+.ql-figurina figcaption{flex-direction:column;gap:4px}
+.ql-figurina figcaption small{font:14px/1.35 var(--testo);color:var(--beige)}
+.ql-live:not(:has(h4)):has(>p:empty){display:none}
+.ql-esito,.ql-soluzione{scroll-margin-top:70px}
+.ql-cella.ql-tu{border-color:var(--giallo);border-style:dashed}
+.ql-cella.ql-tu small{color:var(--giallo)}
+.ql-cella.ql-tu.ql-vince{border-color:#000}
+.ql-cella.ql-tu.ql-vince small{color:#000}
+.ql .ql-azioni .ql-btn.ql-mini{flex:0 0 auto}
+.ql-azioni:has(>.ql-mini:only-child){justify-content:flex-start}
+.ql-cartello .ql-azioni .ql-btn{flex:1 1 180px}
+
+/* rifiniture dopo la prova nel browser */
+.ql a.ql-btn{text-decoration:none;color:#000;font-family:var(--font)}
+.ql-classifica b,.ql-cella small,.ql-nome{text-transform:uppercase}
