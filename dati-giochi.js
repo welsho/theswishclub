@@ -18,7 +18,7 @@ window.TSC_GIOCHI = {
   tierlist:    { nome: "LA RESA DEI CONTI: GIUDICA IL CLUB", riga: "A ottobre il club ha fatto la sua tier list: squadra per squadra, decidi tu se ci aveva visto giusto", pagina: "gioca-tierlist.html", video: "https://www.youtube.com/watch?v=JGfb3fPW03A", live: true },
   npc:         { nome: "NPC O STAR?", riga: "Stagione da protagonista o da comparsa? Decidi giocatore per giocatore", pagina: "gioca-npc-o-star.html", video: "" },
   wanted:      { nome: "NBA GTA WANTED LEVEL", riga: "Guarda il caso, dai da 1 a 6 stelle, poi scopri la sanzione vera", pagina: "gioca-wanted-level.html", video: "" },
-  quizlive:    { nome: "CHI È IL VERO KING?", riga: "Il Club si mette alla prova, la chat giudica: rispondi tu e guarda dove saresti arrivato tra i quattro del Club", pagina: "gioca-quiz-live.html", video: "", live: true },
+  quizlive:    { nome: "CHI È IL VERO KING?", riga: "Il Club si mette alla prova, la chat giudica: rispondi tu e guarda dove saresti arrivato, oppure sfida gli amici sullo stesso schermo", pagina: "gioca-quiz-live.html", video: "", live: true },
   // il mini gioco non è un gioco delle live: sta in fondo, su un tasto largo e scuro con la mascotte che tira
   canestro:    { nome: "48 SECONDI: TIRA A CANESTRO", riga: "Più punti che puoi in 48 secondi, poi la serie di canestri più lunga: entra in classifica con la tua sigla", pagina: "gioca-canestro.html", video: "", grande: true, etichetta: "MINI GIOCO", mascotte: "assets/mascotte-tiro-rilascio.svg" }
 };

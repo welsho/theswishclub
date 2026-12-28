@@ -15,8 +15,12 @@
     voci: lista(g.voci).filter(v => v && v.id && (SCRITTI.includes(g.id) ? v.nome : haOpz(v)))
   })).filter(g => g.voci.length);
   const GIOCHI = pronti(D && D.giochi, false), RISERVE = pronti(D && D.riserve, true);   // riserve: mai uscite in live, punti a parte
-  const GH = D && D.ghigliottina && lista(D.ghigliottina.coppie).filter(c => c && lista(c.parole).length === 2).length ? D.ghigliottina : null;
-  const COPPIE = GH ? GH.coppie.filter(c => c && lista(c.parole).length === 2) : [];
+  // le ghigliottine: la prima è quella della serata (conta nei punti), le altre si giocano a parte
+  const conCoppie = g => g && lista(g.coppie).some(c => c && lista(c.parole).length === 2) ? Object.assign({}, g, { coppie: g.coppie.filter(c => c && lista(c.parole).length === 2) }) : null;
+  const GH0 = conCoppie(D && D.ghigliottina);
+  const ALTREGH = D ? lista(window.TSC_QUIZLIVE_GH).map(conCoppie).filter(g => g && g.id && !(GH0 && g.soluzione === GH0.soluzione)) : [];
+  let GH = GH0, COPPIE = GH0 ? GH0.coppie : [], A = '';     // A = ghigliottina aperta: '' quella della serata, altrimenti il suo id
+  function attiva(id) { const g = id ? ALTREGH.find(x => x.id === id) : GH0; A = g && id ? id : ''; GH = g || null; COPPIE = GH ? GH.coppie : []; }
   // i risultati si confrontano solo se sono della stessa serata delle domande
   const STESSA = !!R && !(D && D.data && R.data && D.data !== R.data);
 
@@ -52,7 +56,7 @@
   const colore = c => /^#[0-9a-f]{3,8}$/i.test(c || '') ? c : '#D4C0A6';
 
   // ------------------------------------------------------------------ memoria del dispositivo
-  const vuota = () => ({ seme: Math.random().toString(36).slice(2), v: 1, data: D ? D.data : null, tempo: true, suoni: false, serata: false, r: {}, o: {}, res: {}, gh: null, st: null });
+  const vuota = () => ({ seme: Math.random().toString(36).slice(2), v: 1, data: D ? D.data : null, tempo: true, suoni: false, serata: false, r: {}, o: {}, res: {}, gh: null, gx: {}, st: null });
   let S = vuota();
   try {
     const x = G.leggi && G.leggi('quizlive');
@@ -62,6 +66,9 @@
     }
   } catch (e) {}
   if (S.gh && !Array.isArray(S.gh.prese)) S.gh = null;
+  if (!S.gx || typeof S.gx !== 'object') S.gx = {};
+  for (const k in S.gx) if (!S.gx[k] || !Array.isArray(S.gx[k].prese)) delete S.gx[k];
+  const gs = () => A ? S.gx[A] || null : S.gh;             // la partita della ghigliottina aperta
   // ordine a caso a ogni partita (domande e opzioni): il seme resta salvato, così ricaricando la pagina non cambia
   const caso = x => { let h = 2166136261; for (const c of S.seme + ':' + x) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^ (h >>> 16)) >>> 0; };
   const mischia = () => GIOCHI.concat(RISERVE).forEach(g => g.voci.sort((a, b) => caso(a.id) - caso(b.id)));
@@ -79,11 +86,11 @@
   const tutti = () => GIOCHI.length > 0 && GIOCHI.every(finito);
   const puntiDi = g => g.voci.reduce((t, v) => t + (risposta(v) ? +risposta(v).p || 0 : 0), 0);
   const totale = () => GIOCHI.reduce((t, g) => t + puntiDi(g), 0);
-  const iniziato = () => GIOCHI.some(fatte) || !!S.gh;
-  const ghFinita = () => !!(S.gh && S.gh.fine);
+  const iniziato = () => GIOCHI.some(fatte) || !!gs();
+  const ghFinita = () => !!(gs() && gs().fine);
   function postaDopo(k) {                                   // posta dopo le prime k coppie
-    let p = S.gh ? S.gh.iniziale : postaPartenza();
-    for (let i = 0; i < k && i < S.gh.prese.length; i++) if (S.gh.prese[i] !== COPPIE[i].giusta) p = Math.ceil(p / 2);
+    let p = gs() ? gs().iniziale : postaPartenza();
+    for (let i = 0; i < k && i < gs().prese.length; i++) if (gs().prese[i] !== COPPIE[i].giusta) p = Math.ceil(p / 2);
     return p;
   }
   const postaPartenza = () => totale() > 0 ? totale() : +(GH && GH.postaIniziale) > 0 ? +GH.postaIniziale : 10;
@@ -169,25 +176,30 @@
   const classificaClub = () => lista(R && R.classifica).filter(Boolean).map((c, i) => ({ pos: c.pos || i + 1, nome: nomeDi(c.id) || c.nome, punti: c.totale }));
 
   // ------------------------------------------------------------------ schermate: menu
+  const nomeGh = g => g.finalista === 'editor' ? 'LA GHIGLIOTTINA DELL’EDITOR' : g.finalista ? 'LA GHIGLIOTTINA DI ' + nomeDi(g.finalista).toUpperCase() : 'LA GHIGLIOTTINA DI RISERVA';
   function home() {
+    attiva('');
     V = { s: 'home' };
     const stato = g => finito(g) ? 'FATTO · ' + punti(puntiDi(g)) : fatte(g) ? fatte(g) + ' DI ' + g.voci.length : 'DA GIOCARE';
     const cartaG = g => carta(g.k, titoloGioco(g), REGOLE[g.id] || g.regola || '', stato(g));
     const carta = (id, nome, regola, st) => `<button type="button" class="ql-gioco" data-a="gioco" data-g="${esc(id)}"><b>${esc(nome)}</b><small>${esc(regola)}</small><span class="ql-stato">${esc(st)}</span></button>`;
-    const fine = GIOCHI.some(finito) || ghFinita(), cl = classificaClub();
+    const fine = GIOCHI.some(finito) || ghFinita(), cl = classificaClub(), nRis = RISERVE.reduce((n, g) => n + g.voci.length, 0) + ALTREGH.length;
+    const statoGh = g => { const x = S.gx[g.id]; return !x ? 'DA GIOCARE' : !x.fine ? 'DA FINIRE' : x.fine.ok ? 'TROVATA' : 'PERSA'; };
     schermo('ql-home', '', `
       <div class="ql-intro"><h2 class="ql-tit">${esc(D.titolo || 'CHI È IL VERO KING?')}</h2><p><b>${esc(D.sottotitolo || 'IL CLUB SI METTE ALLA PROVA, LA CHAT GIUDICA')}</b></p><p>${esc('Le stesse domande della live, stavolta rispondi tu. Alla fine vedi dove saresti arrivato tra i quattro del Club.')}</p><p>${esc('L’ordine cambia a ogni partita. Un tentativo solo per domanda. Se scrivi il nome vale un punto, con le 4 opzioni mezzo.')}</p></div>
-      <div class="ql-azioni">${btn('serata', iniziato() ? 'RIPRENDI LA SERATA' : 'GIOCA LA SERATA', 'ql-primo')}${btn('risultati', 'RISULTATI DEL CLUB')}${fine ? btn('fine', tutti() ? 'LE TUE PAGELLE' : 'VEDI COME È ANDATA') : ''}</div>
+      <div class="ql-azioni">${btn('serata', iniziato() ? 'RIPRENDI LA SERATA' : 'GIOCA LA SERATA', 'ql-primo')}${btn('sfida', sfidaAperta() ? 'RIPRENDI LA SFIDA' : 'SFIDA TRA AMICI', 'ql-sfidab')}${nRis ? btn('riserve', 'LE RISERVE · ' + nRis) : ''}${btn('risultati', 'RISULTATI DEL CLUB')}${fine ? btn('fine', tutti() ? 'LE TUE PAGELLE' : 'VEDI COME È ANDATA') : ''}</div>
       ${fine && !tutti() && !S.st ? '<p class="ql-avviso">«Vedi come è andata» manda alla community le risposte date fin qui: vale la prima volta.</p>' : ''}
       <div class="ql-opz"><label><input type="checkbox" id="ql-tempo"${S.tempo ? ' checked' : ''}> 30 SECONDI</label><label><input type="checkbox" id="ql-suoni"${S.suoni ? ' checked' : ''}> SUONI</label></div>
-      <div class="ql-giochi">${GIOCHI.map(cartaG).join('')}${GH ? carta('ghigliottina', 'LA GHIGLIOTTINA', 'Cinque coppie, una posta che si dimezza e un nome da trovare.', ghFinita() ? 'FATTA' : S.gh ? 'DA FINIRE' : 'DA GIOCARE') : ''}</div>
-      ${RISERVE.length ? `<div class="ql-intro"><h3 class="ql-tit">LE RISERVE</h3><p>${RISERVE.reduce((n, g) => n + g.voci.length, 0)} domande rimaste in panchina: in live non sono uscite. Qui i punti si contano a parte.</p></div><div class="ql-giochi">${RISERVE.map(cartaG).join('')}</div>` : ''}
+      <div class="ql-giochi">${GIOCHI.map(cartaG).join('')}${GH ? carta('ghigliottina', 'LA GHIGLIOTTINA', 'Cinque coppie, una posta che si dimezza e un nome da trovare.', ghFinita() ? 'FATTA' : gs() ? 'DA FINIRE' : 'DA GIOCARE') : ''}</div>
+${nRis ? `<div class="ql-intro" id="ql-riserve"><h3 class="ql-tit">LE RISERVE</h3><p>${RISERVE.length ? RISERVE.reduce((n, g) => n + g.voci.length, 0) + ' domande rimaste in panchina: in live non sono uscite.' : ''}${ALTREGH.length ? ' In più ' + (ALTREGH.length > 1 ? 'altre ' + ALTREGH.length + ' ghigliottine' : 'un’altra ghigliottina') + '.' : ''} Qui i punti si contano a parte.</p></div><div class="ql-giochi">${RISERVE.map(cartaG).join('')}${ALTREGH.map(g => carta('gh:' + g.id, nomeGh(g), g.finalista ? 'Giocata in live: vedi se sai fare meglio.' : 'Mai uscita in live.', statoGh(g))).join('')}</div>` : ''}
       ${cl.length ? `<div class="ql-podio-mini"><h3>${R.chiusa === false ? 'IL CLUB, PER ORA' : 'COM’È FINITA IN LIVE'}</h3>${righeClassifica(cl)}${lista(R.note).map(n => `<p>${esc(n)}</p>`).join('')}</div>` : ''}`);
   }
   function senzaDati() {
     V = { s: 'vuoto' };
     schermo('ql-vuoto', '', `<div class="ql-intro"><h2 class="ql-tit">I RISULTATI ARRIVANO A FINE LIVE</h2><p><b>IL CLUB SI METTE ALLA PROVA, LA CHAT GIUDICA</b></p><p>Il Club sta ancora giocando. Ripassa quando ha finito di litigare.</p></div>${R ? `<div class="ql-azioni">${btn('risultati', 'RISULTATI DEL CLUB', 'ql-primo')}</div>` : ''}`);
   }
+  // la sfida a schermo condiviso sta in gioco-quiz-sfida.js
+  const sfidaAperta = () => { try { const m = G.leggi && G.leggi('quizsfida'); return !!(m && m.v === 1 && m.fase && m.fase !== 'fine' && m.fase !== 'nomi'); } catch (e) { return false; } };
   const menu = () => D && GIOCHI.length ? home() : senzaDati();
 
   function cartello(g) {
@@ -295,28 +307,28 @@
 
   // ------------------------------------------------------------------ ghigliottina
   const lama = p => `<div class="ql-lama-posta">POSTA <b>${num(p)}</b></div>`;
-  const parolePrese = () => `<ol class="ql-parole">${S.gh.prese.slice(0, COPPIE.length).map((_, k) => `<li>${esc(COPPIE[k].parole[COPPIE[k].giusta])}</li>`).join('')}</ol>`;
+  const parolePrese = () => `<ol class="ql-parole">${gs().prese.slice(0, COPPIE.length).map((_, k) => `<li>${esc(COPPIE[k].parole[COPPIE[k].giusta])}</li>`).join('')}</ol>`;
   function ghigliottina() {
     ferma();
     if (!GH) return home();
-    if (!S.gh) {
+    if (!gs()) {
       V = { s: 'ghcartello' };
       schermo('ql-home ql-cartello', 'ghigliottina', `
-        <div class="ql-intro"><h2 class="ql-tit">LA GHIGLIOTTINA</h2><p>Cinque coppie di parole: scegli quella giusta. Ogni errore dimezza la posta, poi vai avanti con la parola buona. Alla fine hai 60 secondi per trovare chi le lega: se ci prendi chiudi con la posta, se sbagli con zero.</p>
-        ${tutti() ? '' : '<p>La posta sono i tuoi punti dei cinque giochi: se li finisci prima, ci arrivi con quello che hai guadagnato. Se sei a zero parti dalla posta di riserva.</p>'}</div>
+        <div class="ql-intro"><h2 class="ql-tit">${esc(A ? nomeGh(GH) : 'LA GHIGLIOTTINA')}</h2><p>Cinque coppie di parole: scegli quella giusta. Ogni errore dimezza la posta, poi vai avanti con la parola buona. Alla fine hai 60 secondi per trovare chi le lega: se ci prendi chiudi con la posta, se sbagli con zero.</p>
+        ${A ? '<p>Si gioca a parte: non cambia i punti della tua serata.</p>' : tutti() ? '' : '<p>La posta sono i tuoi punti dei cinque giochi: se li finisci prima, ci arrivi con quello che hai guadagnato. Se sei a zero parti dalla posta di riserva.</p>'}</div>
         ${lama(postaPartenza())}<div class="ql-azioni">${btn('ghvia', 'VIA', 'ql-primo')}${btn('menu', '◂ MENU')}</div>`);
       return fuoco('[data-a="ghvia"]');
     }
-    if (S.gh.fine) return ghEsito();
-    if (S.gh.prese.length >= COPPIE.length) return ghScrivi();
-    coppia(S.gh.prese.length);
+    if (gs().fine) return ghEsito();
+    if (gs().prese.length >= COPPIE.length) return ghScrivi();
+    coppia(gs().prese.length);
   }
   function coppia(k) {
     ferma();
-    const c = COPPIE[k], sc = S.gh.prese[k], fatta = sc != null;
+    const c = COPPIE[k], sc = gs().prese[k], fatta = sc != null;
     V = { s: 'coppia', k };
     schermo('ql-domanda', 'ghigliottina', `
-      ${barra(`GHIGLIOTTINA · ${k + 1} DI ${COPPIE.length}`, 'POSTA ' + num(postaDopo(S.gh.prese.length)), false, S.gh.prese.length, COPPIE.length)}
+      ${barra(`GHIGLIOTTINA · ${k + 1} DI ${COPPIE.length}`, 'POSTA ' + num(postaDopo(gs().prese.length)), false, gs().prese.length, COPPIE.length)}
       <h2 class="ql-sr">Coppia ${k + 1}: scegli la parola giusta</h2>
       ${lama(postaDopo(fatta ? k + 1 : k))}
       <div class="ql-coppia">${c.parole.map((p, n) => {
@@ -340,34 +352,34 @@
       <form class="ql-form" autocomplete="off"><label class="ql-sr" for="ql-risp">Chi lega le cinque parole</label><input class="ql-input" id="ql-risp" name="risp" type="text" maxlength="80" spellcheck="false" placeholder="Scrivi il nome"><button type="submit" class="ql-btn ql-primo">RISPONDI</button></form>
       <div class="ql-aiuti">${btn('ghboh', 'NON LA SO')}</div><p class="ql-avviso" aria-live="polite"></p>`);
     scrollTo(0, 0);
-    crono('gh', 60, () => chiudiGh(false, '', 'tempo'));
+    crono('gh' + A, 60, () => chiudiGh(false, '', 'tempo'));
     fuoco('.ql-input');
   }
   function chiudiGh(ok, testo, modo) {
-    if (!S.gh || S.gh.fine) return;
-    ferma(); S.gh.fine = { ok, t: testo, m: modo }; delete S.res.gh; salva(); suono(ok ? 'giusto' : modo === 'tempo' ? 'zero' : 'lama');
+    if (!gs() || gs().fine) return;
+    ferma(); gs().fine = { ok, t: testo, m: modo }; delete S.res['gh' + A]; salva(); suono(ok ? 'giusto' : modo === 'tempo' ? 'zero' : 'lama');
     ghEsito();
     dici((ok ? 'Giusto. ' : 'Sbagliato. ') + 'La risposta è ' + (GH.soluzione || ''));
     fuoco('.ql-esito');
   }
   function ghLive() {
-    const e = GH.esito || (R && R.ghigliottina && R.ghigliottina.esito), chi = GH.finalista || (R && R.ghigliottina && R.ghigliottina.finalista);
+    const rg = A ? null : R && R.ghigliottina, e = GH.esito || (rg && rg.esito), chi = GH.finalista || (rg && rg.finalista);
     if (!chi) return '';
-    const posta = GH.posta != null ? GH.posta : R && R.ghigliottina && R.ghigliottina.posta;
+    const posta = GH.posta != null ? GH.posta : rg && rg.posta;
     const come = e === 'giusto' ? `ci ha preso${posta != null ? ' e si porta a casa ' + punti(posta).toLowerCase() : ''}` : e === 'sbagliato' ? 'ha sbagliato e chiude a zero' : 'è arrivato in fondo';
     return `<div class="ql-live"><h4>IN LIVE</h4><p class="ql-chat">${esc(Nome(chi))} ${esc(come)}.${GH.rispostaLive ? ' Ha risposto: ' + esc(GH.rispostaLive) + '.' : ''}</p></div>`;
   }
   function ghEsito() {
     ferma();
     V = { s: 'ghesito' };
-    const f = S.gh.fine, p = f.ok ? postaDopo(COPPIE.length) : 0;
+    const f = gs().fine, p = f.ok ? postaDopo(COPPIE.length) : 0;
     schermo('ql-domanda', 'ghigliottina', `
       ${barra('GHIGLIOTTINA', 'CHIUDI CON ' + num(p), false, 1, 1)}
       <div class="ql-esito ${f.ok ? 'ql-ok' : f.m === 'ko' ? 'ql-ko' : 'ql-zero'}"><b>${esc(f.ok ? frase('ok', 'gh') : frase(f.m || 'ko', 'gh'))}</b> <span>${punti(p)}</span></div>
       <div class="ql-soluzione"><small>RISPOSTA</small><h3>${esc(GH.soluzione)}</h3>${f.t ? `<p>Hai scritto: ${esc(f.t)}</p>` : ''}</div>
       ${GH.curiosita ? `<p class="ql-curiosita">${esc(GH.curiosita)}</p>` : ''}
       <div class="ql-scheda">${parolePrese()}</div>${ghLive()}
-      <div class="ql-nav">${btn('ghrivedi', '◂ LE COPPIE')}${btn(tutti() ? 'fine' : 'menu', tutti() ? 'LE TUE PAGELLE ▸' : 'MENU ▸', 'ql-primo')}</div>`);
+      <div class="ql-nav">${btn('ghrivedi', '◂ LE COPPIE')}${btn(tutti() && !A ? 'fine' : 'menu', tutti() && !A ? 'LE TUE PAGELLE ▸' : 'MENU ▸', 'ql-primo')}</div>`);
     scrollTo(0, 0);
   }
 
@@ -380,7 +392,7 @@
     return `<div class="ql-risposte">${GIOCHI.map(g => `<details><summary>${esc(titoloGioco(g))}</summary>${g.voci.map(v => voce((v.nome || v.opzioni[v.giusta]) + (g.id === 'quintetto' && v.stagione ? ' ' + v.stagione : ''), chi(v))).join('')}</details>`).join('')}${GH && GH.soluzione ? `<details><summary>LA GHIGLIOTTINA</summary>${voce(GH.soluzione, COPPIE.map(c => c.parole[c.giusta]).join(' · '))}</details>` : ''}</div>`;
   }
   function risultati() {
-    ferma();
+    ferma(); attiva('');
     V = { s: 'risultati' };
     const cl = classificaClub(), gh = R && R.ghigliottina, vinc = lista(R && R.vincitori);
     const testa = !R ? '' : R.chiusa === false ? 'SERATA IN CORSO: CLASSIFICA PROVVISORIA' : vinc.length === 1 ? nomeDi(vinc[0]).toUpperCase() + ' SI PRENDE LA SERATA' : vinc.length > 1 ? 'PARI IN VETTA: SERVIREBBE L’OVERTIME' : 'LE PAGELLE';
@@ -414,9 +426,9 @@
       .concat({ nome: 'TU', punti: mio, pos: posto(mioV, altri.map(a => a.v)), tu: true }).sort((a, b) => a.pos - b.pos); };
     // tutta la serata: tutti i giochi e la ghigliottina (se c'è), contro la classifica finale
     const intera = tutti() && (!GH || ghFinita()) && club.length > 0;
-    const mioTot = intera && GH ? (S.gh.fine.ok ? postaDopo(COPPIE.length) : 0) : comuni.reduce((t, x) => t + x.mio, 0);
+    const mioTot = intera && GH ? (gs().fine.ok ? postaDopo(COPPIE.length) : 0) : comuni.reduce((t, x) => t + x.mio, 0);
     let tab = null;
-    if (intera) tab = conTe(mioTot, club.map(c => ({ id: c.id, punti: +c.totale || 0, v: (+c.totale || 0) + (GH && GH.esito === 'giusto' && GH.finalista === c.id ? 1000 : 0) })), mioTot + (GH && S.gh.fine.ok ? 1000 : 0));
+    if (intera) tab = conTe(mioTot, club.map(c => ({ id: c.id, punti: +c.totale || 0, v: (+c.totale || 0) + (GH && GH.esito === 'giusto' && GH.finalista === c.id ? 1000 : 0) })), mioTot + (GH && gs().fine.ok ? 1000 : 0));
     else if (comuni.length) {
       const somme = {}; comuni.forEach(x => x.club.forEach(a => somme[a.id] = (somme[a.id] || 0) + a.punti));
       tab = conTe(mioTot, Object.keys(somme).map(id => ({ id, punti: somme[id] })));
@@ -425,7 +437,7 @@
     return { giocati, intera, mioTot: tab ? mioTot : totale(), tab, pos: tu ? tu.pos : null, su: tab ? tab.length : 0 };
   }
   function finale() {
-    ferma();
+    ferma(); attiva('');
     if (!GIOCHI.some(finito) && !ghFinita()) return home();
     V = { s: 'fine' };
     invia();
@@ -441,8 +453,8 @@
       <p>${esc(nota)}${C.intera && lista(R.vincitori).length ? esc(lista(R.vincitori).length > 1 ? ' In live pari in vetta: ' + nomi(R.vincitori) + '.' : ' In live la serata se l’è presa ' + nomi(R.vincitori) + '.') : ''}</p>
       ${C.tab ? righeClassifica(C.tab) : ''}
       <div class="ql-tabella-giochi">${C.giocati.map(x => `<div class="ql-riga"><h4>${esc(titoloGioco(x.g))}</h4><div class="ql-celle">${cella('TU', x.mio, x.pos === 1, true)}${x.club.map(a => cella(nomeDi(a.id), a.punti, false)).join('')}</div><em>${x.pos ? x.pos + 'ª POSIZIONE SU ' + (x.club.length + 1) : punti(x.mio)}</em></div>`).join('')}</div>
-      ${ghFinita() ? `<div class="ql-ghig"><h4>LA GHIGLIOTTINA</h4><p>${S.gh.fine.ok ? 'Trovata. Chiudi con ' + punti(postaDopo(COPPIE.length)) + '.' : 'Lama giù: chiudi con 0 punti.'}</p></div>` : GH ? `<div class="ql-azioni">${btn('gioco', 'GIOCA LA GHIGLIOTTINA', 'ql-primo', 'data-g="ghigliottina"')}</div>` : ''}
-      <div class="ql-azioni">${btn('immagine', '⇩ IMMAGINE DA CONDIVIDERE', 'ql-primo')}${btn('risultati', 'RISULTATI DEL CLUB')}${btn('rigioca', '↺ RIGIOCA')}<a class="ql-btn" href="giochi.html">ALTRI GIOCHI</a></div>
+      ${ghFinita() ? `<div class="ql-ghig"><h4>LA GHIGLIOTTINA</h4><p>${gs().fine.ok ? 'Trovata. Chiudi con ' + punti(postaDopo(COPPIE.length)) + '.' : 'Lama giù: chiudi con 0 punti.'}</p></div>` : GH ? `<div class="ql-azioni">${btn('gioco', 'GIOCA LA GHIGLIOTTINA', 'ql-primo', 'data-g="ghigliottina"')}</div>` : ''}
+      <div class="ql-azioni">${btn('immagine', '⇩ IMMAGINE DA CONDIVIDERE', 'ql-primo')}${btn('risultati', 'RISULTATI DEL CLUB')}${btn('rigioca', '↺ RIGIOCA')}${btn('sfida', 'SFIDA TRA AMICI')}<a class="ql-btn" href="giochi.html">ALTRI GIOCHI</a></div>
       <p class="ql-avviso ql-invio" role="status"></p>
       <div class="ql-risposte">${GIOCHI.filter(g => fatte(g)).map(g => `<details><summary>${esc(titoloGioco(g))}: DOMANDA PER DOMANDA</summary>${g.voci.filter(risposta).map(v => `<div class="ql-voce"><b>${esc(v.nome || v.opzioni[v.giusta])}</b> <small>${risposta(v).e === '0' ? 'Tu: no' : risposta(v).e === 'h' ? 'Tu: presa con le opzioni' : 'Tu: presa'}${v.live ? ' · In live: ' + esc(lista(v.live.presi).map(nomeDi).join(', ') || 'nessuno') : ''}</small> <small data-comm="${esc(v.id)}"></small></div>`).join('')}</details>`).join('')}</div>`);
     notaInvio(); aggiornaComm(); scrollTo(0, 0); suono('finale');
@@ -453,7 +465,7 @@
     b.disabled = true; b.textContent = 'PREPARO L’IMMAGINE…';
     try {
       const righe = C.giocati.map(x => ({ a: titoloGioco(x.g), b: punti(x.mio), c: x.pos ? x.pos + 'ª' : '', colore: '#E8781E' }));
-      if (ghFinita()) righe.push({ a: 'LA GHIGLIOTTINA', b: S.gh.fine.ok ? punti(postaDopo(COPPIE.length)) : '0 PUNTI', c: '', colore: '#141414' });
+      if (ghFinita()) righe.push({ a: 'LA GHIGLIOTTINA', b: gs().fine.ok ? punti(postaDopo(COPPIE.length)) : '0 PUNTI', c: '', colore: '#141414' });
       if (C.tab) C.tab.forEach(x => righe.push({ a: x.pos + 'ª POSIZIONE', b: x.nome.toUpperCase(), c: num(x.punti), colore: x.tu ? '#B5F23D' : '#2C4A78', fondo: x.tu ? '#FFD23F' : undefined }));
       const sotto = punti(C.mioTot) + (C.pos ? ` · ${C.pos}ª POSIZIONE SU ${C.su}` : '');
       const blob = await G.immagine({ titolo: 'CHI È IL\nVERO KING?', sotto, righe });
@@ -475,17 +487,19 @@
   const AZIONI = {
     menu: () => { spoiler = false; menu(); },
     serata: () => { S.serata = true; salva(); const g = GIOCHI.find(x => !finito(x)); g ? apriGioco(g) : GH && !ghFinita() ? ghigliottina() : finale(); },
-    gioco: b => { S.serata = false; salva(); if (b.dataset.g === 'ghigliottina') return ghigliottina(); const g = GIOCHI.concat(RISERVE).find(x => x.k === b.dataset.g); if (g) apriGioco(g); },
+    gioco: b => { S.serata = false; salva(); if (b.dataset.g === 'ghigliottina') { attiva(''); return ghigliottina(); } if (b.dataset.g.startsWith('gh:')) { attiva(b.dataset.g.slice(3)); return ghigliottina(); } const g = GIOCHI.concat(RISERVE).find(x => x.k === b.dataset.g); if (g) apriGioco(g); },
+    sfida: () => { if (window.TSCSFIDA) window.TSCSFIDA.apri(); },
+    riserve: () => { const e = app.querySelector('#ql-riserve'); if (e) { e.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'start' }); e.tabIndex = -1; e.focus({ preventScroll: true }); } },
     via: () => { suono('domanda'); domanda(V.g, 0); },
     prec: () => domanda(V.g, V.i - 1),
     succ: () => { if (V.i < V.g.voci.length - 1) { if (!risposta(V.g.voci[V.i + 1])) suono('domanda'); domanda(V.g, V.i + 1); } else oltre(V.g); },
     opz: () => { const v = V.g.voci[V.i]; S.o[v.id] = 1; salva(); suono('opzioni'); domanda(V.g, V.i); fuoco('.ql-opzione'); },
     boh: () => chiudi(V.g, V.i, { e: '0', p: 0, m: 'boh' }, 'svela'),
     scegli: b => scegli(+b.dataset.k),
-    ghvia: () => { S.gh = { iniziale: postaPartenza(), prese: [], fine: null }; salva(); ghigliottina(); },
+    ghvia: () => { const n = { iniziale: postaPartenza(), prese: [], fine: null }; if (A) S.gx[A] = n; else S.gh = n; salva(); ghigliottina(); },
     parola: b => {
-      const k = V.k, n = +b.dataset.k; if (S.gh.prese.length !== k) return;
-      S.gh.prese.push(n); salva(); suono(n === COPPIE[k].giusta ? 'giusto' : 'lama'); coppia(k);
+      const k = V.k, n = +b.dataset.k; if (gs().prese.length !== k) return;
+      gs().prese.push(n); salva(); suono(n === COPPIE[k].giusta ? 'giusto' : 'lama'); coppia(k);
       dici(n === COPPIE[k].giusta ? 'Giusta. La posta resta intera.' : 'Sbagliata. Posta dimezzata: ' + num(postaDopo(k + 1)));
     },
     ghprec: () => coppia(V.k - 1),
@@ -515,5 +529,12 @@
   // un file mancante non lascia il buco con l'icona rotta
   app.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.hidden = true; }, true);
 
+  // pezzi in comune con la sfida (gioco-quiz-sfida.js)
+  window.TSCQL = {
+    D, GIOCHI, RISERVE, GHS: (GH0 ? [Object.assign({ id: 'serata' }, GH0)] : []).concat(ALTREGH), REGOLE, CHIEDI, SCRITTI, app, G,
+    esc, lista, num, punti, segno, titoloGioco, breve, frase, haOpz, scheda, foto, schermo, suono, calmo, righeClassifica, cella, menu,
+    suoni: v => { if (v !== undefined) preferenza('suoni', v); return S.suoni; },
+    entra: () => { ferma(); V = { s: 'sfida' }; }
+  };
   menu();
 })();

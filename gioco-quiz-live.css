@@ -59,8 +59,8 @@ body.quizlive a:focus-visible{outline:4px solid var(--giallo);outline-offset:3px
 .ql-gioco[data-g="editor"]{background:var(--nero);color:#fff;border-color:var(--lime)}
 .ql-gioco[data-g="editor"] b{color:var(--lime)}
 .ql-gioco[data-g="pop"]{background:linear-gradient(var(--rosso),var(--rosso)) top/100% 9px no-repeat,#f7f1e6;padding-top:20px}
-.ql-gioco[data-g="ghigliottina"]{background:var(--nero);color:var(--beige);border-color:var(--arancio)}
-.ql-gioco[data-g="ghigliottina"] b{color:var(--arancio)}
+.ql-gioco[data-g^="gh"]{background:var(--nero);color:var(--beige);border-color:var(--arancio)}
+.ql-gioco[data-g^="gh"] b{color:var(--arancio)}
 
 .ql-opz{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .ql-opz label{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px 4px;background:#000;border:3px solid var(--beige);border-radius:12px;font-size:19px;cursor:pointer}
