@@ -228,7 +228,7 @@ body.quizlive a:focus-visible{outline:4px solid var(--giallo);outline-offset:3px
 .ql-riga{background:rgba(0,0,0,.86);border:3px solid #444;border-radius:14px;padding:10px}
 .ql-riga h4{font-size:23px;line-height:1.05;color:var(--arancio);margin-bottom:8px!important}
 .ql-celle{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:6px}
-.ql-cella{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:3px solid #555;border-radius:10px;padding:7px 2px 4px;color:#fff}
+.ql-cella{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;text-align:center;border:3px solid #555;border-radius:10px;padding:7px 2px 4px;color:#fff}
 .ql-cella small{max-width:100%;color:var(--beige);overflow-wrap:anywhere;line-height:1.1}
 .ql-cella b{font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
 .ql-cella.ql-vince{background:var(--lime);border-color:#000;color:#000}
@@ -313,3 +313,6 @@ p.ql-chiedi.ql-curiosita{align-self:center;background:rgba(0,0,0,.85);color:#fff
 /* rifiniture dopo la prova nel browser */
 .ql a.ql-btn{text-decoration:none;color:#000;font-family:var(--font)}
 .ql-classifica b,.ql-cella small,.ql-nome{text-transform:uppercase}
+
+/* caselle strette (cinque colonne su telefono): il nome lungo va a capo tra le parole, non a metà */
+@media (max-width:420px){.ql-cella small{font-size:12px}}

@@ -19,7 +19,7 @@ window.TSC_QUIZLIVE = {
   },
   {
    "id": "paky",
-   "nome": "PAKY"
+   "nome": "PASQUALE DA BITONTO"
   }
  ],
  "giochi": [

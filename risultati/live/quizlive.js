@@ -30,7 +30,7 @@ window.TSC_LIVE.quizlive = {
   },
   {
    "id": "paky",
-   "nome": "PAKY",
+   "nome": "PASQUALE DA BITONTO",
    "totale": 5,
    "vince": false,
    "premi": 1,

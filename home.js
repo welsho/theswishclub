@@ -28,7 +28,7 @@
      si calcolano da sole dai risultati (risultati/tscfufu-*.js) e da dati-puntate.js, più sotto in VOCI.
      ===================================================================================== */
   const FATTI = [
-    { testo: 'LORENZO, PAKY, IVAN «IL PROF» E PIER «LO STATISTA»: IL CLUB È QUESTO.', azione: 'CHI SIAMO', url: '#chi-siamo' },
+    { testo: 'LORENZO, PASQUALE DA BITONTO, IVAN «IL PROF» E PIER «LO STATISTA»: IL CLUB È QUESTO.', azione: 'CHI SIAMO', url: '#chi-siamo' },
     { testo: "NOT YOUR DAD'S BASKETBALL. MADE FOR GENZ.", azione: 'SEGUI SU INSTAGRAM', social: 'INSTAGRAM' },
     { testo: 'IN LIVE SU TWITCH OGNI LUNEDÌ E GIOVEDÌ.', azione: 'SEGUI SU TWITCH', social: 'TWITCH' },
     { testo: 'THE SWISH CLUB È UN EVOX ORIGINAL.', azione: 'SCOPRI EVOX', url: 'https://www.evox.gg/it' },
