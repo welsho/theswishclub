@@ -1,21 +1,22 @@
 /* CHI È IL VERO KING?: la sfida tra amici sullo stesso schermo. Nomi, bottoni per prenotarsi, risposta a voce, un punteggio solo.
    Regole della live: chi si prenota ferma il tempo e risponde a voce; +1 se è giusta, se sbaglia la domanda finisce lì;
-   in «Fuori dal campo» chi sbaglia perde un punto. Alla fine il primo in classifica gioca la ghigliottina: se indovina chiude
-   con la posta, se sbaglia va a zero e vince il secondo. Usa i pezzi esposti da gioco-quiz-live.js (window.TSCQL). */
+   in «Fuori dal campo» chi sbaglia perde un punto. Alla fine il primo in classifica gioca la ghigliottina, estratta a sorte:
+   se indovina chiude con la posta, se sbaglia va a zero e vince il secondo. Le domande si pescano a caso, tra live e riserve,
+   nel livello scelto (ROOKIE, ALL-STAR, MVP o tutte). Usa i pezzi esposti da gioco-quiz-live.js (window.TSCQL). */
 (() => {
   'use strict';
   const Q = window.TSCQL; if (!Q || !Q.GIOCHI.length) return;
   const { app, esc, lista, num, punti, segno, G } = Q;
   const COLORI = ['#B5F23D', '#E8781E', '#FFD23F', '#7FC4FF', '#FF9EC4', '#D4C0A6'], TASTI = ['A', 'L', 'G', 'Q', 'P', 'B'];
   const MIN = 2, MAX = 6, SECONDI = 30, RISPOSTA = 10, MINUTO = 60;
-  const FONTI = [['tutte', 'TUTTE'], ['riserve', 'SOLO RISERVE'], ['live', 'SOLO LIVE']];
+  const QUANTE = [[3, '3'], [5, '5'], [10, '10'], [99, 'TUTTE']];
 
   // ------------------------------------------------------------------ domande
   const giocoDi = {}, voceDi = {};
   Q.GIOCHI.concat(Q.RISERVE).forEach(g => g.voci.forEach(v => { giocoDi[v.id] = g; voceDi[v.id] = v; }));
   const IDG = [...new Set(Q.GIOCHI.concat(Q.RISERVE).map(g => g.id))];
   const base = id => Q.GIOCHI.find(g => g.id === id) || Q.RISERVE.find(g => g.id === id);
-  const serbatoio = (id, fonte) => [].concat(...Q.GIOCHI.concat(Q.RISERVE).filter(g => g.id === id && (fonte === 'tutte' || (fonte === 'riserve') === !!g.extra)).map(g => g.voci.map(v => v.id)));
+  const serbatoio = (id, liv) => [].concat(...Q.GIOCHI.concat(Q.RISERVE).filter(g => g.id === id).map(g => g.voci.map(v => v.id))).filter(x => Q.nelLivello(x, liv));
   const leggi = k => { try { return G.leggi ? G.leggi(k) : null; } catch (e) { return null; } };
   const scrivi = (k, v) => { try { G.scrivi && G.scrivi(k, v); } catch (e) {} };
   const mescola = l => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
@@ -25,7 +26,7 @@
   const pesca = (l, n) => { const v = viste(); return mescola(l).sort((a, b) => v.indexOf(a) - v.indexOf(b)).slice(0, n); };
 
   // ------------------------------------------------------------------ stato
-  const vuota = p => ({ v: 1, fase: 'nomi', nomi: ['', ''], cfg: { giochi: IDG.concat(Q.GHS.length ? 'gh' : []), n: 3, fonte: 'tutte', tempo: true }, piano: [], g: 0, i: 0, e: {}, q: null, pari: null, gh: null, lama: null, ...p });
+  const vuota = p => ({ v: 1, fase: 'nomi', nomi: ['', ''], cfg: { giochi: IDG.slice(), n: 3, liv: 'tutte', tempo: true }, piano: [], g: 0, i: 0, e: {}, q: null, pari: null, gh: null, lama: null, ...p });
   let M = vuota();
   const x = leggi('quizsfida');
   if (x && x.v === 1 && Array.isArray(x.nomi) && x.cfg && Array.isArray(x.cfg.giochi)) {
@@ -33,7 +34,9 @@
     // domande cambiate dall'ultima volta: restano solo i nomi
     const ids = [].concat(...lista(M.piano).map(p => p.q), Object.keys(M.e || {}), M.q ? [M.q.id] : [], M.pari ? [M.pari.id] : []);
     if (ids.some(id => !voceDi[id]) || (M.gh && !Q.GHS.some(g => g.id === M.gh)) || (M.fase !== 'nomi' && !M.piano.length && !M.gh)) M = vuota({ nomi: M.nomi, cfg: M.cfg });
-    M.cfg.giochi = M.cfg.giochi.filter(id => IDG.includes(id) || (id === 'gh' && Q.GHS.length));
+    M.cfg.giochi = M.cfg.giochi.filter(id => IDG.includes(id));   // la ghigliottina non è più una scelta: chiude sempre la sfida
+    M.cfg.liv = Q.livello(M.cfg.liv); delete M.cfg.fonte;
+    if (!QUANTE.some(q => q[0] === M.cfg.n)) M.cfg.n = 3;
   }
   const salva = () => scrivi('quizsfida', M);
   const nome = k => M.nomi[k];
@@ -90,19 +93,18 @@
   const avviso = t => { const e = app.querySelector('.ql-avviso'); if (e) e.textContent = t; };
 
   // ------------------------------------------------------------------ prima di partire
-  const nDomande = () => M.cfg.giochi.filter(id => id !== 'gh').reduce((t, id) => t + Math.min(M.cfg.n, serbatoio(id, M.cfg.fonte).length), 0);
-  const conto = () => { const n = nDomande(), gh = M.cfg.giochi.includes('gh'); return (n ? n + (n === 1 ? ' domanda' : ' domande') : '') + (gh ? (n ? ' e la ghigliottina finale' : 'Solo la ghigliottina: si estrae chi la gioca') : '') + (n || gh ? '.' : 'Scegli almeno un gioco.'); };
+  const nDomande = () => M.cfg.giochi.reduce((t, id) => t + Math.min(M.cfg.n, serbatoio(id, M.cfg.liv).length), 0);
+  const conto = () => { const n = nDomande(); return n ? n + (n === 1 ? ' domanda' : ' domande') + ', pescate a caso a ogni sfida' + (Q.GHS.length ? '. Si chiude con una ghigliottina estratta a sorte.' : '.') : 'Scegliete almeno un gioco.'; };
   function nomi() {
     const seg = (a, voci, ora) => `<div class="qs-seg">${voci.map(([v, t]) => `<button type="button" class="qs-scelta" data-m="${a}" data-v="${v}" aria-pressed="${String(ora) === String(v)}">${t}</button>`).join('')}</div>`;
-    const giochi = IDG.concat(Q.GHS.length ? 'gh' : []);
     schermo('qs-nomi', '', `
       <div class="ql-intro"><h2 class="ql-tit">SFIDA TRA AMICI</h2><p>Un solo schermo, un bottone a testa. Chi preme per primo risponde a voce, poi si scopre la soluzione e decidete voi se era giusta.</p></div>
       <form class="qs-pannello qs-chi" autocomplete="off"><h3>CHI GIOCA</h3>
         ${M.nomi.map((n, k) => `<div class="qs-rigan" style="--c:${COLORI[k]}"><label class="ql-sr" for="qs-n${k}">Nome del giocatore ${k + 1}</label><input class="ql-input" id="qs-n${k}" data-k="${k}" type="text" maxlength="12" autocapitalize="words" spellcheck="false" placeholder="GIOCATORE ${k + 1}" value="${esc(n)}">${M.nomi.length > MIN ? `<button type="button" class="qs-togli" data-m="togli" data-v="${k}" aria-label="Togli il giocatore ${k + 1}">✕</button>` : ''}</div>`).join('')}
         ${M.nomi.length < MAX ? mb('aggiungi', '+ AGGIUNGI', 'ql-mini') : ''}</form>
-      <div class="qs-pannello"><h3>GIOCHI</h3><div class="qs-seg">${giochi.map(id => `<button type="button" class="qs-scelta" data-m="gioco" data-v="${id}" aria-pressed="${M.cfg.giochi.includes(id)}">${esc(id === 'gh' ? 'GHIGLIOTTINA' : Q.breve(base(id)))}</button>`).join('')}</div>
-        <h3>DOMANDE PER GIOCO</h3>${seg('n', [[3, '3'], [5, '5'], [10, '10']], M.cfg.n)}
-        ${Q.RISERVE.length ? `<h3>QUALI DOMANDE</h3>${seg('fonte', FONTI, M.cfg.fonte)}<p>Avete già visto la live? Scegliete «SOLO RISERVE»: non sono mai uscite.</p>` : ''}
+      <div class="qs-pannello"><h3>GIOCHI</h3><div class="qs-seg">${IDG.map(id => `<button type="button" class="qs-scelta" data-m="gioco" data-v="${id}" aria-pressed="${M.cfg.giochi.includes(id)}">${esc(Q.breve(base(id)))}</button>`).join('')}</div>
+        <h3>DOMANDE PER GIOCO</h3>${seg('n', QUANTE, M.cfg.n)}
+        ${Q.LIVELLI.length > 1 ? `<h3>LIVELLO</h3>${seg('liv', Q.LIVELLI, M.cfg.liv)}<p>${esc(Q.DICE[M.cfg.liv] || '')}</p>` : ''}
         <h3>TEMPO</h3>${seg('tempo', [['1', SECONDI + ' SECONDI'], ['', 'SENZA TEMPO']], M.cfg.tempo ? '1' : '')}
         <h3>SUONI</h3>${seg('suoni', [['1', 'SÌ'], ['', 'NO']], Q.suoni() ? '1' : '')}
         <p class="qs-conto">${conto()}</p></div>
@@ -114,15 +116,14 @@
     leggiNomi();
     const n = M.nomi.map((x, k) => x || 'GIOCATORE ' + (k + 1));
     if (new Set(n.map(x => x.toLowerCase())).size < n.length) return avviso('Ci sono due nomi uguali: cambiatene uno.');
-    if (!M.cfg.giochi.length || (!nDomande() && !M.cfg.giochi.includes('gh'))) return avviso('Scegliete almeno un gioco.');
-    const piano = IDG.filter(id => M.cfg.giochi.includes(id)).map(id => ({ g: id, q: pesca(serbatoio(id, M.cfg.fonte), M.cfg.n) })).filter(p => p.q.length);
+    if (!M.cfg.giochi.length || !nDomande()) return avviso('Scegliete almeno un gioco.');
+    const piano = IDG.filter(id => M.cfg.giochi.includes(id)).map(id => ({ g: id, q: pesca(serbatoio(id, M.cfg.liv), M.cfg.n) })).filter(p => p.q.length);
     let gh = null;
-    if (M.cfg.giochi.includes('gh')) {
+    if (Q.GHS.length) {
       // la carriera di Metta World Peace regalerebbe la ghigliottina su Ron Artest
       const usciti = [].concat(...piano.map(p => p.q)).map(id => (voceDi[id].nome || '').toLowerCase());
       const ok = Q.GHS.filter(g => !usciti.some(u => u && g.soluzione.toLowerCase().includes(u)));
-      const adatte = (ok.length ? ok : Q.GHS), fonte = adatte.filter(g => M.cfg.fonte === 'tutte' || (M.cfg.fonte === 'live') === !!(g.finalista || g.id === 'serata'));
-      gh = pesca((fonte.length ? fonte : adatte).map(g => 'gh:' + g.id), 1)[0].slice(3);
+      gh = pesca((ok.length ? ok : Q.GHS).map(g => 'gh:' + g.id), 1)[0].slice(3);   // a sorte, prima quelle mai viste
     }
     M = vuota({ nomi: n, cfg: M.cfg, piano, gh, fase: piano.length ? 'cartello' : 'lama' });
     salva(); disegna();
@@ -225,8 +226,8 @@
   // ------------------------------------------------------------------ in testa pari: spareggio per la ghigliottina
   function altraPari(chi) {
     const usate = new Set([].concat(...M.piano.map(p => p.q), Object.keys(M.e)));
-    const libere = [].concat(...IDG.filter(id => Q.SCRITTI.includes(id)).map(id => serbatoio(id, M.cfg.fonte).concat(M.cfg.fonte === 'tutte' ? [] : serbatoio(id, 'tutte')))).filter(id => !usate.has(id));
-    const id = pesca([...new Set(libere)], 1)[0];
+    const libere = liv => [].concat(...IDG.filter(id => Q.SCRITTI.includes(id)).map(id => serbatoio(id, liv))).filter(id => !usate.has(id));
+    const id = pesca(libere(M.cfg.liv), 1)[0] || pesca(libere('tutte'), 1)[0];   // finite quelle del livello, vale qualunque domanda
     if (!id) return finalista(mescola(chi)[0]);              // domande finite: si estrae
     M.fase = PARI; M.pari = { chi, id }; M.q = null; salva(); disegna();
   }
@@ -309,7 +310,7 @@
     aggiungi: () => { leggiNomi(); if (M.nomi.length < MAX) M.nomi.push(''); salva(); nomi(); fuoco('#qs-n' + (M.nomi.length - 1)); },
     togli: b => { leggiNomi(); if (M.nomi.length > MIN) M.nomi.splice(+b.dataset.v, 1); salva(); nomi(); fuoco('.qs-chi h3'); },
     gioco: cambia(b => { const id = b.dataset.v, l = M.cfg.giochi; M.cfg.giochi = l.includes(id) ? l.filter(z => z !== id) : l.concat(id); }),
-    n: cambia(b => { M.cfg.n = +b.dataset.v; }), fonte: cambia(b => { M.cfg.fonte = b.dataset.v; }), tempo: cambia(b => { M.cfg.tempo = !!b.dataset.v; }), suoni: cambia(b => { Q.suoni(!!b.dataset.v); }),
+    n: cambia(b => { M.cfg.n = +b.dataset.v; }), liv: cambia(b => { M.cfg.liv = Q.livello(b.dataset.v); }), tempo: cambia(b => { M.cfg.tempo = !!b.dataset.v; }), suoni: cambia(b => { Q.suoni(!!b.dataset.v); }),
     parti, via: () => { M.fase = 'domanda'; M.i = 0; salva(); disegna(); },
     opz: () => { if (T) M.q.resta = T.resta(); M.q.opz = true; salva(); Q.suono('opzioni'); domanda(true); vaiA('.ql-opzioni'); },
     nessuno, scopri, libera: () => { M.q.st = 'aperta'; M.q.chi = null; salva(); domanda(true); },

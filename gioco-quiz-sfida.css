@@ -83,3 +83,6 @@ div.ql-opzione{min-height:54px}
   .ql-sfida .ql-tabloid .ql-titolone{font-size:clamp(19px,5.4vw,24px);padding-top:9px}
   .ql-sfida .ql-tabloid .ql-testata{font-size:24px;padding-block:8px 3px}
 }
+
+/* riga dei livelli: su schermo stretto due per riga */
+@media (max-width:560px){.qs-seg:has(> [data-v="hard"]) .qs-scelta{flex:1 1 calc(50% - 4px)}}
